@@ -22,6 +22,7 @@ AUTH = ("admin", "admin123")
 TODAY    = date.today().isoformat()
 TOMORROW = (date.today() + timedelta(days=1)).isoformat()
 LAST_30  = (date.today() - timedelta(days=30)).isoformat()
+TEST_DATE = os.environ.get("TMS_SPRINT14_DATE", TOMORROW)
 
 
 @pytest.fixture(scope="session")
@@ -34,13 +35,25 @@ def api():
 
 @pytest.fixture(scope="session")
 def task_with_ops(api):
+    available = api.get(
+        f"{BASE_URL}/api/admin/transport/available-sts",
+        params={"stdate": TEST_DATE, "unassigned_only": True},
+    )
+    assert available.status_code == 200, available.text
+    rows = available.json()
+    assert rows, f"No available STs for Sprint 14 fixture date {TEST_DATE}"
     r = api.post(f"{BASE_URL}/api/admin/transport/tasks", json={
-        "transtype": "Газель", "shipment_date": TOMORROW,
+        "transtype": "Газель", "shipment_date": TEST_DATE,
     })
-    if r.status_code not in (200, 201):
-        pytest.skip(f"Не удалось создать рейс: {r.status_code}")
+    assert r.status_code in (200, 201), r.text
     tid = r.json()["task_id"]
-    api.post(f"{BASE_URL}/api/admin/transport/tasks/{tid}/plan-operations")
+    assigned = api.post(
+        f"{BASE_URL}/api/admin/transport/tasks/{tid}/sts",
+        json={"st_numbers": [rows[0]["ST_NUMBER"]]},
+    )
+    assert assigned.status_code == 200, assigned.text
+    planned = api.post(f"{BASE_URL}/api/admin/transport/tasks/{tid}/plan-operations")
+    assert planned.status_code == 200, planned.text
     return tid
 
 
@@ -79,7 +92,7 @@ class TestPlanFactAnalytics:
 
         # Get plan-fact
         r = api.get(f"{BASE_URL}/api/admin/transport/plan-fact",
-                    params={"date_from": TOMORROW, "date_to": TOMORROW})
+                    params={"date_from": TEST_DATE, "date_to": TEST_DATE})
         data = r.json()
         task_data = next((d for d in data if d["tt_id"] == task_with_ops), None)
         if task_data is None:
@@ -104,7 +117,7 @@ class TestPlanFactAnalytics:
                   json={"fact_start": op["plan_start"], "fact_end": late_end})
 
         r = api.get(f"{BASE_URL}/api/admin/transport/plan-fact",
-                    params={"date_from": TOMORROW, "date_to": TOMORROW})
+                    params={"date_from": TEST_DATE, "date_to": TEST_DATE})
         data = r.json()
         task_data = next((d for d in data if d["tt_id"] == task_with_ops), None)
         if task_data is None:

@@ -35,10 +35,21 @@ def api():
 @pytest.fixture(scope="session")
 def task_id(api):
     """Get an existing task ID (any open task)."""
-    r = api.get(f"{BASE_URL}/api/admin/transport/tasks", params={"stdate": TODAY})
-    if r.status_code != 200 or not r.json():
-        pytest.skip("No tasks available for today")
-    return r.json()[0]["ID"]
+    r = api.get(
+        f"{BASE_URL}/api/admin/transport/tasks",
+        params={"date_from": BILLING_FIXTURE_FROM, "date_to": BILLING_FIXTURE_TO},
+    )
+    assert r.status_code == 200, r.text
+    task = next(
+        (
+            row for row in r.json()
+            if row.get("VODITEL_ID") and row.get("TK_NAME")
+            and float(row.get("PRICE") or 0) > 0
+        ),
+        None,
+    )
+    assert task, "No billable task in Sprint 18 fixture"
+    return int(task["ID"])
 
 
 @pytest.fixture(scope="session")

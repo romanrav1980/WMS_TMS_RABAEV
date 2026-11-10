@@ -36,6 +36,7 @@ $env:TMS_SPRINT8_DATE  = $SeedDate
 $env:TMS_SPRINT9_DATE  = $SeedDate  # Sprint 9 cluster/template solver uses same seed date
 $env:TMS_TRANSPORT_LOAD_SEED_DATE = $SeedDate
 $env:TMS_WAVE3_PLAN_DATE = $SeedDate
+$env:TMS_SPRINT14_DATE = $SeedDate
 $env:TMS_FAIL_ON_SKIPS = "1"
 
 if ($IncludeMutatingVrpApply) {

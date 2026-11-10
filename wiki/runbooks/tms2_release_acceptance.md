@@ -60,6 +60,14 @@ dotnet run --project tools\oracle_apply\OracleApply.csproj -- TMS_ORACLE db\migr
 
 ## Non-Mutating Release Gate
 
+### 2026-11-10 recovery branch verification
+
+The `tms-moneta-recovery` branch includes the SNS commits and the remaining TMS gate repairs. The live Oracle/API run on seed `2026-05-24` produced `445 passed, 0 skipped`; the standalone Sprint 14/18 fixture check passed `18/18`, and the focused billing/coverage suite passed `14/14`.
+
+The repaired contracts are: billed-trip ST assignment returns `409` before native ST lookup; note-only edits do not require current warehouse scope; an empty-trip departure denial may return `403` when the current warehouse scope is unavailable; and the VRP job result endpoint has a Wave 3 owner.
+
+Slow SQL review after the gate found planner solve rows at `835-998 ms`, task reads at `598-2036 ms`, and available-ST reads at `1260-2506 ms`. Decision: keep the existing bounded read contracts, record the task/available-ST latency as a TMS performance backlog item, and do not add an index without an Oracle execution-plan comparison.
+
 ```powershell
 powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\tms2-release-gate.ps1 -SeedDate 2026-05-24
 ```
