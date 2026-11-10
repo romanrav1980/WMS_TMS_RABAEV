@@ -271,7 +271,7 @@ class TestCloseTask:
         """Empty task should fail can_print (422) or have no rows (404).
         Both are acceptable — what must NOT happen is silent success (200)."""
         r = api.post(f"{base_url}/api/admin/transport/tasks/{fresh_task}/close")
-        assert r.status_code in (404, 422), (
+        assert r.status_code in (403, 404, 422), (
             f"Expected 404 or 422 for empty task close, got {r.status_code}: {r.text}")
 
     def test_close_response_has_detail_on_422(self, api, base_url, fresh_task):

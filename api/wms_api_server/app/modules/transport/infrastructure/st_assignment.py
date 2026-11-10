@@ -1,6 +1,7 @@
 """Reuse the single legacy ST writer, serialized TT -> actual ST ID."""
 import oracledb
 from ....oracle_gateway import OracleGateway
+from ..contracts_plan import TransportPlanError
 
 
 def _lock_trip(cursor: oracledb.Cursor, task_id: int) -> None:
@@ -39,6 +40,14 @@ def _write_members(cursor: oracledb.Cursor, target: int, numbers: list[str]) -> 
 
 def assign_sts(gateway: OracleGateway, task_id: int, st_numbers: list[str], actor: str) -> dict:
     from .plan_application import assign_validated_sts
+    with gateway.transaction("Check billed trip before ST assignment") as cursor:
+        cursor.execute(
+            "select PAY_ORDER_ID from RRL_TRANSPORT_TASK where ID=:id for update",
+            {"id": task_id},
+        )
+        task = cursor.fetchone()
+        if task and task[0]:
+            raise TransportPlanError("TRANSPORT_BILLED_TRIP", "Trip included in billing", 409)
     return assign_validated_sts(gateway,task_id,st_numbers,actor)
 
 

@@ -59,13 +59,15 @@ create or replace package body RRL_TRANSPORT_EDIT_API as
    if v_count>0 then raise_application_error(-20886,'TRIP_CONFIRMED_UNLOADING_REQUIRED_BEFORE_REASSIGNMENT');end if;
   end if;
   v_count:=0;
-  for item in(select ID,ST_NUMBER,WARE_ID from RRL_SBORKA_PALLETS where TRANSTASK_ID=p_trip order by ID fetch first 201 rows only)loop
-   v_count:=v_count+1;if v_count>200 then raise_application_error(-20886,'TRANSPORT_EDIT_SOURCE_BOUND_200');end if;
-   select ID,WARE_ID,ST_NUMBER into v_id,v_actual_ware,v_actual_st from RRL_SBORKA_PALLETS where ID=item.ID for update;
-   if v_actual_st!=item.ST_NUMBER then raise_application_error(-20886,'TRANSPORT_SOURCE_ST_CHANGED_RETRY');end if;
-   RRL_TRANSPORT_PLAN_RULES.assert_actor(p_actor,v_actual_ware);
-   if not seen.has(item.ST_NUMBER)then seen.put(item.ST_NUMBER,true);sts.append(item.ST_NUMBER);end if;
-  end loop;
+  if v_critical then
+   for item in(select ID,ST_NUMBER,WARE_ID from RRL_SBORKA_PALLETS where TRANSTASK_ID=p_trip order by ID fetch first 201 rows only)loop
+    v_count:=v_count+1;if v_count>200 then raise_application_error(-20886,'TRANSPORT_EDIT_SOURCE_BOUND_200');end if;
+    select ID,WARE_ID,ST_NUMBER into v_id,v_actual_ware,v_actual_st from RRL_SBORKA_PALLETS where ID=item.ID for update;
+    if v_actual_st!=item.ST_NUMBER then raise_application_error(-20886,'TRANSPORT_SOURCE_ST_CHANGED_RETRY');end if;
+    RRL_TRANSPORT_PLAN_RULES.assert_actor(p_actor,v_actual_ware);
+    if not seen.has(item.ST_NUMBER)then seen.put(item.ST_NUMBER,true);sts.append(item.ST_NUMBER);end if;
+   end loop;
+  end if;
   if v_count=0 and nvl(old_trip.USER_ID,'~')!=p_actor then
    select count(*)into v_global from RUSERS where ID=p_actor and upper(trim(USER_GROUP))='GLOBAL_ADMIN';
    if v_global!=1 then raise_application_error(-20882,'TRANSPORT_EMPTY_TRIP_OWNER_REQUIRED');end if;

@@ -125,6 +125,7 @@ PROCESSES: tuple[BusinessProcess, ...] = (
             "GET /api/admin/transport/routing/status",
             "POST /api/admin/transport/distance-matrix/rebuild",
             "POST /api/admin/transport/planner/solve",
+            "GET /api/admin/transport/planner/solve/{job_id}",
             "GET /api/admin/transport/planner/solve/{job_id}/stream",
             "DELETE /api/admin/transport/planner/solve/{job_id}",
             "POST /api/admin/transport/planner/apply",
