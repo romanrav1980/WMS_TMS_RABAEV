@@ -1,0 +1,1 @@
+Estimate 69 unprocessed tobacco orders using overall source median 122.5 rounded to 123, and the existing category ratios. This is a coarse estimate, not a verified METRO order. Snapshot preserves old/new note and all changed values. Preflight/apply/verify/rollback require unchanged, unassigned and unprocessed state; no reseed.
