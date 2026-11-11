@@ -1,0 +1,7 @@
+# SNS: партия 16 — «Верный», Петро-Славянка
+
+`evidence.kind`: `verny_petroslavyanka_gln`. На момент подготовки в whitelist карты отсутствует; для автоматического допуска нужна отдельная поддержка типа.
+
+Подготовлены 10 заявок GLN 4640014341094, Санкт-Петербург, Петро-Славянка, Софийская, 96 корпус 2 литера А. [Справочник перевозок](https://app.pooling.me/calendar?carTypes=Tent&carrierIds=5f3eac39f600470001c7c902&clientIds=5d2dd3d6a57a240e10b8584d&productTypes=Food&shippingRegionIds=5bf87204dc28430b4422a7f9) связывает GLN с точным адресом и сетью «Верный»; [Яндекс Карты](https://yandex.com/maps/2/saint-petersburg/house/sofiyskaya_ulitsa_96k2/Z0kYcgBjSkEEQFtjfXRzcHVqYg%3D%3D/) показывают склад «Верный» и точку здания 59.821996/30.473343. Пять заявок подтверждаются также прямым адресом BLC. Въезд не подтверждён.
+
+Все 10 заявок на момент снимка не назначены, имеют условные координаты 55.7558/37.6173. Защищены 838 ранее обработанных ST с учётом коррекций; ST и ADDR партий 9–16 не пересекаются. Снимок, manifest и SQL preflight/apply/rollback/verify защищают источники, координаты, назначения, уникальность ST→ADDR, внешнее использование адресов и матрицу. Read-only preflight прошёл, SQL разобран Oracle; база не изменялась. До применения закрепить ревизию, дождаться согласованной паузы писателей и повторить `api/wms_api_server/.venv/Scripts/python.exe scripts/check_sns_coordinate_batch16.py`. После применения выполнить verify, API и slow SQL; rollback на живых данных не исполнялся.
