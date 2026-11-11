@@ -32,6 +32,7 @@ CONFIG = {
     40: ('44.870172', '39.17243', 10, 'x5_kochkin_address_inferred'),
     41: ('54.293974', '48.258319', 13, 'gulliver_ulyanovsk_site_inferred'),
     42: ('57.778842', '41.004266', 10, 'delta_kostroma_site_inferred'),
+    43: ('55.000988', '73.164923', 4, 'x5_omsk_conflicting_sources_inferred'),
 }
 
 def generate(n):
@@ -69,12 +70,15 @@ def generate(n):
         protected_map[r['st']] = r
     protected_rows = list(protected_map.values())""")
     src = src.replace('len(protected_st) != 838 or len(protected_addr) != 838', 'len(protected_st) != 924 or len(protected_addr) != 924')
-    if n in (37, 38, 39, 40, 41, 42):
+    if n in (37, 38, 39, 40, 41, 42, 43):
         src = src.replace('PRIOR_NEW = (15, 9, 10, 11, 12, 13, 14, 16)', 'PRIOR_NEW = (15, 9, 10, 11, 12, 13, 14, 16, 29, 30, 31, 32, 33, 34, 35, 36)')
         src = src.replace('len(protected_st) != 924 or len(protected_addr) != 924', 'len(protected_st) != 1026 or len(protected_addr) != 1026')
-    if n in (39, 40, 41, 42):
+    if n in (39, 40, 41, 42, 43):
         src = src.replace('PRIOR_NEW = (15, 9, 10, 11, 12, 13, 14, 16, 29, 30, 31, 32, 33, 34, 35, 36)', 'PRIOR_NEW = (15, 9, 10, 11, 12, 13, 14, 16, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38)')
         src = src.replace('len(protected_st) != 1026 or len(protected_addr) != 1026', 'len(protected_st) != 1042 or len(protected_addr) != 1042')
+    if n == 43:
+        src = src.replace('34, 35, 36, 37, 38)', '34, 35, 36, 37, 38, 42)')
+        src = src.replace('len(protected_st) != 1042 or len(protected_addr) != 1042', 'len(protected_st) != 1052 or len(protected_addr) != 1052')
     start = src.index('        if (gln == \'4640014341094\'')
     end = src.index('        if evidence is None:', start)
     replacement = f'''        candidates = [v for v in address_evidence.values() if str(v.get('latitude')) == '{lat}' and str(v.get('longitude')) == '{lon}']
@@ -121,10 +125,12 @@ def generate(n):
     check = check.replace("    runtime = source('sns_dispatch_addresses.json')", "    address_evidence = source('gln_geo_existing_address_coordinates.json')['addresses']\n    for key, expected in snapshot['selected_address_evidence'].items():\n        if address_evidence.get(key) != expected:\n            raise RuntimeError('Selected address evidence changed: ' + key)\n    runtime = source('sns_dispatch_addresses.json')")
     check = check.replace("        cur.execute(plsql('000_preflight.sql'))", "        for number in (15, 9, 10, 11, 12, 13, 14, 16):\n            prior = ROOT / f'db/migrations/2026-11-11_sns_coordinates_batch{number}/003_verify.sql'\n            text = prior.read_text(encoding='utf8')\n            cur.execute('DECLARE' + text.split('DECLARE', 1)[1].rsplit('/', 1)[0])\n        cur.execute(plsql('000_preflight.sql'))")
     check = check.replace("        cur.execute(plsql('000_preflight.sql'))", "        correction = ROOT / 'db/migrations/2026-11-11_sns_serov_gln_correction/003_verify.sql'\n        text = correction.read_text(encoding='utf8')\n        cur.execute('DECLARE' + text.split('DECLARE', 1)[1].rsplit('/', 1)[0])\n        cur.execute(plsql('000_preflight.sql'))")
-    if n in (37, 38, 39, 40, 41, 42):
+    if n in (37, 38, 39, 40, 41, 42, 43):
         check = check.replace('for number in (15, 9, 10, 11, 12, 13, 14, 16):', 'for number in (15, 9, 10, 11, 12, 13, 14, 16, 29, 30, 31, 32, 33, 34, 35, 36):')
-    if n in (39, 40, 41, 42):
+    if n in (39, 40, 41, 42, 43):
         check = check.replace('for number in (15, 9, 10, 11, 12, 13, 14, 16, 29, 30, 31, 32, 33, 34, 35, 36):', 'for number in (15, 9, 10, 11, 12, 13, 14, 16, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38):')
+    if n == 43:
+        check = check.replace('34, 35, 36, 37, 38):', '34, 35, 36, 37, 38, 42):')
     checker.write_text(check, encoding='utf8')
 
 if __name__ == '__main__':
