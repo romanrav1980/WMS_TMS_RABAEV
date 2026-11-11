@@ -1,0 +1,545 @@
+{
+  "migration_id": "2026-11-11-sns-5post-gln-correction",
+  "prepared_at_utc": "2026-11-11T00:24:05.019932+00:00",
+  "source_sha256": {
+    "api\\wms_api_server\\runtime\\sns_dispatch_addresses.json": "8bf9a7c7ac85161359c8e417c124d02cc62c6b9b98e0c9f853c4f579ebb6d5ee",
+    "tmp\\sns_5post_regulations.pdf": "69581f8d1b09eed8f0c4dd4ef39bbd356284ef7c24d6ae00cc45c48c07967b0e",
+    "SNS График поставок\\EXPORT1.XLSX": "bb7f61ba1b63cb5d48bdd2d0d3d7ca16aafaa48459098c1f43994337b81a4500",
+    "SNS График поставок\\data\\october.json": "4f314412fd9230369331d512ac3cbe990e8ddac71215529c0af82baee7cc5917",
+    "db\\migrations\\2026-11-11_sns_coordinates_batch1\\snapshot.json": "d42641fa9bff87707a3c33f8d69100851fc56d6a45c9127ad9022d88b3f44cf4",
+    "db\\migrations\\2026-11-11_sns_coordinates_batch1\\manifest.json": "7277349b9a09e0e71d27dbdb0328b5eb0906e79b2ea6a7679a695cbaf02ff4ef",
+    "db\\migrations\\2026-11-11_sns_coordinates_batch2\\snapshot.json": "19c7fe5d195a6cc5a6ee9b14ac439737a370113c6aaa4a731387d97ec19eb1b2",
+    "db\\migrations\\2026-11-11_sns_coordinates_batch2\\manifest.json": "39051f1cbf722a4d8b88e603ca00737d4792be66f2c48d478e208524f0ad0c7d",
+    "db\\migrations\\2026-11-11_sns_coordinates_batch3\\snapshot.json": "527a1019a4ac7cee8f8d79b6e626eb492d260f1d83e59bc407e69655061c553f",
+    "db\\migrations\\2026-11-11_sns_coordinates_batch3\\manifest.json": "c23ef0b8b57b6dbb21ffabed0417d4aa1ca5aac338f7e099df81393bc9113465",
+    "db\\migrations\\2026-11-11_sns_coordinates_batch4\\snapshot.json": "18960515e5ca2c5f486a62fd5f720557c3b1dd4c9c562a9d73bb8d02820c8b9e",
+    "db\\migrations\\2026-11-11_sns_coordinates_batch4\\manifest.json": "8576276bade24b6001769d2d81dadfb3236199a7d2c45fe59fa92f63eca6aa58",
+    "db\\migrations\\2026-11-11_sns_coordinates_batch5\\snapshot.json": "ba6738cb6e4d81d2f38e48a3bb7647c692cc71fde2be438023ca0d185595a7df",
+    "db\\migrations\\2026-11-11_sns_coordinates_batch5\\manifest.json": "0d2c729d728636d2e975e9c842c8fc5347c9d0c7eb3e3f1937295de2b20c2018",
+    "db\\migrations\\2026-11-11_sns_coordinates_batch6\\snapshot.json": "bd036d532d0b9c5a6ee5dfcf97533a9ae6021b5b137f71a2094b3f148aea0baf",
+    "db\\migrations\\2026-11-11_sns_coordinates_batch6\\manifest.json": "351cc7818047dfc1a2be29e28044238bd95d3f7101db389134cc5dad28b30174"
+  },
+  "count": 19,
+  "counts_by_gln": {
+    "4606038231667": 9,
+    "4606038291920": 10
+  },
+  "rows": [
+    {
+      "st": "SNSD-DRI-7710586428",
+      "addr": "SNSD-Пятерочка Волга-740",
+      "old_lat": "55.7558",
+      "old_lon": "37.6173",
+      "new_lat": "55.847156",
+      "new_lon": "48.838426",
+      "trip": null,
+      "gln": "4606038231667",
+      "runtime_address": "422540,Татарстан Респ,Зеленодольский р-н,Зеленодольск г,ЗДАНИЕ 3,ПАВ3П15-01",
+      "evidence": {
+        "url": "https://fivepost.ru/files/public/%D0%A0%D0%B5%D0%B3%D0%BB%D0%B0%D0%BC%D0%B5%D0%BD%D1%82.pdf",
+        "page": 33,
+        "confirmation": "owner-provided GLN-to-5Post mapping"
+      }
+    },
+    {
+      "st": "SNSD-DRI-7711415498",
+      "addr": "SNSD-ООО «Агроторг»-792",
+      "old_lat": "57.15338",
+      "old_lon": "65.685415",
+      "new_lat": "57.153380",
+      "new_lon": "65.685415",
+      "trip": null,
+      "gln": "4606038291920",
+      "runtime_address": "625034,Тюменская обл,Тюмень г,Камчатская ул,194, стр22",
+      "evidence": {
+        "url": "https://fivepost.ru/files/public/%D0%A0%D0%B5%D0%B3%D0%BB%D0%B0%D0%BC%D0%B5%D0%BD%D1%82.pdf",
+        "page": 35,
+        "confirmation": "owner-provided GLN-to-5Post mapping"
+      }
+    },
+    {
+      "st": "SNSD-DRI-7713299491",
+      "addr": "SNSD-Пятерочка Волга-1071",
+      "old_lat": "55.7558",
+      "old_lon": "37.6173",
+      "new_lat": "55.847156",
+      "new_lon": "48.838426",
+      "trip": null,
+      "gln": "4606038231667",
+      "runtime_address": "422540,Татарстан Респ,Зеленодольский р-н,Зеленодольск г,ЗДАНИЕ 3,ПАВ3П15-01",
+      "evidence": {
+        "url": "https://fivepost.ru/files/public/%D0%A0%D0%B5%D0%B3%D0%BB%D0%B0%D0%BC%D0%B5%D0%BD%D1%82.pdf",
+        "page": 33,
+        "confirmation": "owner-provided GLN-to-5Post mapping"
+      }
+    },
+    {
+      "st": "SNSD-DRI-7713306078",
+      "addr": "SNSD-ООО «Агроторг»-1075",
+      "old_lat": "57.15338",
+      "old_lon": "65.685415",
+      "new_lat": "57.153380",
+      "new_lon": "65.685415",
+      "trip": null,
+      "gln": "4606038291920",
+      "runtime_address": "625034,Тюменская обл,Тюмень г,Камчатская ул,194, стр22",
+      "evidence": {
+        "url": "https://fivepost.ru/files/public/%D0%A0%D0%B5%D0%B3%D0%BB%D0%B0%D0%BC%D0%B5%D0%BD%D1%82.pdf",
+        "page": 35,
+        "confirmation": "owner-provided GLN-to-5Post mapping"
+      }
+    },
+    {
+      "st": "SNSD-DRI-7715172754",
+      "addr": "SNSD-ООО «Агроторг»-1368",
+      "old_lat": "57.15338",
+      "old_lon": "65.685415",
+      "new_lat": "57.153380",
+      "new_lon": "65.685415",
+      "trip": null,
+      "gln": "4606038291920",
+      "runtime_address": "625034,Тюменская обл,Тюмень г,Камчатская ул,194, стр22",
+      "evidence": {
+        "url": "https://fivepost.ru/files/public/%D0%A0%D0%B5%D0%B3%D0%BB%D0%B0%D0%BC%D0%B5%D0%BD%D1%82.pdf",
+        "page": 35,
+        "confirmation": "owner-provided GLN-to-5Post mapping"
+      }
+    },
+    {
+      "st": "SNSD-DRI-7715172959",
+      "addr": "SNSD-Пятерочка Волга-1369",
+      "old_lat": "55.7558",
+      "old_lon": "37.6173",
+      "new_lat": "55.847156",
+      "new_lon": "48.838426",
+      "trip": null,
+      "gln": "4606038231667",
+      "runtime_address": "422540,Татарстан Респ,Зеленодольский р-н,Зеленодольск г,ЗДАНИЕ 3,ПАВ3П15-01",
+      "evidence": {
+        "url": "https://fivepost.ru/files/public/%D0%A0%D0%B5%D0%B3%D0%BB%D0%B0%D0%BC%D0%B5%D0%BD%D1%82.pdf",
+        "page": 33,
+        "confirmation": "owner-provided GLN-to-5Post mapping"
+      }
+    },
+    {
+      "st": "SNSD-DRI-7716973813",
+      "addr": "SNSD-ООО «Агроторг»-1622",
+      "old_lat": "57.15338",
+      "old_lon": "65.685415",
+      "new_lat": "57.153380",
+      "new_lon": "65.685415",
+      "trip": null,
+      "gln": "4606038291920",
+      "runtime_address": "625034,Тюменская обл,Тюмень г,Камчатская ул,194, стр22",
+      "evidence": {
+        "url": "https://fivepost.ru/files/public/%D0%A0%D0%B5%D0%B3%D0%BB%D0%B0%D0%BC%D0%B5%D0%BD%D1%82.pdf",
+        "page": 35,
+        "confirmation": "owner-provided GLN-to-5Post mapping"
+      }
+    },
+    {
+      "st": "SNSD-DRI-7717031096",
+      "addr": "SNSD-Пятерочка Волга-1625",
+      "old_lat": "55.7558",
+      "old_lon": "37.6173",
+      "new_lat": "55.847156",
+      "new_lon": "48.838426",
+      "trip": null,
+      "gln": "4606038231667",
+      "runtime_address": "422540,Татарстан Респ,Зеленодольский р-н,Зеленодольск г,ЗДАНИЕ 3,ПАВ3П15-01",
+      "evidence": {
+        "url": "https://fivepost.ru/files/public/%D0%A0%D0%B5%D0%B3%D0%BB%D0%B0%D0%BC%D0%B5%D0%BD%D1%82.pdf",
+        "page": 33,
+        "confirmation": "owner-provided GLN-to-5Post mapping"
+      }
+    },
+    {
+      "st": "SNSD-DRI-7718919342",
+      "addr": "SNSD-ООО «Агроторг»-1896",
+      "old_lat": "57.15338",
+      "old_lon": "65.685415",
+      "new_lat": "57.153380",
+      "new_lon": "65.685415",
+      "trip": null,
+      "gln": "4606038291920",
+      "runtime_address": "625034,Тюменская обл,Тюмень г,Камчатская ул,194, стр22",
+      "evidence": {
+        "url": "https://fivepost.ru/files/public/%D0%A0%D0%B5%D0%B3%D0%BB%D0%B0%D0%BC%D0%B5%D0%BD%D1%82.pdf",
+        "page": 35,
+        "confirmation": "owner-provided GLN-to-5Post mapping"
+      }
+    },
+    {
+      "st": "SNSD-TOB-7711417907",
+      "addr": "SNSD-ООО «Агроторг»-16",
+      "old_lat": "57.1560763",
+      "old_lon": "65.6770897",
+      "new_lat": "57.153380",
+      "new_lon": "65.685415",
+      "trip": null,
+      "gln": "4606038291920",
+      "runtime_address": "625034, Тюменская область, г. Тюмень, Камчатская ул. 194 стр.22;",
+      "evidence": {
+        "url": "https://fivepost.ru/files/public/%D0%A0%D0%B5%D0%B3%D0%BB%D0%B0%D0%BC%D0%B5%D0%BD%D1%82.pdf",
+        "page": 35,
+        "confirmation": "owner-provided GLN-to-5Post mapping"
+      }
+    },
+    {
+      "st": "SNSD-TOB-7711428067",
+      "addr": "SNSD-Пятерочка Волга-17",
+      "old_lat": "55.8565954",
+      "old_lon": "48.8370515",
+      "new_lat": "55.847156",
+      "new_lon": "48.838426",
+      "trip": null,
+      "gln": "4606038231667",
+      "runtime_address": "420000, Татарстан Респ, Зеленодольский р-н, Зеленодольск г, технополис Новая Тура промзона, павильон № 3",
+      "evidence": {
+        "url": "https://fivepost.ru/files/public/%D0%A0%D0%B5%D0%B3%D0%BB%D0%B0%D0%BC%D0%B5%D0%BD%D1%82.pdf",
+        "page": 33,
+        "confirmation": "owner-provided GLN-to-5Post mapping"
+      }
+    },
+    {
+      "st": "SNSD-TOB-7713299497",
+      "addr": "SNSD-Пятерочка Волга-197",
+      "old_lat": "55.8565954",
+      "old_lon": "48.8370515",
+      "new_lat": "55.847156",
+      "new_lon": "48.838426",
+      "trip": null,
+      "gln": "4606038231667",
+      "runtime_address": "420000, Татарстан Респ, Зеленодольский р-н, Зеленодольск г, технополис Новая Тура промзона, павильон № 3",
+      "evidence": {
+        "url": "https://fivepost.ru/files/public/%D0%A0%D0%B5%D0%B3%D0%BB%D0%B0%D0%BC%D0%B5%D0%BD%D1%82.pdf",
+        "page": 33,
+        "confirmation": "owner-provided GLN-to-5Post mapping"
+      }
+    },
+    {
+      "st": "SNSD-TOB-7713306082",
+      "addr": "SNSD-ООО «Агроторг»-201",
+      "old_lat": "57.1560763",
+      "old_lon": "65.6770897",
+      "new_lat": "57.153380",
+      "new_lon": "65.685415",
+      "trip": null,
+      "gln": "4606038291920",
+      "runtime_address": "625034, Тюменская область, г. Тюмень, Камчатская ул. 194 стр.22;",
+      "evidence": {
+        "url": "https://fivepost.ru/files/public/%D0%A0%D0%B5%D0%B3%D0%BB%D0%B0%D0%BC%D0%B5%D0%BD%D1%82.pdf",
+        "page": 35,
+        "confirmation": "owner-provided GLN-to-5Post mapping"
+      }
+    },
+    {
+      "st": "SNSD-TOB-7715172755",
+      "addr": "SNSD-ООО «Агроторг»-347",
+      "old_lat": "57.1560763",
+      "old_lon": "65.6770897",
+      "new_lat": "57.153380",
+      "new_lon": "65.685415",
+      "trip": null,
+      "gln": "4606038291920",
+      "runtime_address": "625034, Тюменская область, г. Тюмень, Камчатская ул. 194 стр.22;",
+      "evidence": {
+        "url": "https://fivepost.ru/files/public/%D0%A0%D0%B5%D0%B3%D0%BB%D0%B0%D0%BC%D0%B5%D0%BD%D1%82.pdf",
+        "page": 35,
+        "confirmation": "owner-provided GLN-to-5Post mapping"
+      }
+    },
+    {
+      "st": "SNSD-TOB-7715172960",
+      "addr": "SNSD-Пятерочка Волга-348",
+      "old_lat": "55.8565954",
+      "old_lon": "48.8370515",
+      "new_lat": "55.847156",
+      "new_lon": "48.838426",
+      "trip": null,
+      "gln": "4606038231667",
+      "runtime_address": "420000, Татарстан Респ, Зеленодольский р-н, Зеленодольск г, технополис Новая Тура промзона, павильон № 3",
+      "evidence": {
+        "url": "https://fivepost.ru/files/public/%D0%A0%D0%B5%D0%B3%D0%BB%D0%B0%D0%BC%D0%B5%D0%BD%D1%82.pdf",
+        "page": 33,
+        "confirmation": "owner-provided GLN-to-5Post mapping"
+      }
+    },
+    {
+      "st": "SNSD-TOB-7716973831",
+      "addr": "SNSD-ООО «Агроторг»-516",
+      "old_lat": "57.1560763",
+      "old_lon": "65.6770897",
+      "new_lat": "57.153380",
+      "new_lon": "65.685415",
+      "trip": null,
+      "gln": "4606038291920",
+      "runtime_address": "625034, Тюменская область, г. Тюмень, Камчатская ул. 194 стр.22;",
+      "evidence": {
+        "url": "https://fivepost.ru/files/public/%D0%A0%D0%B5%D0%B3%D0%BB%D0%B0%D0%BC%D0%B5%D0%BD%D1%82.pdf",
+        "page": 35,
+        "confirmation": "owner-provided GLN-to-5Post mapping"
+      }
+    },
+    {
+      "st": "SNSD-TOB-7717031097",
+      "addr": "SNSD-Пятерочка Волга-519",
+      "old_lat": "55.8565954",
+      "old_lon": "48.8370515",
+      "new_lat": "55.847156",
+      "new_lon": "48.838426",
+      "trip": null,
+      "gln": "4606038231667",
+      "runtime_address": "420000, Татарстан Респ, Зеленодольский р-н, Зеленодольск г, технополис Новая Тура промзона, павильон № 3",
+      "evidence": {
+        "url": "https://fivepost.ru/files/public/%D0%A0%D0%B5%D0%B3%D0%BB%D0%B0%D0%BC%D0%B5%D0%BD%D1%82.pdf",
+        "page": 33,
+        "confirmation": "owner-provided GLN-to-5Post mapping"
+      }
+    },
+    {
+      "st": "SNSD-TOB-7718919343",
+      "addr": "SNSD-ООО «Агроторг»-659",
+      "old_lat": "57.1560763",
+      "old_lon": "65.6770897",
+      "new_lat": "57.153380",
+      "new_lon": "65.685415",
+      "trip": null,
+      "gln": "4606038291920",
+      "runtime_address": "625034, Тюменская область, г. Тюмень, Камчатская ул. 194 стр.22;",
+      "evidence": {
+        "url": "https://fivepost.ru/files/public/%D0%A0%D0%B5%D0%B3%D0%BB%D0%B0%D0%BC%D0%B5%D0%BD%D1%82.pdf",
+        "page": 35,
+        "confirmation": "owner-provided GLN-to-5Post mapping"
+      }
+    },
+    {
+      "st": "SNSD-TOB-7718922442",
+      "addr": "SNSD-Пятерочка Волга-661",
+      "old_lat": "55.8565954",
+      "old_lon": "48.8370515",
+      "new_lat": "55.847156",
+      "new_lon": "48.838426",
+      "trip": null,
+      "gln": "4606038231667",
+      "runtime_address": "420000, Татарстан Респ, Зеленодольский р-н, Зеленодольск г, технополис Новая Тура промзона, павильон № 3",
+      "evidence": {
+        "url": "https://fivepost.ru/files/public/%D0%A0%D0%B5%D0%B3%D0%BB%D0%B0%D0%BC%D0%B5%D0%BD%D1%82.pdf",
+        "page": 33,
+        "confirmation": "owner-provided GLN-to-5Post mapping"
+      }
+    }
+  ],
+  "selected_runtime": {
+    "SNSD-DRI-7710586428": {
+      "city": "Зеленодольск",
+      "district": "Зеленодольский район",
+      "address": "422540,Татарстан Респ,Зеленодольский р-н,Зеленодольск г,ЗДАНИЕ 3,ПАВ3П15-01",
+      "receiver": "Х5 RG",
+      "lat": "",
+      "lon": "",
+      "osm": "",
+      "coordinate_source": "Координаты проверяются"
+    },
+    "SNSD-DRI-7711415498": {
+      "city": "ТЮМЕНЬ",
+      "district": "Ленинский административный округ",
+      "address": "625034,Тюменская обл,Тюмень г,Камчатская ул,194, стр22",
+      "receiver": "Х5 RG",
+      "lat": "",
+      "lon": "",
+      "osm": "",
+      "coordinate_source": "Координаты проверяются"
+    },
+    "SNSD-DRI-7713299491": {
+      "city": "Зеленодольск",
+      "district": "Зеленодольский район",
+      "address": "422540,Татарстан Респ,Зеленодольский р-н,Зеленодольск г,ЗДАНИЕ 3,ПАВ3П15-01",
+      "receiver": "Х5 RG",
+      "lat": "",
+      "lon": "",
+      "osm": "",
+      "coordinate_source": "Координаты проверяются"
+    },
+    "SNSD-DRI-7713306078": {
+      "city": "ТЮМЕНЬ",
+      "district": "Ленинский административный округ",
+      "address": "625034,Тюменская обл,Тюмень г,Камчатская ул,194, стр22",
+      "receiver": "Х5 RG",
+      "lat": "",
+      "lon": "",
+      "osm": "",
+      "coordinate_source": "Координаты проверяются"
+    },
+    "SNSD-DRI-7715172754": {
+      "city": "ТЮМЕНЬ",
+      "district": "Ленинский административный округ",
+      "address": "625034,Тюменская обл,Тюмень г,Камчатская ул,194, стр22",
+      "receiver": "Х5 RG",
+      "lat": "",
+      "lon": "",
+      "osm": "",
+      "coordinate_source": "Координаты проверяются"
+    },
+    "SNSD-DRI-7715172959": {
+      "city": "Зеленодольск",
+      "district": "Зеленодольский район",
+      "address": "422540,Татарстан Респ,Зеленодольский р-н,Зеленодольск г,ЗДАНИЕ 3,ПАВ3П15-01",
+      "receiver": "Х5 RG",
+      "lat": "",
+      "lon": "",
+      "osm": "",
+      "coordinate_source": "Координаты проверяются"
+    },
+    "SNSD-DRI-7716973813": {
+      "city": "ТЮМЕНЬ",
+      "district": "Ленинский административный округ",
+      "address": "625034,Тюменская обл,Тюмень г,Камчатская ул,194, стр22",
+      "receiver": "Х5 RG",
+      "lat": "",
+      "lon": "",
+      "osm": "",
+      "coordinate_source": "Координаты проверяются"
+    },
+    "SNSD-DRI-7717031096": {
+      "city": "Зеленодольск",
+      "district": "Зеленодольский район",
+      "address": "422540,Татарстан Респ,Зеленодольский р-н,Зеленодольск г,ЗДАНИЕ 3,ПАВ3П15-01",
+      "receiver": "Х5 RG",
+      "lat": "",
+      "lon": "",
+      "osm": "",
+      "coordinate_source": "Координаты проверяются"
+    },
+    "SNSD-DRI-7718919342": {
+      "city": "ТЮМЕНЬ",
+      "district": "Ленинский административный округ",
+      "address": "625034,Тюменская обл,Тюмень г,Камчатская ул,194, стр22",
+      "receiver": "Х5 RG",
+      "lat": "",
+      "lon": "",
+      "osm": "",
+      "coordinate_source": "Координаты проверяются"
+    },
+    "SNSD-TOB-7711417907": {
+      "city": "Тюмень",
+      "district": "Энтузиастов",
+      "address": "625034, Тюменская область, г. Тюмень, Камчатская ул. 194 стр.22;",
+      "receiver": "ООО «Агроторг»",
+      "lat": "",
+      "lon": "",
+      "osm": "",
+      "source": "https://altlog.ru/spravochnik-adresov-gln",
+      "gln": "4606038291920",
+      "coordinate_source": "Координаты проверяются"
+    },
+    "SNSD-TOB-7711428067": {
+      "city": "Зеленодольск",
+      "district": "Зеленодольский район",
+      "address": "420000, Татарстан Респ, Зеленодольский р-н, Зеленодольск г, технополис Новая Тура промзона, павильон № 3",
+      "receiver": "Пятерочка Волга",
+      "lat": "",
+      "lon": "",
+      "osm": "",
+      "source": "https://altlog.ru/spravochnik-adresov-gln",
+      "gln": "4606038231667",
+      "coordinate_source": "Координаты проверяются"
+    },
+    "SNSD-TOB-7713299497": {
+      "city": "Зеленодольск",
+      "district": "Зеленодольский район",
+      "address": "420000, Татарстан Респ, Зеленодольский р-н, Зеленодольск г, технополис Новая Тура промзона, павильон № 3",
+      "receiver": "Пятерочка Волга",
+      "lat": "",
+      "lon": "",
+      "osm": "",
+      "source": "https://altlog.ru/spravochnik-adresov-gln",
+      "gln": "4606038231667",
+      "coordinate_source": "Координаты проверяются"
+    },
+    "SNSD-TOB-7713306082": {
+      "city": "Тюмень",
+      "district": "Энтузиастов",
+      "address": "625034, Тюменская область, г. Тюмень, Камчатская ул. 194 стр.22;",
+      "receiver": "ООО «Агроторг»",
+      "lat": "",
+      "lon": "",
+      "osm": "",
+      "source": "https://altlog.ru/spravochnik-adresov-gln",
+      "gln": "4606038291920",
+      "coordinate_source": "Координаты проверяются"
+    },
+    "SNSD-TOB-7715172755": {
+      "city": "Тюмень",
+      "district": "Энтузиастов",
+      "address": "625034, Тюменская область, г. Тюмень, Камчатская ул. 194 стр.22;",
+      "receiver": "ООО «Агроторг»",
+      "lat": "",
+      "lon": "",
+      "osm": "",
+      "source": "https://altlog.ru/spravochnik-adresov-gln",
+      "gln": "4606038291920",
+      "coordinate_source": "Координаты проверяются"
+    },
+    "SNSD-TOB-7715172960": {
+      "city": "Зеленодольск",
+      "district": "Зеленодольский район",
+      "address": "420000, Татарстан Респ, Зеленодольский р-н, Зеленодольск г, технополис Новая Тура промзона, павильон № 3",
+      "receiver": "Пятерочка Волга",
+      "lat": "",
+      "lon": "",
+      "osm": "",
+      "source": "https://altlog.ru/spravochnik-adresov-gln",
+      "gln": "4606038231667",
+      "coordinate_source": "Координаты проверяются"
+    },
+    "SNSD-TOB-7716973831": {
+      "city": "Тюмень",
+      "district": "Энтузиастов",
+      "address": "625034, Тюменская область, г. Тюмень, Камчатская ул. 194 стр.22;",
+      "receiver": "ООО «Агроторг»",
+      "lat": "",
+      "lon": "",
+      "osm": "",
+      "source": "https://altlog.ru/spravochnik-adresov-gln",
+      "gln": "4606038291920",
+      "coordinate_source": "Координаты проверяются"
+    },
+    "SNSD-TOB-7717031097": {
+      "city": "Зеленодольск",
+      "district": "Зеленодольский район",
+      "address": "420000, Татарстан Респ, Зеленодольский р-н, Зеленодольск г, технополис Новая Тура промзона, павильон № 3",
+      "receiver": "Пятерочка Волга",
+      "lat": "",
+      "lon": "",
+      "osm": "",
+      "source": "https://altlog.ru/spravochnik-adresov-gln",
+      "gln": "4606038231667",
+      "coordinate_source": "Координаты проверяются"
+    },
+    "SNSD-TOB-7718919343": {
+      "city": "Тюмень",
+      "district": "Энтузиастов",
+      "address": "625034, Тюменская область, г. Тюмень, Камчатская ул. 194 стр.22;",
+      "receiver": "ООО «Агроторг»",
+      "lat": "",
+      "lon": "",
+      "osm": "",
+      "source": "https://altlog.ru/spravochnik-adresov-gln",
+      "gln": "4606038291920",
+      "coordinate_source": "Координаты проверяются"
+    },
+    "SNSD-TOB-7718922442": {
+      "city": "Зеленодольск",
+      "district": "Зеленодольский район",
+      "address": "420000, Татарстан Респ, Зеленодольский р-н, Зеленодольск г, технополис Новая Тура промзона, павильон № 3",
+      "receiver": "Пятерочка Волга",
+      "lat": "",
+      "lon": "",
+      "osm": "",
+      "source": "https://altlog.ru/spravochnik-adresov-gln",
+      "gln": "4606038231667",
+      "coordinate_source": "Координаты проверяются"
+    }
+  }
+}
