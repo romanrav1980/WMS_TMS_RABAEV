@@ -1,0 +1,8 @@
+{
+  "live_source_sha256": "3fb9afa4291b7fd69b09b8183e19b9630072f053d051444a1d4a836c69867973",
+  "files": {
+    "001_apply.sql": "02197c39d8341dfe82f614a4645fe75c3eaf7bd8640e03acb80e479c692ebcde",
+    "002_rollback.sql": "954e5adb64e27491166d43f7e0f73d0f02e279060a58eb79dee4292350775b04",
+    "003_verify.sql": "5c111f884677cab3c27b3d3da0a3ff23274d4aeb9bfcce8c52b11f724760a582"
+  }
+}
