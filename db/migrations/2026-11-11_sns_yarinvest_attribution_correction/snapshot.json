@@ -1,0 +1,137 @@
+{
+  "migration_id": "2026-11-11-sns-yarinvest-attribution-correction",
+  "prepared_at_utc": "2026-11-11T02:57:08.907901+00:00",
+  "source_sha256": {
+    "api\\wms_api_server\\runtime\\sns_dispatch_addresses.json": "06ff5a25058dbe8f633078e761709744b825f406526bdff25d62982673b99a3c",
+    "SNS График поставок\\data\\gln_geo_existing_address_coordinates.json": "fca8b6cc4b78af81137c24f0ad1f47f01d83d3030fd609b0caa5512077a62e01",
+    "db\\migrations\\2026-11-11_sns_coordinates_batch83\\snapshot.json": "74cc6357813fd376fe64b3b6d4a4d1828000392d417e6bff4fba89e6c2cea6bb",
+    "db\\migrations\\2026-11-11_sns_coordinates_batch83\\manifest.json": "171e40ea4a5f3387fad29b518da94e37533b92376bf40ff808596a7c8079e374"
+  },
+  "count": 2,
+  "rows": [
+    {
+      "st": "SNSD-DRI-000009271",
+      "addr": "SNSD-ООО \"Яринвест\"-787",
+      "old_lat": "57.778786",
+      "old_lon": "41.004265",
+      "new_lat": "57.778786",
+      "new_lon": "41.004265",
+      "trip": null,
+      "evidence": {
+        "kind": "research_attribution_correction",
+        "url": "https://companies.rbc.ru/id/1127604000215-ooo-yarinvest/",
+        "verification": "RBC lists Yarinvest legal office at Zelenaya 11 building 3 room 12b floor 4. Research identified a coordinate for the office; it was not independently verified. The receiving warehouse and gates are unverified; other Delta orders at the same street address have their own coordinates.",
+        "precision": "estimated location; receiving gate and section unverified",
+        "location_quality": "office_area_estimate_user_coordinate_unverified",
+        "additional_sources": [
+          "https://saby.ru/help/edi/clients/network/liga/"
+        ],
+        "alternative_coordinates": null
+      },
+      "previous_evidence": {
+        "kind": "runtime_geodata_inferred",
+        "url": "https://companies.rbc.ru/id/1127604000215-ooo-yarinvest/",
+        "gln": "",
+        "address": "156019,Кострома г,Зеленая ул,11",
+        "location_quality": "office_area_estimate_user_coordinate_unverified",
+        "verification": "RBC lists Yarinvest legal office at Zelenaya 11 building 3 room 12b floor 4. Coordinate supplied by user for the office; it was not independently verified. The receiving warehouse and gates are unverified; other Delta orders at the same street address have their own coordinates.",
+        "precision": "estimated location; receiving gate and section unverified",
+        "address_equivalence": null,
+        "additional_sources": [
+          "https://saby.ru/help/edi/clients/network/liga/"
+        ],
+        "address_source": null,
+        "building_source": null,
+        "alternative_coordinates": null,
+        "alternative_addresses": null,
+        "alternatives": null,
+        "fivepost_comparison": null
+      }
+    },
+    {
+      "st": "SNSD-DRI-000009306",
+      "addr": "SNSD-ООО \"Яринвест\"-1257",
+      "old_lat": "57.778786",
+      "old_lon": "41.004265",
+      "new_lat": "57.778786",
+      "new_lon": "41.004265",
+      "trip": null,
+      "evidence": {
+        "kind": "research_attribution_correction",
+        "url": "https://companies.rbc.ru/id/1127604000215-ooo-yarinvest/",
+        "verification": "RBC lists Yarinvest legal office at Zelenaya 11 building 3 room 12b floor 4. Research identified a coordinate for the office; it was not independently verified. The receiving warehouse and gates are unverified; other Delta orders at the same street address have their own coordinates.",
+        "precision": "estimated location; receiving gate and section unverified",
+        "location_quality": "office_area_estimate_user_coordinate_unverified",
+        "additional_sources": [
+          "https://saby.ru/help/edi/clients/network/liga/"
+        ],
+        "alternative_coordinates": null
+      },
+      "previous_evidence": {
+        "kind": "runtime_geodata_inferred",
+        "url": "https://companies.rbc.ru/id/1127604000215-ooo-yarinvest/",
+        "gln": "",
+        "address": "156019,Кострома г,Зеленая ул,11",
+        "location_quality": "office_area_estimate_user_coordinate_unverified",
+        "verification": "RBC lists Yarinvest legal office at Zelenaya 11 building 3 room 12b floor 4. Coordinate supplied by user for the office; it was not independently verified. The receiving warehouse and gates are unverified; other Delta orders at the same street address have their own coordinates.",
+        "precision": "estimated location; receiving gate and section unverified",
+        "address_equivalence": null,
+        "additional_sources": [
+          "https://saby.ru/help/edi/clients/network/liga/"
+        ],
+        "address_source": null,
+        "building_source": null,
+        "alternative_coordinates": null,
+        "alternative_addresses": null,
+        "alternatives": null,
+        "fivepost_comparison": null
+      }
+    }
+  ],
+  "selected_runtime": {
+    "SNSD-DRI-000009271": {
+      "city": "Кострома",
+      "district": "Центральный район",
+      "address": "156019,Кострома г,Зеленая ул,11",
+      "receiver": "ООО \"Яринвест\"",
+      "lat": "57.778786",
+      "lon": "41.004265",
+      "osm": "https://companies.rbc.ru/id/1127604000215-ooo-yarinvest/",
+      "source": "Выгрузка SNS: единственный адрес SAP-получателя 1001598874",
+      "gln": "4607196224027",
+      "coordinate_source": "RBC lists Yarinvest legal office at Zelenaya 11 building 3 room 12b floor 4. Research identified a coordinate for the office; it was not independently verified. The receiving warehouse and gates are unverified; other Delta orders at the same street address have their own coordinates."
+    },
+    "SNSD-DRI-000009306": {
+      "city": "Кострома",
+      "district": "Центральный район",
+      "address": "156019,Кострома г,Зеленая ул,11",
+      "receiver": "ООО \"Яринвест\"",
+      "lat": "57.778786",
+      "lon": "41.004265",
+      "osm": "https://companies.rbc.ru/id/1127604000215-ooo-yarinvest/",
+      "source": "Выгрузка SNS: единственный адрес SAP-получателя 1001598874",
+      "gln": "4607196224027",
+      "coordinate_source": "RBC lists Yarinvest legal office at Zelenaya 11 building 3 room 12b floor 4. Research identified a coordinate for the office; it was not independently verified. The receiving warehouse and gates are unverified; other Delta orders at the same street address have their own coordinates."
+    }
+  },
+  "selected_geo": {
+    "156019костромагзеленаяул11": {
+      "normalized_address": "156019костромагзеленаяул11",
+      "address": "156019,Кострома г,Зеленая ул,11",
+      "order_ids": [
+        "SNSD-DRI-000009271",
+        "SNSD-DRI-000009306"
+      ],
+      "latitude": 57.778786,
+      "longitude": 41.004265,
+      "gln": "4607196224027",
+      "source": "https://companies.rbc.ru/id/1127604000215-ooo-yarinvest/",
+      "additional_sources": [
+        "https://saby.ru/help/edi/clients/network/liga/"
+      ],
+      "verification": "RBC lists Yarinvest legal office at Zelenaya 11 building 3 room 12b floor 4. Research identified a coordinate for the office; it was not independently verified. The receiving warehouse and gates are unverified; other Delta orders at the same street address have their own coordinates.",
+      "precision": "estimated location; receiving gate and section unverified",
+      "location_quality": "office_area_estimate_user_coordinate_unverified"
+    }
+  }
+}

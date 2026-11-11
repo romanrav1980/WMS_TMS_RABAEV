@@ -1,0 +1,79 @@
+-- MIGRATION_ID: 2026-11-11-sns-yarinvest-attribution-correction; mode: apply; source snapshot is snapshot.json.
+WHENEVER SQLERROR EXIT SQL.SQLCODE ROLLBACK
+DECLARE
+  TYPE rec IS RECORD (st VARCHAR2(255), addr VARCHAR2(255), old_lat NUMBER, old_lon NUMBER, new_lat NUMBER, new_lon NUMBER, trip NUMBER);
+  TYPE arr IS TABLE OF rec INDEX BY PLS_INTEGER;
+  v arr;
+  n NUMBER; lat NUMBER; lon NUMBER; trip NUMBER; dummy VARCHAR2(255);
+BEGIN
+  v(1).st := 'SNSD-DRI-000009271';
+  v(1).addr := 'SNSD-ООО "Яринвест"-787';
+  v(1).old_lat := 57.778786;
+  v(1).old_lon := 41.004265;
+  v(1).new_lat := 57.778786;
+  v(1).new_lon := 41.004265;
+  v(2).st := 'SNSD-DRI-000009306';
+  v(2).addr := 'SNSD-ООО "Яринвест"-1257';
+  v(2).old_lat := 57.778786;
+  v(2).old_lon := 41.004265;
+  v(2).new_lat := 57.778786;
+  v(2).new_lon := 41.004265;
+  v(1).trip := NULL;
+  v(2).trip := NULL;
+  IF SYS_CONTEXT('USERENV','CURRENT_SCHEMA') <> 'RABAEV' OR
+     SYS_CONTEXT('USERENV','SESSION_USER') <> 'RABAEV' OR
+     UPPER(SYS_CONTEXT('USERENV','DB_NAME')) <> 'ORCL' OR
+     LOWER(SYS_CONTEXT('USERENV','SERVICE_NAME')) <> 'orcl' THEN
+    RAISE_APPLICATION_ERROR(-20001,'Wrong Oracle target');
+  END IF;
+  SELECT COUNT(*) INTO n FROM RRL_SCHEMA_MIGRATIONS WHERE MIGRATION_ID='2026-11-11-sns-yarinvest-attribution-correction'
+    AND STATUS='ABSENT';
+  IF 'ABSENT'='ABSENT' THEN
+    SELECT COUNT(*) INTO n FROM RRL_SCHEMA_MIGRATIONS WHERE MIGRATION_ID='2026-11-11-sns-yarinvest-attribution-correction';
+    IF n<>0 THEN RAISE_APPLICATION_ERROR(-20002,'Migration already recorded'); END IF;
+  ELSIF n<>1 THEN RAISE_APPLICATION_ERROR(-20003,'Migration not applied'); END IF;
+  SELECT COUNT(*) INTO n FROM RRL_SCHEMA_MIGRATIONS WHERE MIGRATION_ID='2026-11-11-sns-coordinates-batch83' AND STATUS='APPLIED';
+  IF n<>1 THEN RAISE_APPLICATION_ERROR(-20015,'Previous batch must remain applied'); END IF;
+  FOR i IN 1..v.COUNT LOOP
+    IF v(i).st NOT LIKE 'SNSD-%' OR v(i).addr NOT LIKE 'SNSD-%' THEN
+      RAISE_APPLICATION_ERROR(-20004,'Outside SNS fixture');
+    END IF;
+    SELECT COUNT(*) INTO n FROM RRL_SBORKA_PALLETS WHERE ST_NUMBER=v(i).st;
+    IF n<>1 THEN RAISE_APPLICATION_ERROR(-20005,'ST not unique'); END IF;
+    SELECT ADDR,TRANSTASK_ID INTO dummy,trip FROM RRL_SBORKA_PALLETS WHERE ST_NUMBER=v(i).st FOR UPDATE WAIT 5;
+    IF dummy IS NULL OR dummy<>v(i).addr THEN RAISE_APPLICATION_ERROR(-20006,'ST address changed'); END IF;
+    IF (trip IS NULL AND v(i).trip IS NOT NULL) OR (trip IS NOT NULL AND v(i).trip IS NULL) OR (trip IS NOT NULL AND v(i).trip IS NOT NULL AND trip<>v(i).trip) THEN RAISE_APPLICATION_ERROR(-20013,'Trip assignment changed'); END IF;
+    SELECT COUNT(*) INTO n FROM RRL_SBORKA_PALLETS WHERE ADDR=v(i).addr;
+    IF n<>1 THEN RAISE_APPLICATION_ERROR(-20007,'Address shared with another ST'); END IF;
+    SELECT COUNT(*) INTO n FROM RRL_ADDR WHERE ADDR=v(i).addr;
+    IF n<>1 THEN RAISE_APPLICATION_ERROR(-20008,'Address not unique'); END IF;
+    SELECT SHIROTA,DOLGOTA INTO lat,lon FROM RRL_ADDR WHERE ADDR=v(i).addr FOR UPDATE WAIT 5;
+    IF (lat IS NULL AND v(i).old_lat IS NOT NULL) OR
+       (lat IS NOT NULL AND v(i).old_lat IS NULL) OR
+       (lat IS NOT NULL AND v(i).old_lat IS NOT NULL AND lat<>v(i).old_lat) OR
+       (lon IS NULL AND v(i).old_lon IS NOT NULL) OR
+       (lon IS NOT NULL AND v(i).old_lon IS NULL) OR
+       (lon IS NOT NULL AND v(i).old_lon IS NOT NULL AND lon<>v(i).old_lon) THEN
+      RAISE_APPLICATION_ERROR(-20009,'Coordinates changed since snapshot');
+    END IF;
+    SELECT COUNT(*) INTO n FROM RRL_ADDR_DISTANCE_MATRIX WHERE FROM_ADDR=v(i).addr OR TO_ADDR=v(i).addr;
+    IF n<>0 THEN RAISE_APPLICATION_ERROR(-20011,'Address has matrix pairs; inspect and invalidate separately'); END IF;
+  END LOOP;
+
+  FOR i IN 1..v.COUNT LOOP
+    SELECT COUNT(*) INTO n FROM RRL_ADDR WHERE ADDR=v(i).addr AND SHIROTA=v(i).new_lat AND DOLGOTA=v(i).new_lon;
+    IF n <> 1 THEN RAISE_APPLICATION_ERROR(-20010,'Address verification count'); END IF;
+  END LOOP;
+  MERGE INTO RRL_SCHEMA_MIGRATIONS m
+  USING (SELECT '2026-11-11-sns-yarinvest-attribution-correction' id FROM dual) s ON (m.MIGRATION_ID=s.id)
+  WHEN MATCHED THEN UPDATE SET m.STATUS='APPLIED', m.APPLIED_AT=SYSDATE, m.APPLIED_BY=USER
+  WHEN NOT MATCHED THEN INSERT (MIGRATION_ID,DESCRIPTION,APPLIED_AT,APPLIED_BY,SCRIPT_NAME,ROLLBACK_SCRIPT,STATUS)
+  VALUES (s.id,'SNS map matched coordinate snapshot',SYSDATE,USER,'001_apply.sql','002_rollback.sql','APPLIED');
+  COMMIT;
+
+  DBMS_OUTPUT.PUT_LINE('apply: 2 SNS coordinates checked');
+EXCEPTION WHEN OTHERS THEN
+  ROLLBACK;
+  RAISE;
+END;
+/
