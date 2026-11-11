@@ -1,0 +1,439 @@
+{
+  "migration_id": "2026-11-11-sns-serov-gln-correction",
+  "prepared_at_utc": "2026-11-11T01:27:24.918427+00:00",
+  "source_sha256": {
+    "api\\wms_api_server\\runtime\\sns_dispatch_addresses.json": "cdea148b5204556e0547df54ef693bcc18604b8e685536e2b95fd23bf802d304",
+    "SNS График поставок\\EXPORT1.XLSX": "bb7f61ba1b63cb5d48bdd2d0d3d7ca16aafaa48459098c1f43994337b81a4500",
+    "SNS График поставок\\data\\october.json": "4f314412fd9230369331d512ac3cbe990e8ddac71215529c0af82baee7cc5917",
+    "db\\migrations\\2026-11-11_sns_coordinates_batch1\\snapshot.json": "d42641fa9bff87707a3c33f8d69100851fc56d6a45c9127ad9022d88b3f44cf4",
+    "db\\migrations\\2026-11-11_sns_coordinates_batch1\\manifest.json": "7277349b9a09e0e71d27dbdb0328b5eb0906e79b2ea6a7679a695cbaf02ff4ef",
+    "db\\migrations\\2026-11-11_sns_coordinates_batch2\\snapshot.json": "19c7fe5d195a6cc5a6ee9b14ac439737a370113c6aaa4a731387d97ec19eb1b2",
+    "db\\migrations\\2026-11-11_sns_coordinates_batch2\\manifest.json": "39051f1cbf722a4d8b88e603ca00737d4792be66f2c48d478e208524f0ad0c7d",
+    "db\\migrations\\2026-11-11_sns_coordinates_batch3\\snapshot.json": "527a1019a4ac7cee8f8d79b6e626eb492d260f1d83e59bc407e69655061c553f",
+    "db\\migrations\\2026-11-11_sns_coordinates_batch3\\manifest.json": "c23ef0b8b57b6dbb21ffabed0417d4aa1ca5aac338f7e099df81393bc9113465",
+    "db\\migrations\\2026-11-11_sns_coordinates_batch4\\snapshot.json": "18960515e5ca2c5f486a62fd5f720557c3b1dd4c9c562a9d73bb8d02820c8b9e",
+    "db\\migrations\\2026-11-11_sns_coordinates_batch4\\manifest.json": "8576276bade24b6001769d2d81dadfb3236199a7d2c45fe59fa92f63eca6aa58",
+    "db\\migrations\\2026-11-11_sns_coordinates_batch5\\snapshot.json": "ba6738cb6e4d81d2f38e48a3bb7647c692cc71fde2be438023ca0d185595a7df",
+    "db\\migrations\\2026-11-11_sns_coordinates_batch5\\manifest.json": "0d2c729d728636d2e975e9c842c8fc5347c9d0c7eb3e3f1937295de2b20c2018",
+    "db\\migrations\\2026-11-11_sns_coordinates_batch6\\snapshot.json": "bd036d532d0b9c5a6ee5dfcf97533a9ae6021b5b137f71a2094b3f148aea0baf",
+    "db\\migrations\\2026-11-11_sns_coordinates_batch6\\manifest.json": "351cc7818047dfc1a2be29e28044238bd95d3f7101db389134cc5dad28b30174",
+    "db\\migrations\\2026-11-11_sns_coordinates_batch7\\snapshot.json": "a319b8b2330662ad683eeeddaecb61f2904124c61a9b06d117655d465d4e322e",
+    "db\\migrations\\2026-11-11_sns_coordinates_batch7\\manifest.json": "59543b7c01987210656706eeb00c26df0aa4355b3814f97ec602b37ccc6ab7b4",
+    "db\\migrations\\2026-11-11_sns_5post_gln_correction\\snapshot.json": "583ea2f21312606d24b2ac172afbaad4583a77db9283fd40467d8153b8b062ac",
+    "db\\migrations\\2026-11-11_sns_5post_gln_correction\\manifest.json": "e2c813c381d73d72deef904f7c27bea2ac3520c596f786ce5b9108d98d62e78e"
+  },
+  "count": 14,
+  "counts_by_gln": {
+    "4680555944484": 14
+  },
+  "rows": [
+    {
+      "st": "SNSD-DRI-ZP6-038331",
+      "addr": "SNSD-ООО «Абсолют» ИНН 7451279527 КПП 668645001-768",
+      "old_lat": "56.896077",
+      "old_lon": "60.522211",
+      "new_lat": "56.897469",
+      "new_lon": "60.519429",
+      "trip": null,
+      "gln": "4680555944484",
+      "runtime_address": " 620082, Свердловская обл., г. Екатеринбург, Серовский тракт 11км, строение 3а",
+      "evidence": {
+        "url": "https://www.openstreetmap.org/way/301874093",
+        "gln_address_url": "https://edi-lk.doclink.ru/Pages/Gln.aspx?id=10038",
+        "kind": "serov_building_3a_correction",
+        "confirmation": "OSM building 3A; old point belongs to building 5; entrance unverified",
+        "address_source": "https://base.garant.ru/66933057/",
+        "old_object": "https://www.openstreetmap.org/way/573182893"
+      }
+    },
+    {
+      "st": "SNSD-DRI-ZP6-039483",
+      "addr": "SNSD-ООО «Абсолют» ИНН 7451279527 КПП 668645001-897",
+      "old_lat": "56.896077",
+      "old_lon": "60.522211",
+      "new_lat": "56.897469",
+      "new_lon": "60.519429",
+      "trip": null,
+      "gln": "4680555944484",
+      "runtime_address": " 620082, Свердловская обл., г. Екатеринбург, Серовский тракт 11км, строение 3а",
+      "evidence": {
+        "url": "https://www.openstreetmap.org/way/301874093",
+        "gln_address_url": "https://edi-lk.doclink.ru/Pages/Gln.aspx?id=10038",
+        "kind": "serov_building_3a_correction",
+        "confirmation": "OSM building 3A; old point belongs to building 5; entrance unverified",
+        "address_source": "https://base.garant.ru/66933057/",
+        "old_object": "https://www.openstreetmap.org/way/573182893"
+      }
+    },
+    {
+      "st": "SNSD-DRI-ZP6-039486",
+      "addr": "SNSD-ООО «Абсолют» ИНН 7451279527 КПП 668645001-908",
+      "old_lat": "56.896077",
+      "old_lon": "60.522211",
+      "new_lat": "56.897469",
+      "new_lon": "60.519429",
+      "trip": null,
+      "gln": "4680555944484",
+      "runtime_address": " 620082, Свердловская обл., г. Екатеринбург, Серовский тракт 11км, строение 3а",
+      "evidence": {
+        "url": "https://www.openstreetmap.org/way/301874093",
+        "gln_address_url": "https://edi-lk.doclink.ru/Pages/Gln.aspx?id=10038",
+        "kind": "serov_building_3a_correction",
+        "confirmation": "OSM building 3A; old point belongs to building 5; entrance unverified",
+        "address_source": "https://base.garant.ru/66933057/",
+        "old_object": "https://www.openstreetmap.org/way/573182893"
+      }
+    },
+    {
+      "st": "SNSD-DRI-ZP6-039487",
+      "addr": "SNSD-ООО «Абсолют» ИНН 7451279527 КПП 668645001-922",
+      "old_lat": "56.896077",
+      "old_lon": "60.522211",
+      "new_lat": "56.897469",
+      "new_lon": "60.519429",
+      "trip": null,
+      "gln": "4680555944484",
+      "runtime_address": " 620082, Свердловская обл., г. Екатеринбург, Серовский тракт 11км, строение 3а",
+      "evidence": {
+        "url": "https://www.openstreetmap.org/way/301874093",
+        "gln_address_url": "https://edi-lk.doclink.ru/Pages/Gln.aspx?id=10038",
+        "kind": "serov_building_3a_correction",
+        "confirmation": "OSM building 3A; old point belongs to building 5; entrance unverified",
+        "address_source": "https://base.garant.ru/66933057/",
+        "old_object": "https://www.openstreetmap.org/way/573182893"
+      }
+    },
+    {
+      "st": "SNSD-DRI-ZP6-039488",
+      "addr": "SNSD-ООО «Абсолют» ИНН 7451279527 КПП 668645001-941",
+      "old_lat": "56.896077",
+      "old_lon": "60.522211",
+      "new_lat": "56.897469",
+      "new_lon": "60.519429",
+      "trip": null,
+      "gln": "4680555944484",
+      "runtime_address": " 620082, Свердловская обл., г. Екатеринбург, Серовский тракт 11км, строение 3а",
+      "evidence": {
+        "url": "https://www.openstreetmap.org/way/301874093",
+        "gln_address_url": "https://edi-lk.doclink.ru/Pages/Gln.aspx?id=10038",
+        "kind": "serov_building_3a_correction",
+        "confirmation": "OSM building 3A; old point belongs to building 5; entrance unverified",
+        "address_source": "https://base.garant.ru/66933057/",
+        "old_object": "https://www.openstreetmap.org/way/573182893"
+      }
+    },
+    {
+      "st": "SNSD-DRI-ZP6-040728",
+      "addr": "SNSD-ООО «Абсолют» ИНН 7451279527 КПП 668645001-1209",
+      "old_lat": "56.896077",
+      "old_lon": "60.522211",
+      "new_lat": "56.897469",
+      "new_lon": "60.519429",
+      "trip": null,
+      "gln": "4680555944484",
+      "runtime_address": " 620082, Свердловская обл., г. Екатеринбург, Серовский тракт 11км, строение 3а",
+      "evidence": {
+        "url": "https://www.openstreetmap.org/way/301874093",
+        "gln_address_url": "https://edi-lk.doclink.ru/Pages/Gln.aspx?id=10038",
+        "kind": "serov_building_3a_correction",
+        "confirmation": "OSM building 3A; old point belongs to building 5; entrance unverified",
+        "address_source": "https://base.garant.ru/66933057/",
+        "old_object": "https://www.openstreetmap.org/way/573182893"
+      }
+    },
+    {
+      "st": "SNSD-DRI-ZP6-040729",
+      "addr": "SNSD-ООО «Абсолют» ИНН 7451279527 КПП 668645001-1250",
+      "old_lat": "56.896077",
+      "old_lon": "60.522211",
+      "new_lat": "56.897469",
+      "new_lon": "60.519429",
+      "trip": null,
+      "gln": "4680555944484",
+      "runtime_address": " 620082, Свердловская обл., г. Екатеринбург, Серовский тракт 11км, строение 3а",
+      "evidence": {
+        "url": "https://www.openstreetmap.org/way/301874093",
+        "gln_address_url": "https://edi-lk.doclink.ru/Pages/Gln.aspx?id=10038",
+        "kind": "serov_building_3a_correction",
+        "confirmation": "OSM building 3A; old point belongs to building 5; entrance unverified",
+        "address_source": "https://base.garant.ru/66933057/",
+        "old_object": "https://www.openstreetmap.org/way/573182893"
+      }
+    },
+    {
+      "st": "SNSD-DRI-ZP6-040731",
+      "addr": "SNSD-ООО «Абсолют» ИНН 7451279527 КПП 668645001-1271",
+      "old_lat": "56.896077",
+      "old_lon": "60.522211",
+      "new_lat": "56.897469",
+      "new_lon": "60.519429",
+      "trip": null,
+      "gln": "4680555944484",
+      "runtime_address": " 620082, Свердловская обл., г. Екатеринбург, Серовский тракт 11км, строение 3а",
+      "evidence": {
+        "url": "https://www.openstreetmap.org/way/301874093",
+        "gln_address_url": "https://edi-lk.doclink.ru/Pages/Gln.aspx?id=10038",
+        "kind": "serov_building_3a_correction",
+        "confirmation": "OSM building 3A; old point belongs to building 5; entrance unverified",
+        "address_source": "https://base.garant.ru/66933057/",
+        "old_object": "https://www.openstreetmap.org/way/573182893"
+      }
+    },
+    {
+      "st": "SNSD-DRI-ZP6-040732",
+      "addr": "SNSD-ООО «Абсолют» ИНН 7451279527 КПП 668645001-1284",
+      "old_lat": "56.896077",
+      "old_lon": "60.522211",
+      "new_lat": "56.897469",
+      "new_lon": "60.519429",
+      "trip": null,
+      "gln": "4680555944484",
+      "runtime_address": " 620082, Свердловская обл., г. Екатеринбург, Серовский тракт 11км, строение 3а",
+      "evidence": {
+        "url": "https://www.openstreetmap.org/way/301874093",
+        "gln_address_url": "https://edi-lk.doclink.ru/Pages/Gln.aspx?id=10038",
+        "kind": "serov_building_3a_correction",
+        "confirmation": "OSM building 3A; old point belongs to building 5; entrance unverified",
+        "address_source": "https://base.garant.ru/66933057/",
+        "old_object": "https://www.openstreetmap.org/way/573182893"
+      }
+    },
+    {
+      "st": "SNSD-DRI-ZP6-040733",
+      "addr": "SNSD-ООО «Абсолют» ИНН 7451279527 КПП 668645001-1301",
+      "old_lat": "56.896077",
+      "old_lon": "60.522211",
+      "new_lat": "56.897469",
+      "new_lon": "60.519429",
+      "trip": null,
+      "gln": "4680555944484",
+      "runtime_address": " 620082, Свердловская обл., г. Екатеринбург, Серовский тракт 11км, строение 3а",
+      "evidence": {
+        "url": "https://www.openstreetmap.org/way/301874093",
+        "gln_address_url": "https://edi-lk.doclink.ru/Pages/Gln.aspx?id=10038",
+        "kind": "serov_building_3a_correction",
+        "confirmation": "OSM building 3A; old point belongs to building 5; entrance unverified",
+        "address_source": "https://base.garant.ru/66933057/",
+        "old_object": "https://www.openstreetmap.org/way/573182893"
+      }
+    },
+    {
+      "st": "SNSD-DRI-ZP6-042196",
+      "addr": "SNSD-ООО «Абсолют» ИНН 7451279527 КПП 668645001-1637",
+      "old_lat": "56.896077",
+      "old_lon": "60.522211",
+      "new_lat": "56.897469",
+      "new_lon": "60.519429",
+      "trip": null,
+      "gln": "4680555944484",
+      "runtime_address": " 620082, Свердловская обл., г. Екатеринбург, Серовский тракт 11км, строение 3а",
+      "evidence": {
+        "url": "https://www.openstreetmap.org/way/301874093",
+        "gln_address_url": "https://edi-lk.doclink.ru/Pages/Gln.aspx?id=10038",
+        "kind": "serov_building_3a_correction",
+        "confirmation": "OSM building 3A; old point belongs to building 5; entrance unverified",
+        "address_source": "https://base.garant.ru/66933057/",
+        "old_object": "https://www.openstreetmap.org/way/573182893"
+      }
+    },
+    {
+      "st": "SNSD-DRI-ZP6-042197",
+      "addr": "SNSD-ООО «Абсолют» ИНН 7451279527 КПП 668645001-1655",
+      "old_lat": "56.896077",
+      "old_lon": "60.522211",
+      "new_lat": "56.897469",
+      "new_lon": "60.519429",
+      "trip": null,
+      "gln": "4680555944484",
+      "runtime_address": " 620082, Свердловская обл., г. Екатеринбург, Серовский тракт 11км, строение 3а",
+      "evidence": {
+        "url": "https://www.openstreetmap.org/way/301874093",
+        "gln_address_url": "https://edi-lk.doclink.ru/Pages/Gln.aspx?id=10038",
+        "kind": "serov_building_3a_correction",
+        "confirmation": "OSM building 3A; old point belongs to building 5; entrance unverified",
+        "address_source": "https://base.garant.ru/66933057/",
+        "old_object": "https://www.openstreetmap.org/way/573182893"
+      }
+    },
+    {
+      "st": "SNSD-DRI-ZP6-042199",
+      "addr": "SNSD-ООО «Абсолют» ИНН 7451279527 КПП 668645001-1687",
+      "old_lat": "56.896077",
+      "old_lon": "60.522211",
+      "new_lat": "56.897469",
+      "new_lon": "60.519429",
+      "trip": null,
+      "gln": "4680555944484",
+      "runtime_address": " 620082, Свердловская обл., г. Екатеринбург, Серовский тракт 11км, строение 3а",
+      "evidence": {
+        "url": "https://www.openstreetmap.org/way/301874093",
+        "gln_address_url": "https://edi-lk.doclink.ru/Pages/Gln.aspx?id=10038",
+        "kind": "serov_building_3a_correction",
+        "confirmation": "OSM building 3A; old point belongs to building 5; entrance unverified",
+        "address_source": "https://base.garant.ru/66933057/",
+        "old_object": "https://www.openstreetmap.org/way/573182893"
+      }
+    },
+    {
+      "st": "SNSD-DRI-ZP6-043504",
+      "addr": "SNSD-ООО «Абсолют» ИНН 7451279527 КПП 668645001-1944",
+      "old_lat": "56.896077",
+      "old_lon": "60.522211",
+      "new_lat": "56.897469",
+      "new_lon": "60.519429",
+      "trip": null,
+      "gln": "4680555944484",
+      "runtime_address": " 620082, Свердловская обл., г. Екатеринбург, Серовский тракт 11км, строение 3а",
+      "evidence": {
+        "url": "https://www.openstreetmap.org/way/301874093",
+        "gln_address_url": "https://edi-lk.doclink.ru/Pages/Gln.aspx?id=10038",
+        "kind": "serov_building_3a_correction",
+        "confirmation": "OSM building 3A; old point belongs to building 5; entrance unverified",
+        "address_source": "https://base.garant.ru/66933057/",
+        "old_object": "https://www.openstreetmap.org/way/573182893"
+      }
+    }
+  ],
+  "selected_runtime": {
+    "SNSD-DRI-ZP6-038331": {
+      "city": "Екатеринбург",
+      "district": "Железнодорожный район",
+      "address": " 620082, Свердловская обл., г. Екатеринбург, Серовский тракт 11км, строение 3а",
+      "receiver": "Красное и Белое",
+      "lat": "56.897469",
+      "lon": "60.519429",
+      "osm": "https://yandex.com/maps/54/yekaterinburg/house/serovskiy_trakt_11_y_kilometr_3a/YkkYcwZpTUcOQFtsfXR4dnhlbA%3D%3D/",
+      "district_source": "https://rubrikator.org/russia/yekaterinburg/sklad-yandex-marketa-d9a"
+    },
+    "SNSD-DRI-ZP6-039483": {
+      "city": "Екатеринбург",
+      "district": "Железнодорожный район",
+      "address": " 620082, Свердловская обл., г. Екатеринбург, Серовский тракт 11км, строение 3а",
+      "receiver": "Красное и Белое",
+      "lat": "56.897469",
+      "lon": "60.519429",
+      "osm": "https://yandex.com/maps/54/yekaterinburg/house/serovskiy_trakt_11_y_kilometr_3a/YkkYcwZpTUcOQFtsfXR4dnhlbA%3D%3D/",
+      "district_source": "https://rubrikator.org/russia/yekaterinburg/sklad-yandex-marketa-d9a"
+    },
+    "SNSD-DRI-ZP6-039486": {
+      "city": "Екатеринбург",
+      "district": "Железнодорожный район",
+      "address": " 620082, Свердловская обл., г. Екатеринбург, Серовский тракт 11км, строение 3а",
+      "receiver": "Красное и Белое",
+      "lat": "56.897469",
+      "lon": "60.519429",
+      "osm": "https://yandex.com/maps/54/yekaterinburg/house/serovskiy_trakt_11_y_kilometr_3a/YkkYcwZpTUcOQFtsfXR4dnhlbA%3D%3D/",
+      "district_source": "https://rubrikator.org/russia/yekaterinburg/sklad-yandex-marketa-d9a"
+    },
+    "SNSD-DRI-ZP6-039487": {
+      "city": "Екатеринбург",
+      "district": "Железнодорожный район",
+      "address": " 620082, Свердловская обл., г. Екатеринбург, Серовский тракт 11км, строение 3а",
+      "receiver": "Красное и Белое",
+      "lat": "56.897469",
+      "lon": "60.519429",
+      "osm": "https://yandex.com/maps/54/yekaterinburg/house/serovskiy_trakt_11_y_kilometr_3a/YkkYcwZpTUcOQFtsfXR4dnhlbA%3D%3D/",
+      "district_source": "https://rubrikator.org/russia/yekaterinburg/sklad-yandex-marketa-d9a"
+    },
+    "SNSD-DRI-ZP6-039488": {
+      "city": "Екатеринбург",
+      "district": "Железнодорожный район",
+      "address": " 620082, Свердловская обл., г. Екатеринбург, Серовский тракт 11км, строение 3а",
+      "receiver": "Красное и Белое",
+      "lat": "56.897469",
+      "lon": "60.519429",
+      "osm": "https://yandex.com/maps/54/yekaterinburg/house/serovskiy_trakt_11_y_kilometr_3a/YkkYcwZpTUcOQFtsfXR4dnhlbA%3D%3D/",
+      "district_source": "https://rubrikator.org/russia/yekaterinburg/sklad-yandex-marketa-d9a"
+    },
+    "SNSD-DRI-ZP6-040728": {
+      "city": "Екатеринбург",
+      "district": "Железнодорожный район",
+      "address": " 620082, Свердловская обл., г. Екатеринбург, Серовский тракт 11км, строение 3а",
+      "receiver": "Красное и Белое",
+      "lat": "56.897469",
+      "lon": "60.519429",
+      "osm": "https://yandex.com/maps/54/yekaterinburg/house/serovskiy_trakt_11_y_kilometr_3a/YkkYcwZpTUcOQFtsfXR4dnhlbA%3D%3D/",
+      "district_source": "https://rubrikator.org/russia/yekaterinburg/sklad-yandex-marketa-d9a"
+    },
+    "SNSD-DRI-ZP6-040729": {
+      "city": "Екатеринбург",
+      "district": "Железнодорожный район",
+      "address": " 620082, Свердловская обл., г. Екатеринбург, Серовский тракт 11км, строение 3а",
+      "receiver": "Красное и Белое",
+      "lat": "56.897469",
+      "lon": "60.519429",
+      "osm": "https://yandex.com/maps/54/yekaterinburg/house/serovskiy_trakt_11_y_kilometr_3a/YkkYcwZpTUcOQFtsfXR4dnhlbA%3D%3D/",
+      "district_source": "https://rubrikator.org/russia/yekaterinburg/sklad-yandex-marketa-d9a"
+    },
+    "SNSD-DRI-ZP6-040731": {
+      "city": "Екатеринбург",
+      "district": "Железнодорожный район",
+      "address": " 620082, Свердловская обл., г. Екатеринбург, Серовский тракт 11км, строение 3а",
+      "receiver": "Красное и Белое",
+      "lat": "56.897469",
+      "lon": "60.519429",
+      "osm": "https://yandex.com/maps/54/yekaterinburg/house/serovskiy_trakt_11_y_kilometr_3a/YkkYcwZpTUcOQFtsfXR4dnhlbA%3D%3D/",
+      "district_source": "https://rubrikator.org/russia/yekaterinburg/sklad-yandex-marketa-d9a"
+    },
+    "SNSD-DRI-ZP6-040732": {
+      "city": "Екатеринбург",
+      "district": "Железнодорожный район",
+      "address": " 620082, Свердловская обл., г. Екатеринбург, Серовский тракт 11км, строение 3а",
+      "receiver": "Красное и Белое",
+      "lat": "56.897469",
+      "lon": "60.519429",
+      "osm": "https://yandex.com/maps/54/yekaterinburg/house/serovskiy_trakt_11_y_kilometr_3a/YkkYcwZpTUcOQFtsfXR4dnhlbA%3D%3D/",
+      "district_source": "https://rubrikator.org/russia/yekaterinburg/sklad-yandex-marketa-d9a"
+    },
+    "SNSD-DRI-ZP6-040733": {
+      "city": "Екатеринбург",
+      "district": "Железнодорожный район",
+      "address": " 620082, Свердловская обл., г. Екатеринбург, Серовский тракт 11км, строение 3а",
+      "receiver": "Красное и Белое",
+      "lat": "56.897469",
+      "lon": "60.519429",
+      "osm": "https://yandex.com/maps/54/yekaterinburg/house/serovskiy_trakt_11_y_kilometr_3a/YkkYcwZpTUcOQFtsfXR4dnhlbA%3D%3D/",
+      "district_source": "https://rubrikator.org/russia/yekaterinburg/sklad-yandex-marketa-d9a"
+    },
+    "SNSD-DRI-ZP6-042196": {
+      "city": "Екатеринбург",
+      "district": "Железнодорожный район",
+      "address": " 620082, Свердловская обл., г. Екатеринбург, Серовский тракт 11км, строение 3а",
+      "receiver": "Красное и Белое",
+      "lat": "56.897469",
+      "lon": "60.519429",
+      "osm": "https://yandex.com/maps/54/yekaterinburg/house/serovskiy_trakt_11_y_kilometr_3a/YkkYcwZpTUcOQFtsfXR4dnhlbA%3D%3D/",
+      "district_source": "https://rubrikator.org/russia/yekaterinburg/sklad-yandex-marketa-d9a"
+    },
+    "SNSD-DRI-ZP6-042197": {
+      "city": "Екатеринбург",
+      "district": "Железнодорожный район",
+      "address": " 620082, Свердловская обл., г. Екатеринбург, Серовский тракт 11км, строение 3а",
+      "receiver": "Красное и Белое",
+      "lat": "56.897469",
+      "lon": "60.519429",
+      "osm": "https://yandex.com/maps/54/yekaterinburg/house/serovskiy_trakt_11_y_kilometr_3a/YkkYcwZpTUcOQFtsfXR4dnhlbA%3D%3D/",
+      "district_source": "https://rubrikator.org/russia/yekaterinburg/sklad-yandex-marketa-d9a"
+    },
+    "SNSD-DRI-ZP6-042199": {
+      "city": "Екатеринбург",
+      "district": "Железнодорожный район",
+      "address": " 620082, Свердловская обл., г. Екатеринбург, Серовский тракт 11км, строение 3а",
+      "receiver": "Красное и Белое",
+      "lat": "56.897469",
+      "lon": "60.519429",
+      "osm": "https://yandex.com/maps/54/yekaterinburg/house/serovskiy_trakt_11_y_kilometr_3a/YkkYcwZpTUcOQFtsfXR4dnhlbA%3D%3D/",
+      "district_source": "https://rubrikator.org/russia/yekaterinburg/sklad-yandex-marketa-d9a"
+    },
+    "SNSD-DRI-ZP6-043504": {
+      "city": "Екатеринбург",
+      "district": "Железнодорожный район",
+      "address": " 620082, Свердловская обл., г. Екатеринбург, Серовский тракт 11км, строение 3а",
+      "receiver": "Красное и Белое",
+      "lat": "56.897469",
+      "lon": "60.519429",
+      "osm": "https://yandex.com/maps/54/yekaterinburg/house/serovskiy_trakt_11_y_kilometr_3a/YkkYcwZpTUcOQFtsfXR4dnhlbA%3D%3D/",
+      "district_source": "https://rubrikator.org/russia/yekaterinburg/sklad-yandex-marketa-d9a"
+    }
+  }
+}

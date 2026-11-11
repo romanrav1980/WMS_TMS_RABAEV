@@ -1,0 +1,9 @@
+{
+  "files": {
+    "snapshot.json": "d046aed2b8bbe45cef6b5a9315ed0232f849c0be7d2ca875fc2fad4932522899",
+    "000_preflight.sql": "624f0320195c1be92267cbc07fbaa601ece01fc05c0c0d9e3805a64e3b89ecb7",
+    "001_apply.sql": "47b0740d6ee230fec9b8aa8a276294b1c30c6865e7608a0f095b7d9a74d18bf6",
+    "002_rollback.sql": "024f3288191b4ca4bc3f7420de09f13a2bdbfed5d4fd1cbc6a2b22907de6cffb",
+    "003_verify.sql": "6723457d65bfc086da349c224fd74a100e6cc5ac248db402a32ad7c53152c97c"
+  }
+}
