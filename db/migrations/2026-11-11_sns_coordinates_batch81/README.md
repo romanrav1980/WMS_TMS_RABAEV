@@ -1,0 +1,3 @@
+# SNS batch 81: guarded rebuild additions
+
+17 orders from six groups: Surgut 5, Aksay 2, Formachevo 2, Saratov 3, Gorodishche 3 and Kinel 2. All carry `runtime_geodata_inferred`; source quality, alternatives, exact old/new coordinates and trip assignments are frozen in snapshot.json. Surgut uses a building 2 point for orders mentioning building 4; Gorodishche source names house 1 while orders say 1/1; Saratov GLN relation is indirect; Kinel URLs have not been independently accessible. None are verified receiving gates. Before applying, repeat source and Oracle preflight under a coordinated pause. Do not automatically roll back live data.
