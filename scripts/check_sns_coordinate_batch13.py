@@ -41,7 +41,7 @@ def verify_sources():
     evidence = {row['st']: row['evidence']['kind'] for row in snapshot['rows']}
     for st, expected in snapshot['selected_runtime'].items():
         current = runtime.get(st)
-        relevant = ('address', 'receiver', 'lat', 'lon', 'osm', 'source', 'gln', 'coordinate_source')
+        relevant = ('address', 'receiver', 'lat', 'lon', 'osm', 'source', 'gln', 'coordinate_source', 'city', 'district', 'district_source')
         if evidence[st] == '5post_pdf':
             relevant += ('city',)
         if current is None or any(current.get(k) != expected.get(k) for k in relevant):
