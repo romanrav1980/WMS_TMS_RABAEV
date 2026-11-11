@@ -1,0 +1,3114 @@
+{
+  "migration_id": "2026-11-11-sns-coordinates-batch44",
+  "prepared_at_utc": "2026-11-11T01:50:33.371819+00:00",
+  "source_sha256": {
+    "api\\wms_api_server\\runtime\\sns_dispatch_addresses.json": "2c753e0ff255878b87184ad848a9cf1ef25ac8fafdd71285cd8cf342649673f9",
+    "SNS График поставок\\data\\gln_geo_5post_verified.json": "28660e1fa1235410af48b642b78017458249376bb51a9504387164134c5caa34",
+    "SNS График поставок\\reports\\sns_gln_geography_research_202610.json": "040d4b5c21a72ca91da1da75c59752091124f125039daea82250d6bee90b4230",
+    "tmp\\sns_5post_regulations.pdf": "69581f8d1b09eed8f0c4dd4ef39bbd356284ef7c24d6ae00cc45c48c07967b0e",
+    "SNS График поставок\\EXPORT1.XLSX": "bb7f61ba1b63cb5d48bdd2d0d3d7ca16aafaa48459098c1f43994337b81a4500",
+    "SNS График поставок\\data\\october.json": "4f314412fd9230369331d512ac3cbe990e8ddac71215529c0af82baee7cc5917",
+    "db\\migrations\\2026-11-11_sns_coordinates_batch1\\snapshot.json": "d42641fa9bff87707a3c33f8d69100851fc56d6a45c9127ad9022d88b3f44cf4",
+    "db\\migrations\\2026-11-11_sns_coordinates_batch1\\manifest.json": "7277349b9a09e0e71d27dbdb0328b5eb0906e79b2ea6a7679a695cbaf02ff4ef",
+    "db\\migrations\\2026-11-11_sns_coordinates_batch2\\snapshot.json": "19c7fe5d195a6cc5a6ee9b14ac439737a370113c6aaa4a731387d97ec19eb1b2",
+    "db\\migrations\\2026-11-11_sns_coordinates_batch2\\manifest.json": "39051f1cbf722a4d8b88e603ca00737d4792be66f2c48d478e208524f0ad0c7d",
+    "db\\migrations\\2026-11-11_sns_coordinates_batch3\\snapshot.json": "527a1019a4ac7cee8f8d79b6e626eb492d260f1d83e59bc407e69655061c553f",
+    "db\\migrations\\2026-11-11_sns_coordinates_batch3\\manifest.json": "c23ef0b8b57b6dbb21ffabed0417d4aa1ca5aac338f7e099df81393bc9113465",
+    "db\\migrations\\2026-11-11_sns_coordinates_batch4\\snapshot.json": "18960515e5ca2c5f486a62fd5f720557c3b1dd4c9c562a9d73bb8d02820c8b9e",
+    "db\\migrations\\2026-11-11_sns_coordinates_batch4\\manifest.json": "8576276bade24b6001769d2d81dadfb3236199a7d2c45fe59fa92f63eca6aa58",
+    "db\\migrations\\2026-11-11_sns_coordinates_batch5\\snapshot.json": "ba6738cb6e4d81d2f38e48a3bb7647c692cc71fde2be438023ca0d185595a7df",
+    "db\\migrations\\2026-11-11_sns_coordinates_batch5\\manifest.json": "0d2c729d728636d2e975e9c842c8fc5347c9d0c7eb3e3f1937295de2b20c2018",
+    "db\\migrations\\2026-11-11_sns_coordinates_batch6\\snapshot.json": "bd036d532d0b9c5a6ee5dfcf97533a9ae6021b5b137f71a2094b3f148aea0baf",
+    "db\\migrations\\2026-11-11_sns_coordinates_batch6\\manifest.json": "351cc7818047dfc1a2be29e28044238bd95d3f7101db389134cc5dad28b30174",
+    "db\\migrations\\2026-11-11_sns_5post_gln_correction\\snapshot.json": "583ea2f21312606d24b2ac172afbaad4583a77db9283fd40467d8153b8b062ac",
+    "db\\migrations\\2026-11-11_sns_5post_gln_correction\\manifest.json": "e2c813c381d73d72deef904f7c27bea2ac3520c596f786ce5b9108d98d62e78e",
+    "db\\migrations\\2026-11-11_sns_coordinates_batch7\\snapshot.json": "a319b8b2330662ad683eeeddaecb61f2904124c61a9b06d117655d465d4e322e",
+    "db\\migrations\\2026-11-11_sns_coordinates_batch7\\manifest.json": "59543b7c01987210656706eeb00c26df0aa4355b3814f97ec602b37ccc6ab7b4",
+    "db\\migrations\\2026-11-11_sns_auchan_gln_correction\\snapshot.json": "7f3b3eef6becb7022c36f82f3b38dfe29ec7c3962507f63911cc05c86c1f9282",
+    "db\\migrations\\2026-11-11_sns_auchan_gln_correction\\manifest.json": "e1763b8f1ce2b01eb5dd8d5b9709061c4b7e2025d6a41d394482f1dd1e4debda",
+    "SNS График поставок\\data\\gln_geo_coordinate_other.json": "0547e6d92f53e2e1ad38e29f312c9632c518e377235019dade4d9111a6f465f0",
+    "tmp\\sns-doclink-gln-10038.html": "8d60414ef8dc6de8a842ca3d5befbc721bba8d53e30bc112095d5bec60ddfb71",
+    "SNS График поставок\\data\\sns_metro_liquimoly_verified.json": "dbf2601c64f355f005623e1af8613ae40f2004d78c8739f23aa9267bf8cfd5ec",
+    "tmp\\sns_metro_liquimoly_source.json": "877ef75b34f38e8f573645a94fde7a552e01fe6c8573109c1c46c7d11c1eda30",
+    "db\\migrations\\2026-11-11_sns_confirmed_coordinates_v1\\snapshot.json": "1d288032655eb722928b937a234a8ce96c29464b2843db679205f9144e1adb91",
+    "db\\migrations\\2026-11-11_sns_coordinates_batch15\\snapshot.json": "4a3461c17482e95e019fffe8df29c012d2b1a2c57219cb794fdfc1f81c51c29d",
+    "db\\migrations\\2026-11-11_sns_coordinates_batch15\\manifest.json": "424c1f24f4ddc6d601d33bdeae775491305b1845f10781e605cd0073c2f3859a",
+    "db\\migrations\\2026-11-11_sns_coordinates_batch9\\snapshot.json": "fab2c2861276ebceefc391d63e7d6e4e860161a23f136aec6b4a77a8e7d0c136",
+    "db\\migrations\\2026-11-11_sns_coordinates_batch9\\manifest.json": "7e074506008723c4e75f7b097addcdcfb75d0fb63c25c93a9b4a4edb46c76344",
+    "db\\migrations\\2026-11-11_sns_coordinates_batch10\\snapshot.json": "4bb8cdd835d30d4171fab32c6b93a33544b8843e57593149ef693734cb4bcc85",
+    "db\\migrations\\2026-11-11_sns_coordinates_batch10\\manifest.json": "978812136efee1026d9f1c4dc907d8700a288b8454ff62f7b5f527ca88284d90",
+    "db\\migrations\\2026-11-11_sns_coordinates_batch11\\snapshot.json": "0601f10a79b44153293cbe5b38024e848f5546b2fbd977faafdce08f79e45489",
+    "db\\migrations\\2026-11-11_sns_coordinates_batch11\\manifest.json": "86c56a378982aaea7f759763e6b62ad0e1e1b2844e8a7619acf1e86aa86ac2bd",
+    "db\\migrations\\2026-11-11_sns_coordinates_batch12\\snapshot.json": "76b51f20fbba48a7e5be92df588d0b293cc9e5f56f7c3490b79d88f6a0f8811f",
+    "db\\migrations\\2026-11-11_sns_coordinates_batch12\\manifest.json": "41de88e79ab5731096d107b24e566da094e74fc5a42bf7f8a74e2948d04f00fc",
+    "db\\migrations\\2026-11-11_sns_coordinates_batch13\\snapshot.json": "23f73c96d7f0616c9e2a60758b3c96c669ab9003dbc123e799b36c525687582c",
+    "db\\migrations\\2026-11-11_sns_coordinates_batch13\\manifest.json": "fa09f28dbdfc6603412b40f638ff719e2a555b9986337d5896afa15150accf7c",
+    "db\\migrations\\2026-11-11_sns_coordinates_batch14\\snapshot.json": "3ee68d42ab1e27a62ffe9f57e4eb02d70ba92f1838e3cf4d4154b4eabe58554e",
+    "db\\migrations\\2026-11-11_sns_coordinates_batch14\\manifest.json": "3b695c1a2cb66d88772b88b4674250bd523e6bade24b207c7a381bcccc11bc9e",
+    "db\\migrations\\2026-11-11_sns_coordinates_batch16\\snapshot.json": "f723b0cbf7e63f95821e7d963f5b87aa132343d72444ded2dc88349c61efe7e9",
+    "db\\migrations\\2026-11-11_sns_coordinates_batch16\\manifest.json": "9a595d7d105cab3c76cd8ad1f0ec598064067ced79b7a013798b9e67cd10655b",
+    "db\\migrations\\2026-11-11_sns_coordinates_batch29\\snapshot.json": "4373382995b03d258b11a64c5c661c739cdd9ba06a6d97fb98fb1e429c436d74",
+    "db\\migrations\\2026-11-11_sns_coordinates_batch29\\manifest.json": "b9c5353b2de2b75ba96d17e32240c808e3434d4274cc96ba771412a85111f250",
+    "db\\migrations\\2026-11-11_sns_coordinates_batch30\\snapshot.json": "6b034e4c13650e3ddf1f21e300f1c244e91eb449720fb8ea29735cb82601ab0f",
+    "db\\migrations\\2026-11-11_sns_coordinates_batch30\\manifest.json": "9c4a3e8ca4a56a537d9f2bfc227f4dd9e42daa9b2f7e100f1d86720a1af438d2",
+    "db\\migrations\\2026-11-11_sns_coordinates_batch31\\snapshot.json": "4b9710a465699f16779aff93efbc1cccae238c3bd9be6c836f21ae3e0fccf30e",
+    "db\\migrations\\2026-11-11_sns_coordinates_batch31\\manifest.json": "c201de77dc175dfd52a7d89dc96f669baf2051bb0e463686bfe25e1d29c8542b",
+    "db\\migrations\\2026-11-11_sns_coordinates_batch32\\snapshot.json": "5a52d214cb9f3bc3bc62b07013a6f92029a801f3a5ab18e6425e0d21d322a201",
+    "db\\migrations\\2026-11-11_sns_coordinates_batch32\\manifest.json": "a142d202913b450678a8d18e9836173b88eee31d53c8f842e42a0c8e6c8450a3",
+    "db\\migrations\\2026-11-11_sns_coordinates_batch33\\snapshot.json": "b1f8159a6aeac398977e304fba1ad373dd5b04deb2960a81b672cdb43a61a2a0",
+    "db\\migrations\\2026-11-11_sns_coordinates_batch33\\manifest.json": "c3112ce856f385e09ab74e5ee0894b116daf17dbf7e3903e8af1d06a6d84e948",
+    "db\\migrations\\2026-11-11_sns_coordinates_batch34\\snapshot.json": "2105c4dfedd4c471d0695055524fcef63a0b3e532512ae194b01948099cf2b9b",
+    "db\\migrations\\2026-11-11_sns_coordinates_batch34\\manifest.json": "89b21c870945a3b52b43f3cd5b38115525f710d70de73a43485e5ee431f2bed5",
+    "db\\migrations\\2026-11-11_sns_coordinates_batch35\\snapshot.json": "a87a1cbf1135f3cae5d93bceb28d3e16a96fd0bde11fdb1d12bbf7cc584ec160",
+    "db\\migrations\\2026-11-11_sns_coordinates_batch35\\manifest.json": "194ad80ff5860426cb0457d2e3eecc2869fd0b6033a246940257f2f89f63e287",
+    "db\\migrations\\2026-11-11_sns_coordinates_batch36\\snapshot.json": "0fac4a9965b89c08b2fa838a86c1185cdc3898bc2d3037d982b6412cd156549b",
+    "db\\migrations\\2026-11-11_sns_coordinates_batch36\\manifest.json": "93e93d8b7ceebd3eeb19628be6f26dc521aa6e762e256805389e8d45cd786df5",
+    "db\\migrations\\2026-11-11_sns_coordinates_batch37\\snapshot.json": "207c19045986da4892c1629c7d1391c29ffc98bf8a0a8b8e3c1ad16387168706",
+    "db\\migrations\\2026-11-11_sns_coordinates_batch37\\manifest.json": "58c3c787ed8344f11af2573195e56ff5a160bd22828a61b920ff3fd7f918d2aa",
+    "db\\migrations\\2026-11-11_sns_coordinates_batch38\\snapshot.json": "cdc905036ea601b1a3a65db6ab0b921231df57e6558649d0321650d08434af9b",
+    "db\\migrations\\2026-11-11_sns_coordinates_batch38\\manifest.json": "00de1cb1e1796cbcff471db9e49798c01e5c6af77fa241f703b85f20f4490645",
+    "db\\migrations\\2026-11-11_sns_coordinates_batch42\\snapshot.json": "832b90453707850176cd6202de0c214dbcfc82ab05bef789fc20c186073cdaa7",
+    "db\\migrations\\2026-11-11_sns_coordinates_batch42\\manifest.json": "90adaacb9ff8c3d727483f39974ed3c39ababebb7e2ee4718c584e3688149eff",
+    "db\\migrations\\2026-11-11_sns_coordinates_batch39\\snapshot.json": "b6a0ef54450da44e989bdf0ae1c0a34e746a685b763484a0a059ccc7558c8f17",
+    "db\\migrations\\2026-11-11_sns_coordinates_batch39\\manifest.json": "138678aada16ac906db0a542d1430ee5d50198259e76e1011955a9cd65a56dca",
+    "db\\migrations\\2026-11-11_sns_coordinates_batch40\\snapshot.json": "ba29f9611ed7292503fa8799e79c67b7642d4dc2f00611d05736c32704e5448d",
+    "db\\migrations\\2026-11-11_sns_coordinates_batch40\\manifest.json": "196ef8e9148ff477e11ffb8e56eda4b023b3baf9963fe8281f760462eaa688c2",
+    "db\\migrations\\2026-11-11_sns_coordinates_batch41\\snapshot.json": "c585946edd859b5d20b70240c3273e316e31b4fffa65e0e404342feae626909e",
+    "db\\migrations\\2026-11-11_sns_coordinates_batch41\\manifest.json": "27bffb66e5ce71d30a4a0d02ee00c577f1c4de6bdaa353b68ada4160d3de26bc",
+    "db\\migrations\\2026-11-11_sns_coordinates_batch43\\snapshot.json": "5e7fae43395945291e5d03fbdb4e3e5650ee234f667c009c8cfb9c79c27d6366",
+    "db\\migrations\\2026-11-11_sns_coordinates_batch43\\manifest.json": "07695c864fe269fb5bda94a2368fe679451bda24dc48626f2e0c9302e9f68193",
+    "SNS График поставок\\data\\gln_geo_existing_address_coordinates.json": "f41258a5d5d3e497592705f5cce543f8c9f1bdf2b24b689fa49764aa7613523f",
+    "db\\migrations\\2026-11-11_sns_serov_gln_correction\\snapshot.json": "d046aed2b8bbe45cef6b5a9315ed0232f849c0be7d2ca875fc2fad4932522899",
+    "db\\migrations\\2026-11-11_sns_serov_gln_correction\\manifest.json": "83ba434e03d51299d92b6b0517828ec4a5be75ab3399803ca0f58ba9bb93bd5c"
+  },
+  "count": 7,
+  "excluded": [
+    {
+      "st": "SNSD-TOB-2639000738676",
+      "gln": "4640010204690",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-TOB-2639000738677",
+      "gln": "4607081904867",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-TOB-7712429051",
+      "gln": "4606038030215",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-TOB-SNS_sh/73",
+      "gln": "4640014346068",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-TOB-7712426468",
+      "gln": "4606038169434",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-TOB-7712426760",
+      "gln": "4606038318924",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-TOB-7712432464",
+      "gln": "4606038120237",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-TOB-ЦО-07260503",
+      "gln": "4640027155220",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-TOB-496Z-04228",
+      "gln": "9879870048884",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-TOB-7712720662",
+      "gln": "4606038177385",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-TOB-7712721647",
+      "gln": "4606038439575",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-TOB-ЦО-07291990",
+      "gln": "4640027155220",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-TOB-2639001224931",
+      "gln": "4607081904867",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-TOB-2639001224933",
+      "gln": "4640010204690",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-TOB-7713007837",
+      "gln": "4606038001888",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-TOB-ЦО-07324713",
+      "gln": "4640027155220",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-TOB-7713301917",
+      "gln": "4606038030215",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-TOB-7713302702",
+      "gln": "4606038177385",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-TOB-ЦО-07361212",
+      "gln": "4640027155220",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-TOB-7713592072",
+      "gln": "4606038439575",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-TOB-7713596347",
+      "gln": "4606038437175",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-TOB-7714318833",
+      "gln": "4606038030215",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-TOB-SNS_sh/74",
+      "gln": "4640014346068",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-TOB-7714325674",
+      "gln": "4606038169434",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-TOB-7714325850",
+      "gln": "4606038318924",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-TOB-ЦО-07467172",
+      "gln": "4640027155220",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-TOB-496Z-04257",
+      "gln": "9879870048884",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-TOB-7714602492",
+      "gln": "4606038177385",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-TOB-7714603214",
+      "gln": "4606038439575",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-TOB-7714612827",
+      "gln": "4606038365447",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-TOB-7714882754",
+      "gln": "4606038001888",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-TOB-7714882131",
+      "gln": "4606038125737",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-TOB-7714882515",
+      "gln": "4606038138348",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-TOB-7714875798",
+      "gln": "4606038281556",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-TOB-ЦО-07532060",
+      "gln": "4640027155220",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-TOB-7715171599",
+      "gln": "4606038030215",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-TOB-7715174026",
+      "gln": "4606038177385",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-TOB-ЦО-07568020",
+      "gln": "4640027155220",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-TOB-7715454191",
+      "gln": "4606038439575",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-TOB-7716153108",
+      "gln": "4606038030215",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-TOB-SNS_sh/75",
+      "gln": "4640014346068",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-TOB-7716148569",
+      "gln": "4606038169434",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-TOB-7716150151",
+      "gln": "4606038318924",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-TOB-ЦО-07679418",
+      "gln": "4640027155220",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-TOB-496Z-04277",
+      "gln": "9879870048884",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-TOB-7716437770",
+      "gln": "4606038439575",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-TOB-7716438402",
+      "gln": "4606038177385",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-TOB-7716434218",
+      "gln": "4606038365447",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-TOB-7716715768",
+      "gln": "4606038001888",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-TOB-7716712137",
+      "gln": "4606038125737",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-TOB-ЦО-07745170",
+      "gln": "4640027155220",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-TOB-7717016360",
+      "gln": "4606038030215",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-TOB-7717017158",
+      "gln": "4606038177385",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-TOB-ЦО-07779750",
+      "gln": "4640027155220",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-TOB-7717298013",
+      "gln": "4606038439575",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-TOB-7718017576",
+      "gln": "4606038030215",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-TOB-SNS_sh/76",
+      "gln": "4640014346068",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-TOB-7718013397",
+      "gln": "4606038318924",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-TOB-7718017903",
+      "gln": "4606038169434",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-TOB-ЦО-07885956",
+      "gln": "4640027155220",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-TOB-496Z-04301",
+      "gln": "9879870048884",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-TOB-7718309013",
+      "gln": "4606038177385",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-TOB-7718309304",
+      "gln": "4606038439575",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-TOB-7718302132",
+      "gln": "4606038365447",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-TOB-YB22243369",
+      "gln": "4607164990114",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-TOB-ЦО-07913735",
+      "gln": "4640027155220",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-TOB-7718612688",
+      "gln": "4606038001888",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-TOB-7718619880",
+      "gln": "4606038014000",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-TOB-7718609569",
+      "gln": "4606038125737",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-TOB-YB22252218",
+      "gln": "4680328001482",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-TOB-YB22252965",
+      "gln": "4680328676864",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-TOB-7718609552",
+      "gln": "4606038281556",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-TOB-YB22252604",
+      "gln": "4607164992231",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-TOB-YB22252971",
+      "gln": "4607164990107",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-TOB-ЦО-07942700",
+      "gln": "4660250344284",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-TOB-ЦО-07947270",
+      "gln": "4640027155220",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-TOB-7718921751",
+      "gln": "4606038030215",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-TOB-ЦО-07946286",
+      "gln": "4630055299911",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-TOB-2010971/2",
+      "gln": "4610017448069",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-TOB-7718922832",
+      "gln": "4606038177385",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-TOB-YB22267690",
+      "gln": "4680328662911",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-TOB-7719207694",
+      "gln": "4606038437175",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-TOB-ЦО-08050804",
+      "gln": "4640027155220",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-DRI-242303731",
+      "gln": "4640110581752",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-DRI-6207640947",
+      "gln": "4650128090863",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-DRI-6207640951",
+      "gln": "4650274192237",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-DRI-6207640954",
+      "gln": "4670104509400",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-DRI-6207640955",
+      "gln": "4650274178415",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-DRI-6207640956",
+      "gln": "4650274178415",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-DRI-243077806",
+      "gln": "4640110581752",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-DRI-7712721646",
+      "gln": "4606038439575",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-DRI-YB22059659",
+      "gln": "4607164990121",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-DRI-YB22062260",
+      "gln": "4680328014000",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-DRI-2639001224885",
+      "gln": "4640010204690",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-DRI-2639001224886",
+      "gln": "4640010204690",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-DRI-2639001224889",
+      "gln": "4607081904867",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-DRI-2639001224892",
+      "gln": "4607081904867",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-DRI-7713005939",
+      "gln": "4606038138348",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-DRI-YB22068477",
+      "gln": "4680328001482",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-DRI-YB22069308",
+      "gln": "4680328676864",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-DRI-YB22069864",
+      "gln": "4680328662911",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-DRI-YB22069889",
+      "gln": "4680328662911",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-DRI-YB22069475",
+      "gln": "4607164990145",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-DRI-YB22069990",
+      "gln": "4680328343216",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-DRI-SNS_Sher/84",
+      "gln": "4640014346068",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-DRI-7713131280",
+      "gln": "4606038368257",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-DRI-7713133201",
+      "gln": "4606038368257",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-DRI-7713596346",
+      "gln": "4606038437175",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-DRI-7713605458",
+      "gln": "4606038241727",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-DRI-7714317493",
+      "gln": "4606038177385",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-DRI-7714318830",
+      "gln": "4606038030215",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-DRI-7714325673",
+      "gln": "4606038169434",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-DRI-7714603212",
+      "gln": "4606038439575",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-DRI-7714612824",
+      "gln": "4606038365447",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-DRI-7714882127",
+      "gln": "4606038125737",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-DRI-7714883932",
+      "gln": "4606038138348",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-DRI-7714875797",
+      "gln": "4606038281556",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-DRI-SNS_Sher/85",
+      "gln": "4640014346068",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-DRI-7715455921",
+      "gln": "4606038241727",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-DRI-7716152062",
+      "gln": "4606038177385",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-DRI-7716148568",
+      "gln": "4606038169434",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-DRI-7716153104",
+      "gln": "4606038030215",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-DRI-7716437767",
+      "gln": "4606038439575",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-DRI-7716434217",
+      "gln": "4606038365447",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-DRI-7716712136",
+      "gln": "4606038125737",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-DRI-7716714656",
+      "gln": "4606038138348",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-DRI-7716719636",
+      "gln": "4606038138348",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-DRI-7716712050",
+      "gln": "4606038281556",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-DRI-SNS_Sher/86",
+      "gln": "4640014346068",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-DRI-6207716716",
+      "gln": "4650128090894",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-DRI-6207716719",
+      "gln": "4650274178415",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-DRI-Z44-007174",
+      "gln": "4680555201037",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-DRI-ZP3-029193",
+      "gln": "4680555944453",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-DRI-ZP9-044927",
+      "gln": "4680555120185",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-DRI-ZPV-029690",
+      "gln": "4680555078608",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-DRI-7717321348",
+      "gln": "4606038001888",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-DRI-7717321755",
+      "gln": "4606038241727",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-DRI-7718019031",
+      "gln": "4606038177385",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-DRI-7718013396",
+      "gln": "4606038318924",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-DRI-7718017575",
+      "gln": "4606038030215",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-DRI-7718017902",
+      "gln": "4606038169434",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-DRI-245418504",
+      "gln": "4607816199193",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-DRI-7718309303",
+      "gln": "4606038439575",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-DRI-YB22247849",
+      "gln": "4680328014000",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-DRI-7718305907",
+      "gln": "4606038365447",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-DRI-7718609567",
+      "gln": "4606038125737",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-DRI-YB22256755",
+      "gln": "4680328001482",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-DRI-7718609551",
+      "gln": "4606038281556",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-DRI-YB22257803",
+      "gln": "4607164992231",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-DRI-YB22254912",
+      "gln": "4680328343216",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-DRI-YB22257628",
+      "gln": "4607164990145",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-DRI-YB22257668",
+      "gln": "4607164990145",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-DRI-00405890",
+      "gln": "4660000943484",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-DRI-00406080",
+      "gln": "4660000943484",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-DRI-2010822/0",
+      "gln": "4610017448069",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-DRI-7718920381",
+      "gln": "4606038283468",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-DRI-YB22265187",
+      "gln": "4680328733673",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-DRI-YB22263221",
+      "gln": "4607164990015",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-DRI-YB22265060",
+      "gln": "4607164990183",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-DRI-YB22265676",
+      "gln": "4607164992231",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-DRI-6207743663",
+      "gln": "4650128090863",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-DRI-6207743667",
+      "gln": "4650128090894",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-DRI-ZPL-039812",
+      "gln": "4680555075249",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-DRI-7719215812",
+      "gln": "4606038241727",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-DRI-Z190027549",
+      "gln": "4680555197842",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-DRI-ZPE-022061",
+      "gln": "4680555067930",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-DRI-6207748117",
+      "gln": "4650128090863",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-DRI-Z200019690",
+      "gln": "4680555200580",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-DRI-7719912367",
+      "gln": "4606038176883",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-DRI-7719916593",
+      "gln": "4606038177385",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-DRI-7719913193",
+      "gln": "4606038318924",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-DRI-7719916901",
+      "gln": "4606038184499",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-TOB-7711717868",
+      "gln": "4606038439575",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-TOB-7711723657",
+      "gln": "4606038125737",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-TOB-7711727214",
+      "gln": "4606038437175",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-TOB-ЦО-07228322",
+      "gln": "4660250344284",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-TOB-7712435617",
+      "gln": "4606038365447",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-TOB-23000Y8999593",
+      "gln": "4607164990114",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-TOB-YB22062019",
+      "gln": "4607164990114",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-TOB-7713007432",
+      "gln": "4606038014000",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-TOB-7713002404",
+      "gln": "4606038125737",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-TOB-7713008110",
+      "gln": "4606038138348",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-TOB-YB22064399",
+      "gln": "4680328001482",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-TOB-YB22064406",
+      "gln": "4680328676864",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-TOB-23000Y9003555",
+      "gln": "4607164992231",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-TOB-7713000099",
+      "gln": "4606038281556",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-TOB-YB22064391",
+      "gln": "4607164990107",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-TOB-YB22069702",
+      "gln": "4607164992231",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-TOB-ЦО-07324465",
+      "gln": "4630055299911",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-TOB-2002631/2",
+      "gln": "4610017448069",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-TOB-YB22081043",
+      "gln": "4680328662911",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-TOB-2640002369193",
+      "gln": "4607081904867",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-TOB-2640002369195",
+      "gln": "4640010204690",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-TOB-ЦО-07416457",
+      "gln": "4660250344284",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-TOB-7714319736",
+      "gln": "4606038120237",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-TOB-YB22120899",
+      "gln": "4607164990114",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-TOB-ЦО-07499049",
+      "gln": "4640027155220",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-TOB-7714882024",
+      "gln": "4606038014000",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-TOB-23000Y9017356",
+      "gln": "4680328204937",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-TOB-YB22129335",
+      "gln": "4680328001482",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-TOB-YB22130365",
+      "gln": "4680328676864",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-TOB-YB22133546",
+      "gln": "4680328204937",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-TOB-23000Y9017362",
+      "gln": "4607164992231",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-TOB-YB22129186",
+      "gln": "4607164990107",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-TOB-YB22135093",
+      "gln": "4607164992231",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-TOB-ЦО-07531024",
+      "gln": "4630055299911",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-TOB-2005410/2",
+      "gln": "4610017448069",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-TOB-YB22151308",
+      "gln": "4680328662911",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-TOB-7715458596",
+      "gln": "4606038437175",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-TOB-ЦО-07627513",
+      "gln": "4660250344284",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-TOB-7716162318",
+      "gln": "4606038120237",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-TOB-YB22185804",
+      "gln": "4607164990114",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-TOB-496Z-04280",
+      "gln": "9879870048884",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-TOB-ЦО-07710338",
+      "gln": "4640027155220",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-TOB-7716719082",
+      "gln": "4606038014000",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-TOB-23000Y9031928",
+      "gln": "4680328204937",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-TOB-7716714661",
+      "gln": "4606038138348",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-TOB-YB22194571",
+      "gln": "4680328001482",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-TOB-YB22195239",
+      "gln": "4680328676864",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-TOB-YB22199226",
+      "gln": "4680328204937",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-TOB-23000Y9031934",
+      "gln": "4607164992231",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-TOB-7716712051",
+      "gln": "4606038281556",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-TOB-YB22194467",
+      "gln": "4607164990107",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-TOB-YB22198768",
+      "gln": "4607164992231",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-TOB-ЦО-07743523",
+      "gln": "4630055299911",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-TOB-2008051/2",
+      "gln": "4610017448069",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-TOB-YB22210657",
+      "gln": "4680328662911",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-TOB-7717325806",
+      "gln": "4606038437175",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-TOB-ЦО-07852115",
+      "gln": "4660250344284",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-TOB-7718026113",
+      "gln": "4606038120237",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-TOB-7718618472",
+      "gln": "4606038138348",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-TOB-7719210209",
+      "gln": "4606038439575",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-TOB-7719917142",
+      "gln": "4606038030215",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-TOB-SNS_sh/77",
+      "gln": "4640014346068",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-TOB-ЦО-08049539",
+      "gln": "4660250344284",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-TOB-7719913195",
+      "gln": "4606038318924",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-TOB-7719916562",
+      "gln": "4606038169434",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-TOB-7719918973",
+      "gln": "4606038120237",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-TOB-ЦО-08083388",
+      "gln": "4640027155220",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-TOB-496Z-04323",
+      "gln": "9879870048884",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-TOB-7720206751",
+      "gln": "4606038439575",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-TOB-7720207525",
+      "gln": "4606038177385",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-TOB-ЦО-08115260",
+      "gln": "4640027155220",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-DRI-7710586433",
+      "gln": "4606038437175",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-DRI-YB22019287",
+      "gln": "4607164990145",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-DRI-YB22019786",
+      "gln": "4680328343216",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-DRI-Z190023655",
+      "gln": "4680555197842",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-DRI-Z44-005895",
+      "gln": "4680555201037",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-DRI-ZPE-019093",
+      "gln": "4680555067930",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-DRI-ZP3-026155",
+      "gln": "4680555944453",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-DRI-ZPL-034518",
+      "gln": "4680555075249",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-DRI-ZPV-026539",
+      "gln": "4680555078608",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-DRI-YB22023279",
+      "gln": "4607164990183",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-DRI-YB22023854",
+      "gln": "4607164992231",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-DRI-YB22024386",
+      "gln": "4607164990015",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-DRI-7711431701",
+      "gln": "4606038283468",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-DRI-6207640953",
+      "gln": "4650128090894",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-DRI-2639099954247",
+      "gln": "4607081904843",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-DRI-2639099954296",
+      "gln": "4607081904843",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-DRI-7711725730",
+      "gln": "4606038241727",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-DRI-7711727714",
+      "gln": "4606038001888",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-DRI-2639000737480",
+      "gln": "4607081904867",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-DRI-2639000737481",
+      "gln": "4640010204690",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-DRI-2639000737487",
+      "gln": "4607081904867",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-DRI-2639000737490",
+      "gln": "4640010204690",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-DRI-7712425668",
+      "gln": "4606038176883",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-DRI-7712429109",
+      "gln": "4606038177385",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-DRI-7712429050",
+      "gln": "4606038030215",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-DRI-YB22038689",
+      "gln": "4607164990015",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-DRI-7712435615",
+      "gln": "4606038365447",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-DRI-2639000913544",
+      "gln": "4607081904843",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-DRI-2639000981104",
+      "gln": "4607081904843",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-DRI-Z190024389",
+      "gln": "4680555197842",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-DRI-Z200017499",
+      "gln": "4680555200580",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-DRI-ZP3-027137",
+      "gln": "4680555944453",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-DRI-ZPL-035651",
+      "gln": "4680555075249",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-DRI-ZPV-027439",
+      "gln": "4680555078608",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-DRI-ZPE-019649",
+      "gln": "4680555067930",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-DRI-Z190024390",
+      "gln": "4680555197842",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-DRI-ZP3-027138",
+      "gln": "4680555944453",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-DRI-ZPL-035652",
+      "gln": "4680555075249",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-DRI-ZPV-027440",
+      "gln": "4680555078608",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-DRI-Z200017501",
+      "gln": "4680555200580",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-DRI-ZPL-035653",
+      "gln": "4680555075249",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-DRI-ZPV-027441",
+      "gln": "4680555078608",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-DRI-ZPV-027442",
+      "gln": "4680555078608",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-DRI-7713002413",
+      "gln": "4606038001888",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-DRI-7713002401",
+      "gln": "4606038125737",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-DRI-7713000098",
+      "gln": "4606038281556",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-DRI-YB22069529",
+      "gln": "4607164992231",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-DRI-Z44-006317",
+      "gln": "4680555201037",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-DRI-00395793",
+      "gln": "4660000943484",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-DRI-00395946",
+      "gln": "4660000943484",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-DRI-2002587/0",
+      "gln": "4610017448069",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-DRI-7713293696",
+      "gln": "4606038283468",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-DRI-YB22074863",
+      "gln": "4607164990015",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-DRI-YB22076853",
+      "gln": "4607164990183",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-DRI-YB22077388",
+      "gln": "4607164992231",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-DRI-6207665255",
+      "gln": "4650128090863",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-DRI-6207665259",
+      "gln": "4650274192237",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-DRI-6207665262",
+      "gln": "4650128090894",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-DRI-6207665263",
+      "gln": "4670104509400",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-DRI-6207665265",
+      "gln": "4650274178415",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-DRI-2640001726135",
+      "gln": "4607081904843",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-DRI-2640002369152",
+      "gln": "4640010204690",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-DRI-2640002369157",
+      "gln": "4607081904867",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-DRI-7714311082",
+      "gln": "4606038176883",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-DRI-7714323962",
+      "gln": "4606038184499",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-DRI-243853303",
+      "gln": "4607816199193",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-DRI-243850874",
+      "gln": "4640110581752",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-DRI-2640002607226",
+      "gln": "4607081904843",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-DRI-2640002607227",
+      "gln": "4607081904843",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-DRI-YB22124109",
+      "gln": "4607164990121",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-DRI-YB22126842",
+      "gln": "4680328014000",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-DRI-2640002839680",
+      "gln": "4640010204690",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-DRI-2640002839681",
+      "gln": "4607081904867",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-DRI-2640002839683",
+      "gln": "4640010204690",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-DRI-2640002839687",
+      "gln": "4607081904867",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-DRI-7714876358",
+      "gln": "4606038001888",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-DRI-ZPE-020406",
+      "gln": "4680555067930",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-DRI-YB22133521",
+      "gln": "4680328204937",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-DRI-YB22133616",
+      "gln": "4680328204937",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-DRI-YB22134004",
+      "gln": "4680328001482",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-DRI-YB22134780",
+      "gln": "4680328676864",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-DRI-Z190025340",
+      "gln": "4680555197842",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-DRI-ZP3-028103",
+      "gln": "4680555944453",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-DRI-YB22134971",
+      "gln": "4607164992231",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-DRI-YB22135285",
+      "gln": "4680328662911",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-DRI-YB22135286",
+      "gln": "4680328662911",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-DRI-Z44-006688",
+      "gln": "4680555201037",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-DRI-ZPL-036937",
+      "gln": "4680555075249",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-DRI-YB22134825",
+      "gln": "4607164990145",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-DRI-YB22135546",
+      "gln": "4680328343216",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-DRI-Z200018233",
+      "gln": "4680555200580",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-DRI-Z190025341",
+      "gln": "4680555197842",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-DRI-ZPL-036938",
+      "gln": "4680555075249",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-DRI-ZPV-028483",
+      "gln": "4680555078608",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-DRI-ZP3-028104",
+      "gln": "4680555944453",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-DRI-ZPV-028484",
+      "gln": "4680555078608",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-DRI-ZPL-036939",
+      "gln": "4680555075249",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-DRI-ZP3-028105",
+      "gln": "4680555944453",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-DRI-ZPV-028485",
+      "gln": "4680555078608",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-DRI-00399377",
+      "gln": "4660000943484",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-DRI-00399565",
+      "gln": "4660000943484",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-DRI-7715173929",
+      "gln": "4606038283468",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-DRI-YB22143719",
+      "gln": "4607164990015",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-DRI-YB22145576",
+      "gln": "4607164990183",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-DRI-YB22145917",
+      "gln": "4607164992231",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-DRI-6207690291",
+      "gln": "4650128090863",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-DRI-6207690296",
+      "gln": "4650274192237",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-DRI-6207690298",
+      "gln": "4650128090894",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-DRI-6207691000",
+      "gln": "4650128090894",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-DRI-6207691001",
+      "gln": "4670104509400",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-DRI-6207691002",
+      "gln": "4650274178415",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-DRI-2641003325821",
+      "gln": "4607081904843",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-DRI-2641003325822",
+      "gln": "4607081904843",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-DRI-7715458595",
+      "gln": "4606038437175",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-DRI-2641003993277",
+      "gln": "4640010204690",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-DRI-2641003993279",
+      "gln": "4607081904867",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-DRI-7716150935",
+      "gln": "4606038176883",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-DRI-7716148198",
+      "gln": "4606038184499",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-DRI-ZPE-020683",
+      "gln": "4680555067930",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-DRI-YB22164395",
+      "gln": "4607164990015",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-DRI-Z190025744",
+      "gln": "4680555197842",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-DRI-Z200018557",
+      "gln": "4680555200580",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-DRI-Z44-006891",
+      "gln": "4680555201037",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-DRI-Z190025745",
+      "gln": "4680555197842",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-DRI-244632430",
+      "gln": "4640110581752",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-DRI-ZP9-044346",
+      "gln": "4680555120185",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-DRI-2641004240315",
+      "gln": "4607081904843",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-DRI-YB22191564",
+      "gln": "4607164990121",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-DRI-ZP9-044347",
+      "gln": "4680555120185",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-DRI-YB22190334",
+      "gln": "4680328014000",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-DRI-2641004476381",
+      "gln": "4607081904867",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-DRI-2641004476382",
+      "gln": "4640010204690",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-DRI-7716709296",
+      "gln": "4606038001888",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-DRI-YB22197418",
+      "gln": "4680328001482",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-DRI-YB22198425",
+      "gln": "4680328676864",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-DRI-YB22199130",
+      "gln": "4680328204937",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-DRI-YB22199196",
+      "gln": "4680328662911",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-DRI-YB22199240",
+      "gln": "4680328662911",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-DRI-YB22198702",
+      "gln": "4607164990145",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-DRI-YB22199348",
+      "gln": "4680328343216",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-DRI-ZP9-044921",
+      "gln": "4680555120185",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-DRI-00402651",
+      "gln": "4660000943484",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-DRI-00402929",
+      "gln": "4660000943484",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-DRI-2007928/0",
+      "gln": "4610017448069",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-DRI-7717015776",
+      "gln": "4606038283468",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-DRI-ZP9-044922",
+      "gln": "4680555120185",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-DRI-ZPE-021164",
+      "gln": "4680555067930",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-DRI-ZPL-038415",
+      "gln": "4680555075249",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-DRI-YB22205877",
+      "gln": "4607164990183",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-DRI-YB22206256",
+      "gln": "4607164992231",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-DRI-ZP3-029192",
+      "gln": "4680555944453",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-DRI-ZP9-044924",
+      "gln": "4680555120185",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-DRI-ZPV-029688",
+      "gln": "4680555078608",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-DRI-6207716706",
+      "gln": "4650128090863",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-DRI-Z190026467",
+      "gln": "4680555197842",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-DRI-Z200018933",
+      "gln": "4680555200580",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-DRI-ZPL-038416",
+      "gln": "4680555075249",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-DRI-ZP9-044925",
+      "gln": "4680555120185",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-DRI-ZPE-021165",
+      "gln": "4680555067930",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-DRI-ZPV-029689",
+      "gln": "4680555078608",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-DRI-6207716712",
+      "gln": "4650274192237",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-DRI-6207716713",
+      "gln": "4650274192237",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-DRI-6207716717",
+      "gln": "4670104509400",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-DRI-6207716718",
+      "gln": "4650274178415",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-DRI-7717024418",
+      "gln": "4606038368257",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-DRI-7717024433",
+      "gln": "4606038368257",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-DRI-YB22205955",
+      "gln": "4680328733673",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-DRI-2642004958793",
+      "gln": "4607081904843",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-DRI-7717325800",
+      "gln": "4606038437175",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-DRI-2642005644819",
+      "gln": "4640010204690",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-DRI-2642005644820",
+      "gln": "4607081904867",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-DRI-7718013762",
+      "gln": "4606038176883",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-DRI-7718016534",
+      "gln": "4606038184499",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-DRI-YB22222839",
+      "gln": "4607164990015",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-DRI-2642005885492",
+      "gln": "4607081904843",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-DRI-YB22249097",
+      "gln": "4607164990121",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-DRI-2642006127163",
+      "gln": "4640010204690",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-DRI-2642006127166",
+      "gln": "4607081904867",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-DRI-7718608520",
+      "gln": "4606038001888",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-DRI-7718610878",
+      "gln": "4606038138348",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-DRI-7718618468",
+      "gln": "4606038138348",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-DRI-YB22257529",
+      "gln": "4680328676864",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-DRI-YB22257995",
+      "gln": "4680328662911",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-DRI-YB22258015",
+      "gln": "4680328662911",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-DRI-SNS_Sher/87",
+      "gln": "4640014346068",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-DRI-6207743665",
+      "gln": "4650274192237",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-DRI-6207743668",
+      "gln": "4670104509400",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-DRI-6207743670",
+      "gln": "4650274178415",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-DRI-7719207690",
+      "gln": "4606038437175",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-DRI-6207748119",
+      "gln": "4650274192237",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-DRI-6207748121",
+      "gln": "4650128090894",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-DRI-6207748122",
+      "gln": "4670104509400",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-DRI-6207748124",
+      "gln": "4650274178415",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-DRI-ZP3-030400",
+      "gln": "4680555944453",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-DRI-ZP9-046443",
+      "gln": "4680555120185",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-DRI-ZP9-046444",
+      "gln": "4680555120185",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-DRI-ZPL-039813",
+      "gln": "4680555075249",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-DRI-ZPV-030767",
+      "gln": "4680555078608",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-DRI-2643007350710",
+      "gln": "4640010204690",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-DRI-7719916559",
+      "gln": "4606038169434",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-DRI-7719917139",
+      "gln": "4606038030215",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-DRI-7720206748",
+      "gln": "4606038439575",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-TOB-7709017807",
+      "gln": "4606038356117",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-TOB-23000Y8986565",
+      "gln": "4607164990152",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-TOB-YB22020732",
+      "gln": "4607164990145",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-TOB-YB22022146",
+      "gln": "4680328302350",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-TOB-7711710651",
+      "gln": "4606038356117",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-TOB-23000Y8996236",
+      "gln": "4607164990015",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-TOB-7712447680",
+      "gln": "4606038018831",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-TOB-YB22033361",
+      "gln": "4680328014000",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-TOB-7712423024",
+      "gln": "4606038368257",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-TOB-7712431402",
+      "gln": "4606038368257",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-TOB-54351154",
+      "gln": "4630031835089",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-TOB-7712721821",
+      "gln": "4606038270499",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-TOB-23000Y9001495",
+      "gln": "4607164990152",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-TOB-627400327-4607070199984",
+      "gln": "4607070199984",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-TOB-627400358-4607070199120",
+      "gln": "4607070199120",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-TOB-627400450-4607070199724",
+      "gln": "4607070199724",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-TOB-YB22072300",
+      "gln": "4607164990145",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-TOB-YB22072364",
+      "gln": "4680328302350",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-TOB-7713313360",
+      "gln": "4606038356117",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-TOB-7713584887",
+      "gln": "4606038355783",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-TOB-23000Y9011457",
+      "gln": "4607164990015",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-TOB-7714335280",
+      "gln": "4606038018831",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-TOB-YB22088021",
+      "gln": "4680328014000",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-TOB-7714136390",
+      "gln": "4606038368257",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-TOB-54471909",
+      "gln": "4630031835089",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-TOB-7714602837",
+      "gln": "4606038270499",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-TOB-YB22129491",
+      "gln": "4607164990152",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-TOB-7715183122",
+      "gln": "4606038356117",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-TOB-YB22140758",
+      "gln": "4607164990145",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-TOB-YB22141099",
+      "gln": "4680328302350",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-TOB-7715442893",
+      "gln": "4606038355783",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-TOB-7716169944",
+      "gln": "4606038356117",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-TOB-7716175778",
+      "gln": "4606038018831",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-TOB-YB22159430",
+      "gln": "4607164990015",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-TOB-YB22159100",
+      "gln": "4680328014000",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-TOB-7715973119",
+      "gln": "4606038368257",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-TOB-54596693",
+      "gln": "4630031835089",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-TOB-7716436374",
+      "gln": "4606038270499",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-TOB-YB22194904",
+      "gln": "4607164990152",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-TOB-628800330-4607070199120",
+      "gln": "4607070199120",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-TOB-7717031396",
+      "gln": "4606038356117",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-TOB-YB22202949",
+      "gln": "4607164990145",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-TOB-YB22203342",
+      "gln": "4680328302350",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-TOB-7717293141",
+      "gln": "4606038355783",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-TOB-7718032684",
+      "gln": "4606038356117",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-TOB-7718040399",
+      "gln": "4606038018831",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-TOB-YB22221601",
+      "gln": "4607164990015",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-TOB-YB22217093",
+      "gln": "4680328014000",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-TOB-7719228842",
+      "gln": "4606038018831",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-TOB-7717968288",
+      "gln": "4606038368257",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-TOB-54717127",
+      "gln": "4630031835089",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-TOB-7718013252",
+      "gln": "4606038368257",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-TOB-7718306789",
+      "gln": "4606038270499",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-TOB-YB22252517",
+      "gln": "4607164990152",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-TOB-YB22260046",
+      "gln": "4607164990145",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-TOB-YB22260622",
+      "gln": "4680328302350",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-TOB-7719207026",
+      "gln": "4606038355783",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-TOB-7719946454",
+      "gln": "4606038018831",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-TOB-YB22274662",
+      "gln": "4607164990015",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-TOB-YB22274640",
+      "gln": "4680328014000",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-TOB-7720206369",
+      "gln": "4606038270499",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-DRI-7711133325",
+      "gln": "4606038356117",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-DRI-626700253-4607070198949",
+      "gln": "4607070198949",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-DRI-УР-11249154",
+      "gln": "4610249596521",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-DRI-7711710650",
+      "gln": "4606038356117",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-DRI-УР-11278703",
+      "gln": "4630178870615",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-DRI-YB22042815",
+      "gln": "4607164990114",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-DRI-YB22062518",
+      "gln": "4680328302350",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-DRI-627400330-4607070199984",
+      "gln": "4607070199984",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-DRI-627400360-4607070199120",
+      "gln": "4607070199120",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-DRI-627400451-4607070199724",
+      "gln": "4607070199724",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-DRI-627400269-4607070198949",
+      "gln": "4607070198949",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-DRI-00791935",
+      "gln": "4607043102966",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-DRI-7713584880",
+      "gln": "4606038355783",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-DRI-УР-11352928",
+      "gln": "4610249596521",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-DRI-УР-11381868",
+      "gln": "4630178870615",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-DRI-YB22098536",
+      "gln": "4607164990114",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-DRI-YB22126781",
+      "gln": "4680328302350",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-DRI-628100427-4607070199984",
+      "gln": "4607070199984",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-DRI-628100357-4607070199120",
+      "gln": "4607070199120",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-DRI-628100386-4607070199724",
+      "gln": "4607070199724",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-DRI-00512556",
+      "gln": "4607043101006",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-DRI-628100366-4607070198949",
+      "gln": "4607070198949",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-DRI-00793405",
+      "gln": "4607043102966",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-DRI-7715442892",
+      "gln": "4606038355783",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-DRI-УР-11456767",
+      "gln": "4610249596521",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-DRI-00793475",
+      "gln": "4607043102966",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-DRI-УР-11483579",
+      "gln": "4630178870615",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-DRI-YB22169003",
+      "gln": "4607164990114",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-DRI-YB22190397",
+      "gln": "4680328302350",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-DRI-628800315-4607070199984",
+      "gln": "4607070199984",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-DRI-628800183-4607070199120",
+      "gln": "4607070199120",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-DRI-628800302-4607070199724",
+      "gln": "4607070199724",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-DRI-628800264-4607070198949",
+      "gln": "4607070198949",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-DRI-7717293139",
+      "gln": "4606038355783",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-DRI-YB22227490",
+      "gln": "4607164990114",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-DRI-YB22248093",
+      "gln": "4680328302350",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-DRI-629500224-4607070199984",
+      "gln": "4607070199984",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-DRI-629500183-4607070199120",
+      "gln": "4607070199120",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-DRI-629500201-4607070199724",
+      "gln": "4607070199724",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-DRI-629500200-4607070198949",
+      "gln": "4607070198949",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-DRI-YB22280153",
+      "gln": "4607164990114",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-DRI-УР-11698792",
+      "gln": "4630178870615",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    }
+  ],
+  "v1_overlap": 0,
+  "v1_changed": [],
+  "v1_current_ledger_status": null,
+  "rows": [
+    {
+      "st": "SNSD-DRI-YB22062543",
+      "addr": "SNSD-АО \"ТАНДЕР\"-903",
+      "old_lat": "55.7558",
+      "old_lon": "37.6173",
+      "new_lat": "68.847473",
+      "new_lon": "33.135349",
+      "trip": null,
+      "evidence": {
+        "kind": "magnit_kildinstroy_neighbor_site_inferred",
+        "gln": "4680328256158",
+        "url": "https://urbanplaces.su/ru_murmanskaya-oblast/kolskij-rajon-np-zverosovhoz/card-1894969-saturn",
+        "address": "184366,Мурманская область, Кольский район, городское поселение Кильдинстрой, территория Распределительный Центр, с1 участок с.х.н. \"Основной\"",
+        "verification": "ALTLOG lists GLN 4680328256158 for building 1, Main distribution center, Kildinstroy. UrbanPlaces gives this coordinate for a different organization at RC Magnit 2; the point is used as a neighboring facility/site estimate, not proof of building 1 or its gate. Spatial relationship was not independently measured.",
+        "precision": "site-level estimate using neighboring address; building 1 and loading gates unverified",
+        "address_equivalence": null,
+        "address_source": "https://altlog.ru/spravochnik-adresov-gln/magnit",
+        "additional_sources": [],
+        "building_source": null
+      },
+      "address": "184366,Мурманская область, Кольский район, городское поселение Кильдинстрой, территория Распределительный Центр, с1 участок с.х.н. \"Основной\"",
+      "source": "https://altlog.ru/spravochnik-adresov-gln",
+      "osm": "https://urbanplaces.su/ru_murmanskaya-oblast/kolskij-rajon-np-zverosovhoz/card-1894969-saturn"
+    },
+    {
+      "st": "SNSD-DRI-YB22127049",
+      "addr": "SNSD-АО \"ТАНДЕР\"-1193",
+      "old_lat": "55.7558",
+      "old_lon": "37.6173",
+      "new_lat": "68.847473",
+      "new_lon": "33.135349",
+      "trip": null,
+      "evidence": {
+        "kind": "magnit_kildinstroy_neighbor_site_inferred",
+        "gln": "4680328256158",
+        "url": "https://urbanplaces.su/ru_murmanskaya-oblast/kolskij-rajon-np-zverosovhoz/card-1894969-saturn",
+        "address": "184366,Мурманская область, Кольский район, городское поселение Кильдинстрой, территория Распределительный Центр, с1 участок с.х.н. \"Основной\"",
+        "verification": "ALTLOG lists GLN 4680328256158 for building 1, Main distribution center, Kildinstroy. UrbanPlaces gives this coordinate for a different organization at RC Magnit 2; the point is used as a neighboring facility/site estimate, not proof of building 1 or its gate. Spatial relationship was not independently measured.",
+        "precision": "site-level estimate using neighboring address; building 1 and loading gates unverified",
+        "address_equivalence": null,
+        "address_source": "https://altlog.ru/spravochnik-adresov-gln/magnit",
+        "additional_sources": [],
+        "building_source": null
+      },
+      "address": "184366,Мурманская область, Кольский район, городское поселение Кильдинстрой, территория Распределительный Центр, с1 участок с.х.н. \"Основной\"",
+      "source": "https://altlog.ru/spravochnik-adresov-gln",
+      "osm": "https://urbanplaces.su/ru_murmanskaya-oblast/kolskij-rajon-np-zverosovhoz/card-1894969-saturn"
+    },
+    {
+      "st": "SNSD-DRI-YB22248096",
+      "addr": "SNSD-АО \"ТАНДЕР\"-1781",
+      "old_lat": "55.7558",
+      "old_lon": "37.6173",
+      "new_lat": "68.847473",
+      "new_lon": "33.135349",
+      "trip": null,
+      "evidence": {
+        "kind": "magnit_kildinstroy_neighbor_site_inferred",
+        "gln": "4680328256158",
+        "url": "https://urbanplaces.su/ru_murmanskaya-oblast/kolskij-rajon-np-zverosovhoz/card-1894969-saturn",
+        "address": "184366,Мурманская область, Кольский район, городское поселение Кильдинстрой, территория Распределительный Центр, с1 участок с.х.н. \"Основной\"",
+        "verification": "ALTLOG lists GLN 4680328256158 for building 1, Main distribution center, Kildinstroy. UrbanPlaces gives this coordinate for a different organization at RC Magnit 2; the point is used as a neighboring facility/site estimate, not proof of building 1 or its gate. Spatial relationship was not independently measured.",
+        "precision": "site-level estimate using neighboring address; building 1 and loading gates unverified",
+        "address_equivalence": null,
+        "address_source": "https://altlog.ru/spravochnik-adresov-gln/magnit",
+        "additional_sources": [],
+        "building_source": null
+      },
+      "address": "184366,Мурманская область, Кольский район, городское поселение Кильдинстрой, территория Распределительный Центр, с1 участок с.х.н. \"Основной\"",
+      "source": "https://altlog.ru/spravochnik-adresov-gln",
+      "osm": "https://urbanplaces.su/ru_murmanskaya-oblast/kolskij-rajon-np-zverosovhoz/card-1894969-saturn"
+    },
+    {
+      "st": "SNSD-TOB-YB22055833",
+      "addr": "SNSD-АО \"ТАНДЕР\"-96",
+      "old_lat": "55.7558",
+      "old_lon": "37.6173",
+      "new_lat": "68.847473",
+      "new_lon": "33.135349",
+      "trip": null,
+      "evidence": {
+        "kind": "magnit_kildinstroy_neighbor_site_inferred",
+        "gln": "4680328256158",
+        "url": "https://urbanplaces.su/ru_murmanskaya-oblast/kolskij-rajon-np-zverosovhoz/card-1894969-saturn",
+        "address": "184366,Мурманская область, Кольский район, городское поселение Кильдинстрой, территория Распределительный Центр, с1 участок с.х.н. \"Основной\"",
+        "verification": "ALTLOG lists GLN 4680328256158 for building 1, Main distribution center, Kildinstroy. UrbanPlaces gives this coordinate for a different organization at RC Magnit 2; the point is used as a neighboring facility/site estimate, not proof of building 1 or its gate. Spatial relationship was not independently measured.",
+        "precision": "site-level estimate using neighboring address; building 1 and loading gates unverified",
+        "address_equivalence": null,
+        "address_source": "https://altlog.ru/spravochnik-adresov-gln/magnit",
+        "additional_sources": [],
+        "building_source": null
+      },
+      "address": "184366,Мурманская область, Кольский район, городское поселение Кильдинстрой, территория Распределительный Центр, с1 участок с.х.н. \"Основной\"",
+      "source": "https://altlog.ru/spravochnik-adresov-gln",
+      "osm": "https://urbanplaces.su/ru_murmanskaya-oblast/kolskij-rajon-np-zverosovhoz/card-1894969-saturn"
+    },
+    {
+      "st": "SNSD-TOB-YB22120773",
+      "addr": "SNSD-АО \"ТАНДЕР\"-282",
+      "old_lat": "55.7558",
+      "old_lon": "37.6173",
+      "new_lat": "68.847473",
+      "new_lon": "33.135349",
+      "trip": null,
+      "evidence": {
+        "kind": "magnit_kildinstroy_neighbor_site_inferred",
+        "gln": "4680328256158",
+        "url": "https://urbanplaces.su/ru_murmanskaya-oblast/kolskij-rajon-np-zverosovhoz/card-1894969-saturn",
+        "address": "184366,Мурманская область, Кольский район, городское поселение Кильдинстрой, территория Распределительный Центр, с1 участок с.х.н. \"Основной\"",
+        "verification": "ALTLOG lists GLN 4680328256158 for building 1, Main distribution center, Kildinstroy. UrbanPlaces gives this coordinate for a different organization at RC Magnit 2; the point is used as a neighboring facility/site estimate, not proof of building 1 or its gate. Spatial relationship was not independently measured.",
+        "precision": "site-level estimate using neighboring address; building 1 and loading gates unverified",
+        "address_equivalence": null,
+        "address_source": "https://altlog.ru/spravochnik-adresov-gln/magnit",
+        "additional_sources": [],
+        "building_source": null
+      },
+      "address": "184366,Мурманская область, Кольский район, городское поселение Кильдинстрой, территория Распределительный Центр, с1 участок с.х.н. \"Основной\"",
+      "source": "https://altlog.ru/spravochnik-adresov-gln",
+      "osm": "https://urbanplaces.su/ru_murmanskaya-oblast/kolskij-rajon-np-zverosovhoz/card-1894969-saturn"
+    },
+    {
+      "st": "SNSD-TOB-YB22185855",
+      "addr": "SNSD-АО \"ТАНДЕР\"-427",
+      "old_lat": "55.7558",
+      "old_lon": "37.6173",
+      "new_lat": "68.847473",
+      "new_lon": "33.135349",
+      "trip": null,
+      "evidence": {
+        "kind": "magnit_kildinstroy_neighbor_site_inferred",
+        "gln": "4680328256158",
+        "url": "https://urbanplaces.su/ru_murmanskaya-oblast/kolskij-rajon-np-zverosovhoz/card-1894969-saturn",
+        "address": "184366,Мурманская область, Кольский район, городское поселение Кильдинстрой, территория Распределительный Центр, с1 участок с.х.н. \"Основной\"",
+        "verification": "ALTLOG lists GLN 4680328256158 for building 1, Main distribution center, Kildinstroy. UrbanPlaces gives this coordinate for a different organization at RC Magnit 2; the point is used as a neighboring facility/site estimate, not proof of building 1 or its gate. Spatial relationship was not independently measured.",
+        "precision": "site-level estimate using neighboring address; building 1 and loading gates unverified",
+        "address_equivalence": null,
+        "address_source": "https://altlog.ru/spravochnik-adresov-gln/magnit",
+        "additional_sources": [],
+        "building_source": null
+      },
+      "address": "184366,Мурманская область, Кольский район, городское поселение Кильдинстрой, территория Распределительный Центр, с1 участок с.х.н. \"Основной\"",
+      "source": "https://altlog.ru/spravochnik-adresov-gln",
+      "osm": "https://urbanplaces.su/ru_murmanskaya-oblast/kolskij-rajon-np-zverosovhoz/card-1894969-saturn"
+    },
+    {
+      "st": "SNSD-TOB-YB22243931",
+      "addr": "SNSD-АО \"ТАНДЕР\"-599",
+      "old_lat": "55.7558",
+      "old_lon": "37.6173",
+      "new_lat": "68.847473",
+      "new_lon": "33.135349",
+      "trip": null,
+      "evidence": {
+        "kind": "magnit_kildinstroy_neighbor_site_inferred",
+        "gln": "4680328256158",
+        "url": "https://urbanplaces.su/ru_murmanskaya-oblast/kolskij-rajon-np-zverosovhoz/card-1894969-saturn",
+        "address": "184366,Мурманская область, Кольский район, городское поселение Кильдинстрой, территория Распределительный Центр, с1 участок с.х.н. \"Основной\"",
+        "verification": "ALTLOG lists GLN 4680328256158 for building 1, Main distribution center, Kildinstroy. UrbanPlaces gives this coordinate for a different organization at RC Magnit 2; the point is used as a neighboring facility/site estimate, not proof of building 1 or its gate. Spatial relationship was not independently measured.",
+        "precision": "site-level estimate using neighboring address; building 1 and loading gates unverified",
+        "address_equivalence": null,
+        "address_source": "https://altlog.ru/spravochnik-adresov-gln/magnit",
+        "additional_sources": [],
+        "building_source": null
+      },
+      "address": "184366,Мурманская область, Кольский район, городское поселение Кильдинстрой, территория Распределительный Центр, с1 участок с.х.н. \"Основной\"",
+      "source": "https://altlog.ru/spravochnik-adresov-gln",
+      "osm": "https://urbanplaces.su/ru_murmanskaya-oblast/kolskij-rajon-np-zverosovhoz/card-1894969-saturn"
+    }
+  ],
+  "protected_previous_batches_count": 1088,
+  "selected_runtime": {
+    "SNSD-DRI-YB22062543": {
+      "city": "Мурманск",
+      "district": "Кольский район",
+      "address": "184366,Мурманская область, Кольский район, городское поселение Кильдинстрой, территория Распределительный Центр, с1 участок с.х.н. \"Основной\"",
+      "receiver": "АО \"ТАНДЕР\"",
+      "lat": "68.847473",
+      "lon": "33.135349",
+      "osm": "https://urbanplaces.su/ru_murmanskaya-oblast/kolskij-rajon-np-zverosovhoz/card-1894969-saturn",
+      "source": "https://altlog.ru/spravochnik-adresov-gln",
+      "gln": "4680328256158",
+      "coordinate_source": ""
+    },
+    "SNSD-DRI-YB22127049": {
+      "city": "Мурманск",
+      "district": "Кольский район",
+      "address": "184366,Мурманская область, Кольский район, городское поселение Кильдинстрой, территория Распределительный Центр, с1 участок с.х.н. \"Основной\"",
+      "receiver": "АО \"ТАНДЕР\"",
+      "lat": "68.847473",
+      "lon": "33.135349",
+      "osm": "https://urbanplaces.su/ru_murmanskaya-oblast/kolskij-rajon-np-zverosovhoz/card-1894969-saturn",
+      "source": "https://altlog.ru/spravochnik-adresov-gln",
+      "gln": "4680328256158",
+      "coordinate_source": ""
+    },
+    "SNSD-DRI-YB22248096": {
+      "city": "Мурманск",
+      "district": "Кольский район",
+      "address": "184366,Мурманская область, Кольский район, городское поселение Кильдинстрой, территория Распределительный Центр, с1 участок с.х.н. \"Основной\"",
+      "receiver": "АО \"ТАНДЕР\"",
+      "lat": "68.847473",
+      "lon": "33.135349",
+      "osm": "https://urbanplaces.su/ru_murmanskaya-oblast/kolskij-rajon-np-zverosovhoz/card-1894969-saturn",
+      "source": "https://altlog.ru/spravochnik-adresov-gln",
+      "gln": "4680328256158",
+      "coordinate_source": ""
+    },
+    "SNSD-TOB-YB22055833": {
+      "city": "Мурманск",
+      "district": "Кольский район",
+      "address": "184366,Мурманская область, Кольский район, городское поселение Кильдинстрой, территория Распределительный Центр, с1 участок с.х.н. \"Основной\"",
+      "receiver": "АО \"ТАНДЕР\"",
+      "lat": "68.847473",
+      "lon": "33.135349",
+      "osm": "https://urbanplaces.su/ru_murmanskaya-oblast/kolskij-rajon-np-zverosovhoz/card-1894969-saturn",
+      "source": "https://altlog.ru/spravochnik-adresov-gln",
+      "gln": "4680328256158",
+      "coordinate_source": ""
+    },
+    "SNSD-TOB-YB22120773": {
+      "city": "Мурманск",
+      "district": "Кольский район",
+      "address": "184366,Мурманская область, Кольский район, городское поселение Кильдинстрой, территория Распределительный Центр, с1 участок с.х.н. \"Основной\"",
+      "receiver": "АО \"ТАНДЕР\"",
+      "lat": "68.847473",
+      "lon": "33.135349",
+      "osm": "https://urbanplaces.su/ru_murmanskaya-oblast/kolskij-rajon-np-zverosovhoz/card-1894969-saturn",
+      "source": "https://altlog.ru/spravochnik-adresov-gln",
+      "gln": "4680328256158",
+      "coordinate_source": ""
+    },
+    "SNSD-TOB-YB22185855": {
+      "city": "Мурманск",
+      "district": "Кольский район",
+      "address": "184366,Мурманская область, Кольский район, городское поселение Кильдинстрой, территория Распределительный Центр, с1 участок с.х.н. \"Основной\"",
+      "receiver": "АО \"ТАНДЕР\"",
+      "lat": "68.847473",
+      "lon": "33.135349",
+      "osm": "https://urbanplaces.su/ru_murmanskaya-oblast/kolskij-rajon-np-zverosovhoz/card-1894969-saturn",
+      "source": "https://altlog.ru/spravochnik-adresov-gln",
+      "gln": "4680328256158",
+      "coordinate_source": ""
+    },
+    "SNSD-TOB-YB22243931": {
+      "city": "Мурманск",
+      "district": "Кольский район",
+      "address": "184366,Мурманская область, Кольский район, городское поселение Кильдинстрой, территория Распределительный Центр, с1 участок с.х.н. \"Основной\"",
+      "receiver": "АО \"ТАНДЕР\"",
+      "lat": "68.847473",
+      "lon": "33.135349",
+      "osm": "https://urbanplaces.su/ru_murmanskaya-oblast/kolskij-rajon-np-zverosovhoz/card-1894969-saturn",
+      "source": "https://altlog.ru/spravochnik-adresov-gln",
+      "gln": "4680328256158",
+      "coordinate_source": ""
+    }
+  },
+  "selected_address_evidence": {
+    "184366мурманскаяобластькольскийрайонгородскоепоселениекильдинстройтерриторияраспределительныйцентрс1участоксхносновной": {
+      "normalized_address": "184366мурманскаяобластькольскийрайонгородскоепоселениекильдинстройтерриторияраспределительныйцентрс1участоксхносновной",
+      "address": "184366,Мурманская область, Кольский район, городское поселение Кильдинстрой, территория Распределительный Центр, с1 участок с.х.н. \"Основной\"",
+      "order_ids": [
+        "SNSD-TOB-YB22055833",
+        "SNSD-TOB-YB22120773",
+        "SNSD-TOB-YB22185855",
+        "SNSD-TOB-YB22243931",
+        "SNSD-DRI-YB22062543",
+        "SNSD-DRI-YB22127049",
+        "SNSD-DRI-YB22248096"
+      ],
+      "gln": "4680328256158",
+      "latitude": 68.847473,
+      "longitude": 33.135349,
+      "source": "https://urbanplaces.su/ru_murmanskaya-oblast/kolskij-rajon-np-zverosovhoz/card-1894969-saturn",
+      "address_source": "https://altlog.ru/spravochnik-adresov-gln/magnit",
+      "verification": "ALTLOG lists GLN 4680328256158 for building 1, Main distribution center, Kildinstroy. UrbanPlaces gives this coordinate for a different organization at RC Magnit 2; the point is used as a neighboring facility/site estimate, not proof of building 1 or its gate. Spatial relationship was not independently measured.",
+      "precision": "site-level estimate using neighboring address; building 1 and loading gates unverified",
+      "location_quality": "neighboring_address_site_estimate_building_and_gate_unverified"
+    }
+  },
+  "selected_metro": {},
+  "selected_other": {},
+  "selected_5post_verified": {},
+  "selected_5post_research": {}
+}
