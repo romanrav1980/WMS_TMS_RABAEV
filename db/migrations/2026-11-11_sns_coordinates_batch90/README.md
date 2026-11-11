@@ -1,0 +1,3 @@
+# SNS batch 90: post-batch89 additions
+
+40 orders from the targeted runtime rebuild, including four Samara Sber orders previously absent from runtime. All are inferred unless an explicit direct address quality is evidenced; snapshot preserves source, alternatives, address/GLN differences, current trip assignments and old/new coordinates. The pending Lenta RC8052 order SNSD-DRI-6300458060 is excluded because its source choice was still being updated during preparation. Source and runtime are active: repeat preflight under coordinated pause before applying. Never automatically roll back live data.
