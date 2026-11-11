@@ -1,0 +1,217 @@
+{
+  "migration_id": "2026-11-11-sns-auchan-gln-correction",
+  "prepared_at_utc": "2026-11-11T00:35:30.347650+00:00",
+  "source_sha256": {
+    "api\\wms_api_server\\runtime\\sns_dispatch_addresses.json": "77f443f200d28761398390819fc212deddc597ceb35fb1b3aee95bf00046a1f1",
+    "SNS График поставок\\EXPORT1.XLSX": "bb7f61ba1b63cb5d48bdd2d0d3d7ca16aafaa48459098c1f43994337b81a4500",
+    "SNS График поставок\\data\\october.json": "4f314412fd9230369331d512ac3cbe990e8ddac71215529c0af82baee7cc5917",
+    "db\\migrations\\2026-11-11_sns_coordinates_batch1\\snapshot.json": "d42641fa9bff87707a3c33f8d69100851fc56d6a45c9127ad9022d88b3f44cf4",
+    "db\\migrations\\2026-11-11_sns_coordinates_batch1\\manifest.json": "7277349b9a09e0e71d27dbdb0328b5eb0906e79b2ea6a7679a695cbaf02ff4ef",
+    "db\\migrations\\2026-11-11_sns_coordinates_batch2\\snapshot.json": "19c7fe5d195a6cc5a6ee9b14ac439737a370113c6aaa4a731387d97ec19eb1b2",
+    "db\\migrations\\2026-11-11_sns_coordinates_batch2\\manifest.json": "39051f1cbf722a4d8b88e603ca00737d4792be66f2c48d478e208524f0ad0c7d",
+    "db\\migrations\\2026-11-11_sns_coordinates_batch3\\snapshot.json": "527a1019a4ac7cee8f8d79b6e626eb492d260f1d83e59bc407e69655061c553f",
+    "db\\migrations\\2026-11-11_sns_coordinates_batch3\\manifest.json": "c23ef0b8b57b6dbb21ffabed0417d4aa1ca5aac338f7e099df81393bc9113465",
+    "db\\migrations\\2026-11-11_sns_coordinates_batch4\\snapshot.json": "18960515e5ca2c5f486a62fd5f720557c3b1dd4c9c562a9d73bb8d02820c8b9e",
+    "db\\migrations\\2026-11-11_sns_coordinates_batch4\\manifest.json": "8576276bade24b6001769d2d81dadfb3236199a7d2c45fe59fa92f63eca6aa58",
+    "db\\migrations\\2026-11-11_sns_coordinates_batch5\\snapshot.json": "ba6738cb6e4d81d2f38e48a3bb7647c692cc71fde2be438023ca0d185595a7df",
+    "db\\migrations\\2026-11-11_sns_coordinates_batch5\\manifest.json": "0d2c729d728636d2e975e9c842c8fc5347c9d0c7eb3e3f1937295de2b20c2018",
+    "db\\migrations\\2026-11-11_sns_coordinates_batch6\\snapshot.json": "bd036d532d0b9c5a6ee5dfcf97533a9ae6021b5b137f71a2094b3f148aea0baf",
+    "db\\migrations\\2026-11-11_sns_coordinates_batch6\\manifest.json": "351cc7818047dfc1a2be29e28044238bd95d3f7101db389134cc5dad28b30174",
+    "db\\migrations\\2026-11-11_sns_coordinates_batch7\\snapshot.json": "a319b8b2330662ad683eeeddaecb61f2904124c61a9b06d117655d465d4e322e",
+    "db\\migrations\\2026-11-11_sns_coordinates_batch7\\manifest.json": "59543b7c01987210656706eeb00c26df0aa4355b3814f97ec602b37ccc6ab7b4",
+    "db\\migrations\\2026-11-11_sns_5post_gln_correction\\snapshot.json": "583ea2f21312606d24b2ac172afbaad4583a77db9283fd40467d8153b8b062ac",
+    "db\\migrations\\2026-11-11_sns_5post_gln_correction\\manifest.json": "e2c813c381d73d72deef904f7c27bea2ac3520c596f786ce5b9108d98d62e78e"
+  },
+  "count": 7,
+  "counts_by_gln": {
+    "4607043100917": 7
+  },
+  "rows": [
+    {
+      "st": "SNSD-DRI-01360257",
+      "addr": "SNSD-ООО АШАН-1057",
+      "old_lat": "55.7558",
+      "old_lon": "37.6173",
+      "new_lat": "55.3478343",
+      "new_lon": "37.8141322",
+      "trip": null,
+      "gln": "4607043100917",
+      "runtime_address": " 142050, Московская область, г. Домодедово, территория М-4 \"Дон\", 48 км, стр. 1",
+      "evidence": {
+        "url": "https://www.openstreetmap.org/way/792979402",
+        "gln_address_url": "https://edi-lk.doclink.ru/Pages/Gln.aspx?id=208",
+        "confirmation": "owner-reported geo-agent verification of OSM point and object"
+      }
+    },
+    {
+      "st": "SNSD-DRI-01360489",
+      "addr": "SNSD-ООО АШАН-1058",
+      "old_lat": "55.7558",
+      "old_lon": "37.6173",
+      "new_lat": "55.3478343",
+      "new_lon": "37.8141322",
+      "trip": null,
+      "gln": "4607043100917",
+      "runtime_address": " 142050, Московская область, г. Домодедово, территория М-4 \"Дон\", 48 км, стр. 1",
+      "evidence": {
+        "url": "https://www.openstreetmap.org/way/792979402",
+        "gln_address_url": "https://edi-lk.doclink.ru/Pages/Gln.aspx?id=208",
+        "confirmation": "owner-reported geo-agent verification of OSM point and object"
+      }
+    },
+    {
+      "st": "SNSD-DRI-01364150",
+      "addr": "SNSD-ООО АШАН-1356",
+      "old_lat": "55.7558",
+      "old_lon": "37.6173",
+      "new_lat": "55.3478343",
+      "new_lon": "37.8141322",
+      "trip": null,
+      "gln": "4607043100917",
+      "runtime_address": " 142050, Московская область, г. Домодедово, территория М-4 \"Дон\", 48 км, стр. 1",
+      "evidence": {
+        "url": "https://www.openstreetmap.org/way/792979402",
+        "gln_address_url": "https://edi-lk.doclink.ru/Pages/Gln.aspx?id=208",
+        "confirmation": "owner-reported geo-agent verification of OSM point and object"
+      }
+    },
+    {
+      "st": "SNSD-DRI-01364379",
+      "addr": "SNSD-ООО АШАН-1401",
+      "old_lat": "55.7558",
+      "old_lon": "37.6173",
+      "new_lat": "55.3478343",
+      "new_lon": "37.8141322",
+      "trip": null,
+      "gln": "4607043100917",
+      "runtime_address": " 142050, Московская область, г. Домодедово, территория М-4 \"Дон\", 48 км, стр. 1",
+      "evidence": {
+        "url": "https://www.openstreetmap.org/way/792979402",
+        "gln_address_url": "https://edi-lk.doclink.ru/Pages/Gln.aspx?id=208",
+        "confirmation": "owner-reported geo-agent verification of OSM point and object"
+      }
+    },
+    {
+      "st": "SNSD-DRI-01367613",
+      "addr": "SNSD-ООО АШАН-1601",
+      "old_lat": "55.7558",
+      "old_lon": "37.6173",
+      "new_lat": "55.3478343",
+      "new_lon": "37.8141322",
+      "trip": null,
+      "gln": "4607043100917",
+      "runtime_address": " 142050, Московская область, г. Домодедово, территория М-4 \"Дон\", 48 км, стр. 1",
+      "evidence": {
+        "url": "https://www.openstreetmap.org/way/792979402",
+        "gln_address_url": "https://edi-lk.doclink.ru/Pages/Gln.aspx?id=208",
+        "confirmation": "owner-reported geo-agent verification of OSM point and object"
+      }
+    },
+    {
+      "st": "SNSD-DRI-01372013",
+      "addr": "SNSD-ООО АШАН-1883",
+      "old_lat": "55.7558",
+      "old_lon": "37.6173",
+      "new_lat": "55.3478343",
+      "new_lon": "37.8141322",
+      "trip": null,
+      "gln": "4607043100917",
+      "runtime_address": " 142050, Московская область, г. Домодедово, территория М-4 \"Дон\", 48 км, стр. 1",
+      "evidence": {
+        "url": "https://www.openstreetmap.org/way/792979402",
+        "gln_address_url": "https://edi-lk.doclink.ru/Pages/Gln.aspx?id=208",
+        "confirmation": "owner-reported geo-agent verification of OSM point and object"
+      }
+    },
+    {
+      "st": "SNSD-TOB-01360518",
+      "addr": "SNSD-ООО АШАН-208",
+      "old_lat": "55.3376159",
+      "old_lon": "37.7981392",
+      "new_lat": "55.3478343",
+      "new_lon": "37.8141322",
+      "trip": null,
+      "gln": "4607043100917",
+      "runtime_address": "142050, г.о. Домодедово , территория М-4 \"Дон\",48-й километр,стр.1",
+      "evidence": {
+        "url": "https://www.openstreetmap.org/way/792979402",
+        "gln_address_url": "https://edi-lk.doclink.ru/Pages/Gln.aspx?id=208",
+        "confirmation": "owner-reported geo-agent verification of OSM point and object"
+      }
+    }
+  ],
+  "selected_runtime": {
+    "SNSD-DRI-01360257": {
+      "city": "Москва",
+      "district": "Домодедово",
+      "address": " 142050, Московская область, г. Домодедово, территория М-4 \"Дон\", 48 км, стр. 1",
+      "receiver": "Ашан",
+      "lat": "",
+      "lon": "",
+      "osm": "",
+      "coordinate_source": "Координаты проверяются"
+    },
+    "SNSD-DRI-01360489": {
+      "city": "Москва",
+      "district": "Домодедово",
+      "address": " 142050, Московская область, г. Домодедово, территория М-4 \"Дон\", 48 км, стр. 1",
+      "receiver": "Ашан",
+      "lat": "",
+      "lon": "",
+      "osm": "",
+      "coordinate_source": "Координаты проверяются"
+    },
+    "SNSD-DRI-01364150": {
+      "city": "Москва",
+      "district": "Домодедово",
+      "address": " 142050, Московская область, г. Домодедово, территория М-4 \"Дон\", 48 км, стр. 1",
+      "receiver": "Ашан",
+      "lat": "",
+      "lon": "",
+      "osm": "",
+      "coordinate_source": "Координаты проверяются"
+    },
+    "SNSD-DRI-01364379": {
+      "city": "Москва",
+      "district": "Домодедово",
+      "address": " 142050, Московская область, г. Домодедово, территория М-4 \"Дон\", 48 км, стр. 1",
+      "receiver": "Ашан",
+      "lat": "",
+      "lon": "",
+      "osm": "",
+      "coordinate_source": "Координаты проверяются"
+    },
+    "SNSD-DRI-01367613": {
+      "city": "Москва",
+      "district": "Домодедово",
+      "address": " 142050, Московская область, г. Домодедово, территория М-4 \"Дон\", 48 км, стр. 1",
+      "receiver": "Ашан",
+      "lat": "",
+      "lon": "",
+      "osm": "",
+      "coordinate_source": "Координаты проверяются"
+    },
+    "SNSD-DRI-01372013": {
+      "city": "Москва",
+      "district": "Домодедово",
+      "address": " 142050, Московская область, г. Домодедово, территория М-4 \"Дон\", 48 км, стр. 1",
+      "receiver": "Ашан",
+      "lat": "",
+      "lon": "",
+      "osm": "",
+      "coordinate_source": "Координаты проверяются"
+    },
+    "SNSD-TOB-01360518": {
+      "city": "Домодедово",
+      "district": "микрорайон Белые Столбы",
+      "address": "142050, г.о. Домодедово , территория М-4 \"Дон\",48-й километр,стр.1",
+      "receiver": "ООО АШАН",
+      "lat": "",
+      "lon": "",
+      "osm": "",
+      "source": "https://edi-lk.doclink.ru/Pages/Gln.aspx?id=208",
+      "gln": "4607043100917",
+      "coordinate_source": "Координаты проверяются"
+    }
+  }
+}
