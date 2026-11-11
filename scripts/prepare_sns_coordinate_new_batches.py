@@ -35,6 +35,7 @@ CONFIG = {
     43: ('55.000988', '73.164923', 4, 'x5_omsk_conflicting_sources_inferred'),
     44: ('68.847473', '33.135349', 7, 'magnit_kildinstroy_neighbor_site_inferred'),
     45: ('55.856143', '36.801177', 8, 'azbuka_davydovskoe_neighbor_site_inferred'),
+    46: ('55.484291', '37.561122', 14, 'x5_elochka_shared_complex_inferred'),
 }
 
 def generate(n):
@@ -72,16 +73,16 @@ def generate(n):
         protected_map[r['st']] = r
     protected_rows = list(protected_map.values())""")
     src = src.replace('len(protected_st) != 838 or len(protected_addr) != 838', 'len(protected_st) != 924 or len(protected_addr) != 924')
-    if n in (37, 38, 39, 40, 41, 42, 43, 44, 45):
+    if n in (37, 38, 39, 40, 41, 42, 43, 44, 45, 46):
         src = src.replace('PRIOR_NEW = (15, 9, 10, 11, 12, 13, 14, 16)', 'PRIOR_NEW = (15, 9, 10, 11, 12, 13, 14, 16, 29, 30, 31, 32, 33, 34, 35, 36)')
         src = src.replace('len(protected_st) != 924 or len(protected_addr) != 924', 'len(protected_st) != 1026 or len(protected_addr) != 1026')
-    if n in (39, 40, 41, 42, 43, 44, 45):
+    if n in (39, 40, 41, 42, 43, 44, 45, 46):
         src = src.replace('PRIOR_NEW = (15, 9, 10, 11, 12, 13, 14, 16, 29, 30, 31, 32, 33, 34, 35, 36)', 'PRIOR_NEW = (15, 9, 10, 11, 12, 13, 14, 16, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38)')
         src = src.replace('len(protected_st) != 1026 or len(protected_addr) != 1026', 'len(protected_st) != 1042 or len(protected_addr) != 1042')
-    if n in (43, 44, 45):
+    if n in (43, 44, 45, 46):
         src = src.replace('34, 35, 36, 37, 38)', '34, 35, 36, 37, 38, 42)')
         src = src.replace('len(protected_st) != 1042 or len(protected_addr) != 1042', 'len(protected_st) != 1052 or len(protected_addr) != 1052')
-    if n in (44, 45):
+    if n in (44, 45, 46):
         src = src.replace('34, 35, 36, 37, 38, 42)', '34, 35, 36, 37, 38, 42, 39, 40, 41, 43)')
         src = src.replace('len(protected_st) != 1052 or len(protected_addr) != 1052', 'len(protected_st) != 1088 or len(protected_addr) != 1088')
     start = src.index('        if (gln == \'4640014341094\'')
@@ -135,13 +136,13 @@ def generate(n):
     check = check.replace("    runtime = source('sns_dispatch_addresses.json')", "    address_evidence = source('gln_geo_existing_address_coordinates.json')['addresses']\n    for key, expected in snapshot['selected_address_evidence'].items():\n        if address_evidence.get(key) != expected:\n            raise RuntimeError('Selected address evidence changed: ' + key)\n    runtime = source('sns_dispatch_addresses.json')")
     check = check.replace("        cur.execute(plsql('000_preflight.sql'))", "        for number in (15, 9, 10, 11, 12, 13, 14, 16):\n            prior = ROOT / f'db/migrations/2026-11-11_sns_coordinates_batch{number}/003_verify.sql'\n            text = prior.read_text(encoding='utf8')\n            cur.execute('DECLARE' + text.split('DECLARE', 1)[1].rsplit('/', 1)[0])\n        cur.execute(plsql('000_preflight.sql'))")
     check = check.replace("        cur.execute(plsql('000_preflight.sql'))", "        correction = ROOT / 'db/migrations/2026-11-11_sns_serov_gln_correction/003_verify.sql'\n        text = correction.read_text(encoding='utf8')\n        cur.execute('DECLARE' + text.split('DECLARE', 1)[1].rsplit('/', 1)[0])\n        cur.execute(plsql('000_preflight.sql'))")
-    if n in (37, 38, 39, 40, 41, 42, 43, 44, 45):
+    if n in (37, 38, 39, 40, 41, 42, 43, 44, 45, 46):
         check = check.replace('for number in (15, 9, 10, 11, 12, 13, 14, 16):', 'for number in (15, 9, 10, 11, 12, 13, 14, 16, 29, 30, 31, 32, 33, 34, 35, 36):')
-    if n in (39, 40, 41, 42, 43, 44, 45):
+    if n in (39, 40, 41, 42, 43, 44, 45, 46):
         check = check.replace('for number in (15, 9, 10, 11, 12, 13, 14, 16, 29, 30, 31, 32, 33, 34, 35, 36):', 'for number in (15, 9, 10, 11, 12, 13, 14, 16, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38):')
-    if n in (43, 44, 45):
+    if n in (43, 44, 45, 46):
         check = check.replace('34, 35, 36, 37, 38):', '34, 35, 36, 37, 38, 42):')
-    if n in (44, 45):
+    if n in (44, 45, 46):
         check = check.replace('34, 35, 36, 37, 38, 42):', '34, 35, 36, 37, 38, 42, 39, 40, 41, 43):')
     checker.write_text(check, encoding='utf8')
 

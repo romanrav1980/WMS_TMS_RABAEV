@@ -1,0 +1,3 @@
+# SNS batch 46: X5 Elochka shared complex
+
+Fourteen orders, GLN 4606038064388, point 55.484291,37.561122, evidence kind `x5_elochka_shared_complex_inferred`. The point describes an estimated common complex. Procurement lists cold and dry warehouses separately; the specific cold section, loading bay, gate and the relationship of sections are not verified. Two historical operation links of order SNSD-TOB-7720207469 are not present in the current October logistics extract; the match for that order relies on its GLN and frozen address. Full sources and quality notes are preserved in snapshot.json. Prepared read-only for a later coordinated GPS window; repeat preflight after billing finishes.
