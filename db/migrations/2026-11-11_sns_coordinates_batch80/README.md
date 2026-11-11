@@ -1,0 +1,3 @@
+# SNS batch 80: new runtime additions
+
+27 orders, discovered after batches 76?79. Sources, address matches, quality/alternatives, before and after coordinates and assignments are frozen in snapshot.json; selected source matches are treated as inferred unless a specific direct class is evidenced. Includes nine Tander Astrakhan-Tinaki and other newly entered points. Read-only preflight passed; repeat it under a coordinated pause before any apply. Sources and runtime are still being updated: stop and resnapshot on mismatch. The number of handoff entries may exceed the currently rebuilt runtime; audit again after the next rebuild.
