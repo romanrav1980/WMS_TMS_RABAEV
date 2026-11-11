@@ -44,6 +44,8 @@ def plsql(name):
 
 def main():
     parser = argparse.ArgumentParser(); parser.add_argument('--apply', action='store_true'); args = parser.parse_args()
+    if args.apply:
+        raise RuntimeError('Correction v1 is superseded by v2, which covers 20 records')
     snapshot = verify_sources(); load_local_oracle_environment()
     defaults = json.loads((ROOT/'config/project.defaults.json').read_text(encoding='utf8'))
     dsn = os.environ.get('WMS_ORACLE_DSN', defaults['local']['oracleDsn'])

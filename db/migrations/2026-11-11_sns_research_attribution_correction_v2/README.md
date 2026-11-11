@@ -1,0 +1,3 @@
+# SNS research attribution correction v2
+
+Twenty applied orders: Surgut 5, Kochkin 3, Orenburg 5, Dinskaya 7. Metadata-only overlay corrects attribution to research; retains source, confidence, previous evidence, address/GLN conflicts and gate limitations. It verifies but does not UPDATE RRL_ADDR or orders/trips. Frozen previous snapshots remain untouched; batch81, batch82, batch38 and Orenburg correction must remain applied. Fresh preflight verifies source snapshots, ST/ADDR, coordinates, assignments and matrix. V1 is superseded and its checker blocks --apply. API overlay must retain Orenburg direct-BLC priority and existing confidence while replacing corrected attribution, source and alternatives. No automatic rollback.

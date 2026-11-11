@@ -1,0 +1,1121 @@
+{
+  "migration_id": "2026-11-11-sns-research-attribution-correction-v2",
+  "prepared_at_utc": "2026-11-11T02:47:43.847405+00:00",
+  "source_sha256": {
+    "api\\wms_api_server\\runtime\\sns_dispatch_addresses.json": "e46ca1b0a2f6a943df65b2115a7aad5661f8d27538b02b053c7c15f56ce52e5a",
+    "SNS График поставок\\data\\gln_geo_existing_address_coordinates.json": "b62395749a8ddd633fe7060bed61754f93176615bc345529b61fa3abd5b453c2",
+    "db\\migrations\\2026-11-11_sns_coordinates_batch81\\snapshot.json": "211a3fc31fdc748b8b1b150e69e59f9b371fc9b951de923e801bd40f30d2ff2d",
+    "db\\migrations\\2026-11-11_sns_coordinates_batch81\\manifest.json": "da5b39949b003cea685789e6cc686ac441b4398500b44ffc351c1f56d964dc3e",
+    "db\\migrations\\2026-11-11_sns_coordinates_batch82\\snapshot.json": "7e22ddd6c5d6d5574cdc366129839bac59fb71bd5925655bc958d53172222f5a",
+    "db\\migrations\\2026-11-11_sns_coordinates_batch82\\manifest.json": "60dfad0e8f64248b8a2d39db4b436586cccf8066a243d0f89d02e0992ebecac6",
+    "db\\migrations\\2026-11-11_sns_coordinates_batch38\\snapshot.json": "cdc905036ea601b1a3a65db6ab0b921231df57e6558649d0321650d08434af9b",
+    "db\\migrations\\2026-11-11_sns_coordinates_batch38\\manifest.json": "00de1cb1e1796cbcff471db9e49798c01e5c6af77fa241f703b85f20f4490645",
+    "db\\migrations\\2026-11-11_sns_orenburg_blc_correction\\snapshot.json": "6650170cb7f17784536baa7b8774b96193db203e96726fb46c4d6e8238811d31",
+    "db\\migrations\\2026-11-11_sns_orenburg_blc_correction\\manifest.json": "8c296823b266020ea71418b1223e8235e0ed1bed205614783b78ae897ee455c4"
+  },
+  "count": 20,
+  "rows": [
+    {
+      "st": "SNSD-DRI-6207640952",
+      "addr": "SNSD-ООО \"Бэст Прайс\", РЦ Краснодар-814",
+      "old_lat": "45.201693",
+      "old_lon": "39.126521",
+      "new_lat": "45.201693",
+      "new_lon": "39.126521",
+      "trip": null,
+      "evidence": {
+        "kind": "research_attribution_correction",
+        "url": "https://zakupki.kontur.ru/4625968_4",
+        "verification": "Best Price procurement gives exact address Agro-Alyans 2000/1126 and coordinates 45.201693,39.126521 for fire systems at its distribution centre. Point is inside OSM building 1228776701. The seven Fix Price order addresses all end at exactly 100 characters with house 20, consistent with truncation of 2000/1126; the untruncated original address or GLN was not independently verified. A Fix Price vacancy gives navigator coordinates 45.198679,39.129770, outside this building; its function is not identified. Research identified GLN 4670104505464 for all seven source orders and address truncation at character 100; independent GLN directory and receiving gate remain unchecked.",
+        "precision": "point published by customer within mapped building; exact unloading gate and truncated-address equivalence unverified",
+        "location_quality": null,
+        "additional_sources": [
+          "https://dreamjob.ru/employers/25704/vakansii/138308006",
+          "https://krasnodar.hh.ru/vacancies/komplektovshik_tovara/ot_pryamih_rabotodateley?hhtmFrom=vacancy_search_list&page=2&search_session_id=7df0200e-00dd-461d-9977-b25d45e56973"
+        ],
+        "alternative_coordinates": {
+          "latitude": 45.198679,
+          "longitude": 39.12977,
+          "source": "https://dreamjob.ru/employers/25704/vakansii/138308006",
+          "status": "navigator_point_outside_building_function_unverified"
+        }
+      },
+      "previous_evidence": {
+        "kind": "fixprice_dinskaya_inferred",
+        "gln": "4670104505464",
+        "url": "https://zakupki.kontur.ru/4625968_4",
+        "address": " 353204,Краснодарский край,Динской м.р-н, Динское с.п., Динская Станица, Агро-Альянс Территория,д.20",
+        "verification": "Best Price procurement gives exact address Agro-Alyans 2000/1126 and coordinates 45.201693,39.126521 for fire systems at its distribution centre. Point is inside OSM building 1228776701. The seven Fix Price order addresses all end at exactly 100 characters with house 20, consistent with truncation of 2000/1126; the untruncated original address or GLN was not independently verified. A Fix Price vacancy gives navigator coordinates 45.198679,39.129770, outside this building; its function is not identified. User confirmed that all seven source orders have GLN 4670104505464 and the source address was truncated at character 100; independent GLN directory and receiving gate remain unchecked.",
+        "precision": "point published by customer within mapped building; exact unloading gate and truncated-address equivalence unverified",
+        "address_equivalence": "inferred_truncated_address",
+        "address_source": null,
+        "additional_sources": [
+          "https://dreamjob.ru/employers/25704/vakansii/138308006",
+          "https://krasnodar.hh.ru/vacancies/komplektovshik_tovara/ot_pryamih_rabotodateley?hhtmFrom=vacancy_search_list&page=2&search_session_id=7df0200e-00dd-461d-9977-b25d45e56973"
+        ],
+        "building_source": "https://www.openstreetmap.org/way/1228776701"
+      }
+    },
+    {
+      "st": "SNSD-DRI-6207665260",
+      "addr": "SNSD-ООО \"Бэст Прайс\", РЦ Краснодар-1098",
+      "old_lat": "45.201693",
+      "old_lon": "39.126521",
+      "new_lat": "45.201693",
+      "new_lon": "39.126521",
+      "trip": null,
+      "evidence": {
+        "kind": "research_attribution_correction",
+        "url": "https://zakupki.kontur.ru/4625968_4",
+        "verification": "Best Price procurement gives exact address Agro-Alyans 2000/1126 and coordinates 45.201693,39.126521 for fire systems at its distribution centre. Point is inside OSM building 1228776701. The seven Fix Price order addresses all end at exactly 100 characters with house 20, consistent with truncation of 2000/1126; the untruncated original address or GLN was not independently verified. A Fix Price vacancy gives navigator coordinates 45.198679,39.129770, outside this building; its function is not identified. Research identified GLN 4670104505464 for all seven source orders and address truncation at character 100; independent GLN directory and receiving gate remain unchecked.",
+        "precision": "point published by customer within mapped building; exact unloading gate and truncated-address equivalence unverified",
+        "location_quality": null,
+        "additional_sources": [
+          "https://dreamjob.ru/employers/25704/vakansii/138308006",
+          "https://krasnodar.hh.ru/vacancies/komplektovshik_tovara/ot_pryamih_rabotodateley?hhtmFrom=vacancy_search_list&page=2&search_session_id=7df0200e-00dd-461d-9977-b25d45e56973"
+        ],
+        "alternative_coordinates": {
+          "latitude": 45.198679,
+          "longitude": 39.12977,
+          "source": "https://dreamjob.ru/employers/25704/vakansii/138308006",
+          "status": "navigator_point_outside_building_function_unverified"
+        }
+      },
+      "previous_evidence": {
+        "kind": "fixprice_dinskaya_inferred",
+        "gln": "4670104505464",
+        "url": "https://zakupki.kontur.ru/4625968_4",
+        "address": " 353204,Краснодарский край,Динской м.р-н, Динское с.п., Динская Станица, Агро-Альянс Территория,д.20",
+        "verification": "Best Price procurement gives exact address Agro-Alyans 2000/1126 and coordinates 45.201693,39.126521 for fire systems at its distribution centre. Point is inside OSM building 1228776701. The seven Fix Price order addresses all end at exactly 100 characters with house 20, consistent with truncation of 2000/1126; the untruncated original address or GLN was not independently verified. A Fix Price vacancy gives navigator coordinates 45.198679,39.129770, outside this building; its function is not identified. User confirmed that all seven source orders have GLN 4670104505464 and the source address was truncated at character 100; independent GLN directory and receiving gate remain unchecked.",
+        "precision": "point published by customer within mapped building; exact unloading gate and truncated-address equivalence unverified",
+        "address_equivalence": "inferred_truncated_address",
+        "address_source": null,
+        "additional_sources": [
+          "https://dreamjob.ru/employers/25704/vakansii/138308006",
+          "https://krasnodar.hh.ru/vacancies/komplektovshik_tovara/ot_pryamih_rabotodateley?hhtmFrom=vacancy_search_list&page=2&search_session_id=7df0200e-00dd-461d-9977-b25d45e56973"
+        ],
+        "building_source": "https://www.openstreetmap.org/way/1228776701"
+      }
+    },
+    {
+      "st": "SNSD-DRI-6207690297",
+      "addr": "SNSD-ООО \"Бэст Прайс\", РЦ Краснодар-1394",
+      "old_lat": "45.201693",
+      "old_lon": "39.126521",
+      "new_lat": "45.201693",
+      "new_lon": "39.126521",
+      "trip": null,
+      "evidence": {
+        "kind": "research_attribution_correction",
+        "url": "https://zakupki.kontur.ru/4625968_4",
+        "verification": "Best Price procurement gives exact address Agro-Alyans 2000/1126 and coordinates 45.201693,39.126521 for fire systems at its distribution centre. Point is inside OSM building 1228776701. The seven Fix Price order addresses all end at exactly 100 characters with house 20, consistent with truncation of 2000/1126; the untruncated original address or GLN was not independently verified. A Fix Price vacancy gives navigator coordinates 45.198679,39.129770, outside this building; its function is not identified. Research identified GLN 4670104505464 for all seven source orders and address truncation at character 100; independent GLN directory and receiving gate remain unchecked.",
+        "precision": "point published by customer within mapped building; exact unloading gate and truncated-address equivalence unverified",
+        "location_quality": null,
+        "additional_sources": [
+          "https://dreamjob.ru/employers/25704/vakansii/138308006",
+          "https://krasnodar.hh.ru/vacancies/komplektovshik_tovara/ot_pryamih_rabotodateley?hhtmFrom=vacancy_search_list&page=2&search_session_id=7df0200e-00dd-461d-9977-b25d45e56973"
+        ],
+        "alternative_coordinates": {
+          "latitude": 45.198679,
+          "longitude": 39.12977,
+          "source": "https://dreamjob.ru/employers/25704/vakansii/138308006",
+          "status": "navigator_point_outside_building_function_unverified"
+        }
+      },
+      "previous_evidence": {
+        "kind": "fixprice_dinskaya_inferred",
+        "gln": "4670104505464",
+        "url": "https://zakupki.kontur.ru/4625968_4",
+        "address": " 353204,Краснодарский край,Динской м.р-н, Динское с.п., Динская Станица, Агро-Альянс Территория,д.20",
+        "verification": "Best Price procurement gives exact address Agro-Alyans 2000/1126 and coordinates 45.201693,39.126521 for fire systems at its distribution centre. Point is inside OSM building 1228776701. The seven Fix Price order addresses all end at exactly 100 characters with house 20, consistent with truncation of 2000/1126; the untruncated original address or GLN was not independently verified. A Fix Price vacancy gives navigator coordinates 45.198679,39.129770, outside this building; its function is not identified. User confirmed that all seven source orders have GLN 4670104505464 and the source address was truncated at character 100; independent GLN directory and receiving gate remain unchecked.",
+        "precision": "point published by customer within mapped building; exact unloading gate and truncated-address equivalence unverified",
+        "address_equivalence": "inferred_truncated_address",
+        "address_source": null,
+        "additional_sources": [
+          "https://dreamjob.ru/employers/25704/vakansii/138308006",
+          "https://krasnodar.hh.ru/vacancies/komplektovshik_tovara/ot_pryamih_rabotodateley?hhtmFrom=vacancy_search_list&page=2&search_session_id=7df0200e-00dd-461d-9977-b25d45e56973"
+        ],
+        "building_source": "https://www.openstreetmap.org/way/1228776701"
+      }
+    },
+    {
+      "st": "SNSD-DRI-6207716714",
+      "addr": "SNSD-ООО \"Бэст Прайс\", РЦ Краснодар-1672",
+      "old_lat": "45.201693",
+      "old_lon": "39.126521",
+      "new_lat": "45.201693",
+      "new_lon": "39.126521",
+      "trip": null,
+      "evidence": {
+        "kind": "research_attribution_correction",
+        "url": "https://zakupki.kontur.ru/4625968_4",
+        "verification": "Best Price procurement gives exact address Agro-Alyans 2000/1126 and coordinates 45.201693,39.126521 for fire systems at its distribution centre. Point is inside OSM building 1228776701. The seven Fix Price order addresses all end at exactly 100 characters with house 20, consistent with truncation of 2000/1126; the untruncated original address or GLN was not independently verified. A Fix Price vacancy gives navigator coordinates 45.198679,39.129770, outside this building; its function is not identified. Research identified GLN 4670104505464 for all seven source orders and address truncation at character 100; independent GLN directory and receiving gate remain unchecked.",
+        "precision": "point published by customer within mapped building; exact unloading gate and truncated-address equivalence unverified",
+        "location_quality": null,
+        "additional_sources": [
+          "https://dreamjob.ru/employers/25704/vakansii/138308006",
+          "https://krasnodar.hh.ru/vacancies/komplektovshik_tovara/ot_pryamih_rabotodateley?hhtmFrom=vacancy_search_list&page=2&search_session_id=7df0200e-00dd-461d-9977-b25d45e56973"
+        ],
+        "alternative_coordinates": {
+          "latitude": 45.198679,
+          "longitude": 39.12977,
+          "source": "https://dreamjob.ru/employers/25704/vakansii/138308006",
+          "status": "navigator_point_outside_building_function_unverified"
+        }
+      },
+      "previous_evidence": {
+        "kind": "fixprice_dinskaya_inferred",
+        "gln": "4670104505464",
+        "url": "https://zakupki.kontur.ru/4625968_4",
+        "address": " 353204,Краснодарский край,Динской м.р-н, Динское с.п., Динская Станица, Агро-Альянс Территория,д.20",
+        "verification": "Best Price procurement gives exact address Agro-Alyans 2000/1126 and coordinates 45.201693,39.126521 for fire systems at its distribution centre. Point is inside OSM building 1228776701. The seven Fix Price order addresses all end at exactly 100 characters with house 20, consistent with truncation of 2000/1126; the untruncated original address or GLN was not independently verified. A Fix Price vacancy gives navigator coordinates 45.198679,39.129770, outside this building; its function is not identified. User confirmed that all seven source orders have GLN 4670104505464 and the source address was truncated at character 100; independent GLN directory and receiving gate remain unchecked.",
+        "precision": "point published by customer within mapped building; exact unloading gate and truncated-address equivalence unverified",
+        "address_equivalence": "inferred_truncated_address",
+        "address_source": null,
+        "additional_sources": [
+          "https://dreamjob.ru/employers/25704/vakansii/138308006",
+          "https://krasnodar.hh.ru/vacancies/komplektovshik_tovara/ot_pryamih_rabotodateley?hhtmFrom=vacancy_search_list&page=2&search_session_id=7df0200e-00dd-461d-9977-b25d45e56973"
+        ],
+        "building_source": "https://www.openstreetmap.org/way/1228776701"
+      }
+    },
+    {
+      "st": "SNSD-DRI-6207716715",
+      "addr": "SNSD-ООО \"Бэст Прайс\", РЦ Краснодар-1673",
+      "old_lat": "45.201693",
+      "old_lon": "39.126521",
+      "new_lat": "45.201693",
+      "new_lon": "39.126521",
+      "trip": null,
+      "evidence": {
+        "kind": "research_attribution_correction",
+        "url": "https://zakupki.kontur.ru/4625968_4",
+        "verification": "Best Price procurement gives exact address Agro-Alyans 2000/1126 and coordinates 45.201693,39.126521 for fire systems at its distribution centre. Point is inside OSM building 1228776701. The seven Fix Price order addresses all end at exactly 100 characters with house 20, consistent with truncation of 2000/1126; the untruncated original address or GLN was not independently verified. A Fix Price vacancy gives navigator coordinates 45.198679,39.129770, outside this building; its function is not identified. Research identified GLN 4670104505464 for all seven source orders and address truncation at character 100; independent GLN directory and receiving gate remain unchecked.",
+        "precision": "point published by customer within mapped building; exact unloading gate and truncated-address equivalence unverified",
+        "location_quality": null,
+        "additional_sources": [
+          "https://dreamjob.ru/employers/25704/vakansii/138308006",
+          "https://krasnodar.hh.ru/vacancies/komplektovshik_tovara/ot_pryamih_rabotodateley?hhtmFrom=vacancy_search_list&page=2&search_session_id=7df0200e-00dd-461d-9977-b25d45e56973"
+        ],
+        "alternative_coordinates": {
+          "latitude": 45.198679,
+          "longitude": 39.12977,
+          "source": "https://dreamjob.ru/employers/25704/vakansii/138308006",
+          "status": "navigator_point_outside_building_function_unverified"
+        }
+      },
+      "previous_evidence": {
+        "kind": "fixprice_dinskaya_inferred",
+        "gln": "4670104505464",
+        "url": "https://zakupki.kontur.ru/4625968_4",
+        "address": " 353204,Краснодарский край,Динской м.р-н, Динское с.п., Динская Станица, Агро-Альянс Территория,д.20",
+        "verification": "Best Price procurement gives exact address Agro-Alyans 2000/1126 and coordinates 45.201693,39.126521 for fire systems at its distribution centre. Point is inside OSM building 1228776701. The seven Fix Price order addresses all end at exactly 100 characters with house 20, consistent with truncation of 2000/1126; the untruncated original address or GLN was not independently verified. A Fix Price vacancy gives navigator coordinates 45.198679,39.129770, outside this building; its function is not identified. User confirmed that all seven source orders have GLN 4670104505464 and the source address was truncated at character 100; independent GLN directory and receiving gate remain unchecked.",
+        "precision": "point published by customer within mapped building; exact unloading gate and truncated-address equivalence unverified",
+        "address_equivalence": "inferred_truncated_address",
+        "address_source": null,
+        "additional_sources": [
+          "https://dreamjob.ru/employers/25704/vakansii/138308006",
+          "https://krasnodar.hh.ru/vacancies/komplektovshik_tovara/ot_pryamih_rabotodateley?hhtmFrom=vacancy_search_list&page=2&search_session_id=7df0200e-00dd-461d-9977-b25d45e56973"
+        ],
+        "building_source": "https://www.openstreetmap.org/way/1228776701"
+      }
+    },
+    {
+      "st": "SNSD-DRI-6207743666",
+      "addr": "SNSD-ООО \"Бэст Прайс\", РЦ Краснодар-1914",
+      "old_lat": "45.201693",
+      "old_lon": "39.126521",
+      "new_lat": "45.201693",
+      "new_lon": "39.126521",
+      "trip": null,
+      "evidence": {
+        "kind": "research_attribution_correction",
+        "url": "https://zakupki.kontur.ru/4625968_4",
+        "verification": "Best Price procurement gives exact address Agro-Alyans 2000/1126 and coordinates 45.201693,39.126521 for fire systems at its distribution centre. Point is inside OSM building 1228776701. The seven Fix Price order addresses all end at exactly 100 characters with house 20, consistent with truncation of 2000/1126; the untruncated original address or GLN was not independently verified. A Fix Price vacancy gives navigator coordinates 45.198679,39.129770, outside this building; its function is not identified. Research identified GLN 4670104505464 for all seven source orders and address truncation at character 100; independent GLN directory and receiving gate remain unchecked.",
+        "precision": "point published by customer within mapped building; exact unloading gate and truncated-address equivalence unverified",
+        "location_quality": null,
+        "additional_sources": [
+          "https://dreamjob.ru/employers/25704/vakansii/138308006",
+          "https://krasnodar.hh.ru/vacancies/komplektovshik_tovara/ot_pryamih_rabotodateley?hhtmFrom=vacancy_search_list&page=2&search_session_id=7df0200e-00dd-461d-9977-b25d45e56973"
+        ],
+        "alternative_coordinates": {
+          "latitude": 45.198679,
+          "longitude": 39.12977,
+          "source": "https://dreamjob.ru/employers/25704/vakansii/138308006",
+          "status": "navigator_point_outside_building_function_unverified"
+        }
+      },
+      "previous_evidence": {
+        "kind": "fixprice_dinskaya_inferred",
+        "gln": "4670104505464",
+        "url": "https://zakupki.kontur.ru/4625968_4",
+        "address": " 353204,Краснодарский край,Динской м.р-н, Динское с.п., Динская Станица, Агро-Альянс Территория,д.20",
+        "verification": "Best Price procurement gives exact address Agro-Alyans 2000/1126 and coordinates 45.201693,39.126521 for fire systems at its distribution centre. Point is inside OSM building 1228776701. The seven Fix Price order addresses all end at exactly 100 characters with house 20, consistent with truncation of 2000/1126; the untruncated original address or GLN was not independently verified. A Fix Price vacancy gives navigator coordinates 45.198679,39.129770, outside this building; its function is not identified. User confirmed that all seven source orders have GLN 4670104505464 and the source address was truncated at character 100; independent GLN directory and receiving gate remain unchecked.",
+        "precision": "point published by customer within mapped building; exact unloading gate and truncated-address equivalence unverified",
+        "address_equivalence": "inferred_truncated_address",
+        "address_source": null,
+        "additional_sources": [
+          "https://dreamjob.ru/employers/25704/vakansii/138308006",
+          "https://krasnodar.hh.ru/vacancies/komplektovshik_tovara/ot_pryamih_rabotodateley?hhtmFrom=vacancy_search_list&page=2&search_session_id=7df0200e-00dd-461d-9977-b25d45e56973"
+        ],
+        "building_source": "https://www.openstreetmap.org/way/1228776701"
+      }
+    },
+    {
+      "st": "SNSD-DRI-6207748120",
+      "addr": "SNSD-ООО \"Бэст Прайс\", РЦ Краснодар-1956",
+      "old_lat": "45.201693",
+      "old_lon": "39.126521",
+      "new_lat": "45.201693",
+      "new_lon": "39.126521",
+      "trip": null,
+      "evidence": {
+        "kind": "research_attribution_correction",
+        "url": "https://zakupki.kontur.ru/4625968_4",
+        "verification": "Best Price procurement gives exact address Agro-Alyans 2000/1126 and coordinates 45.201693,39.126521 for fire systems at its distribution centre. Point is inside OSM building 1228776701. The seven Fix Price order addresses all end at exactly 100 characters with house 20, consistent with truncation of 2000/1126; the untruncated original address or GLN was not independently verified. A Fix Price vacancy gives navigator coordinates 45.198679,39.129770, outside this building; its function is not identified. Research identified GLN 4670104505464 for all seven source orders and address truncation at character 100; independent GLN directory and receiving gate remain unchecked.",
+        "precision": "point published by customer within mapped building; exact unloading gate and truncated-address equivalence unverified",
+        "location_quality": null,
+        "additional_sources": [
+          "https://dreamjob.ru/employers/25704/vakansii/138308006",
+          "https://krasnodar.hh.ru/vacancies/komplektovshik_tovara/ot_pryamih_rabotodateley?hhtmFrom=vacancy_search_list&page=2&search_session_id=7df0200e-00dd-461d-9977-b25d45e56973"
+        ],
+        "alternative_coordinates": {
+          "latitude": 45.198679,
+          "longitude": 39.12977,
+          "source": "https://dreamjob.ru/employers/25704/vakansii/138308006",
+          "status": "navigator_point_outside_building_function_unverified"
+        }
+      },
+      "previous_evidence": {
+        "kind": "fixprice_dinskaya_inferred",
+        "gln": "4670104505464",
+        "url": "https://zakupki.kontur.ru/4625968_4",
+        "address": " 353204,Краснодарский край,Динской м.р-н, Динское с.п., Динская Станица, Агро-Альянс Территория,д.20",
+        "verification": "Best Price procurement gives exact address Agro-Alyans 2000/1126 and coordinates 45.201693,39.126521 for fire systems at its distribution centre. Point is inside OSM building 1228776701. The seven Fix Price order addresses all end at exactly 100 characters with house 20, consistent with truncation of 2000/1126; the untruncated original address or GLN was not independently verified. A Fix Price vacancy gives navigator coordinates 45.198679,39.129770, outside this building; its function is not identified. User confirmed that all seven source orders have GLN 4670104505464 and the source address was truncated at character 100; independent GLN directory and receiving gate remain unchecked.",
+        "precision": "point published by customer within mapped building; exact unloading gate and truncated-address equivalence unverified",
+        "address_equivalence": "inferred_truncated_address",
+        "address_source": null,
+        "additional_sources": [
+          "https://dreamjob.ru/employers/25704/vakansii/138308006",
+          "https://krasnodar.hh.ru/vacancies/komplektovshik_tovara/ot_pryamih_rabotodateley?hhtmFrom=vacancy_search_list&page=2&search_session_id=7df0200e-00dd-461d-9977-b25d45e56973"
+        ],
+        "building_source": "https://www.openstreetmap.org/way/1228776701"
+      }
+    },
+    {
+      "st": "SNSD-DRI-7710586430",
+      "addr": "SNSD-Пятерочка-742",
+      "old_lat": "51.8545537",
+      "old_lon": "55.1509325",
+      "new_lat": "51.8545537",
+      "new_lon": "55.1509325",
+      "trip": null,
+      "evidence": {
+        "kind": "research_attribution_correction",
+        "url": "https://www.openstreetmap.org/way/232699698",
+        "verification": "Research selected the direct BLC address Tikhaya 14 for these five orders while retaining the conflicting GLN registry address Tikhaya 30. OSM way 232699698 is tagged Tikhaya street house 14 and the selected point is inside its polygon. This verifies mapped house location, not whether X5 operates a warehouse there; the GLN discrepancy remains unresolved and this decision applies only to these five order IDs.",
+        "precision": "point inside mapped house 14; receiving gate, recipient occupancy and physical delivery are unverified",
+        "location_quality": null,
+        "additional_sources": [],
+        "alternative_coordinates": null
+      },
+      "previous_evidence": {
+        "url": "https://www.openstreetmap.org/way/232699698",
+        "gln_address_url": "https://redmine.kb99.pro/attachments/1750",
+        "kind": "orenburg_direct_blc_address",
+        "confirmation": "Direct BLC address Tikhaya 14 takes priority for these orders; GLN directory Tikhaya 30 conflicts; X5 facility affiliation and gate unconfirmed"
+      }
+    },
+    {
+      "st": "SNSD-DRI-7713596033",
+      "addr": "SNSD-Пятерочка-1120",
+      "old_lat": "51.8545537",
+      "old_lon": "55.1509325",
+      "new_lat": "51.8545537",
+      "new_lon": "55.1509325",
+      "trip": null,
+      "evidence": {
+        "kind": "research_attribution_correction",
+        "url": "https://www.openstreetmap.org/way/232699698",
+        "verification": "Research selected the direct BLC address Tikhaya 14 for these five orders while retaining the conflicting GLN registry address Tikhaya 30. OSM way 232699698 is tagged Tikhaya street house 14 and the selected point is inside its polygon. This verifies mapped house location, not whether X5 operates a warehouse there; the GLN discrepancy remains unresolved and this decision applies only to these five order IDs.",
+        "precision": "point inside mapped house 14; receiving gate, recipient occupancy and physical delivery are unverified",
+        "location_quality": null,
+        "additional_sources": [],
+        "alternative_coordinates": null
+      },
+      "previous_evidence": {
+        "url": "https://www.openstreetmap.org/way/232699698",
+        "gln_address_url": "https://redmine.kb99.pro/attachments/1750",
+        "kind": "orenburg_direct_blc_address",
+        "confirmation": "Direct BLC address Tikhaya 14 takes priority for these orders; GLN directory Tikhaya 30 conflicts; X5 facility affiliation and gate unconfirmed"
+      }
+    },
+    {
+      "st": "SNSD-DRI-7715457999",
+      "addr": "SNSD-Пятерочка-1418",
+      "old_lat": "51.8545537",
+      "old_lon": "55.1509325",
+      "new_lat": "51.8545537",
+      "new_lon": "55.1509325",
+      "trip": null,
+      "evidence": {
+        "kind": "research_attribution_correction",
+        "url": "https://www.openstreetmap.org/way/232699698",
+        "verification": "Research selected the direct BLC address Tikhaya 14 for these five orders while retaining the conflicting GLN registry address Tikhaya 30. OSM way 232699698 is tagged Tikhaya street house 14 and the selected point is inside its polygon. This verifies mapped house location, not whether X5 operates a warehouse there; the GLN discrepancy remains unresolved and this decision applies only to these five order IDs.",
+        "precision": "point inside mapped house 14; receiving gate, recipient occupancy and physical delivery are unverified",
+        "location_quality": null,
+        "additional_sources": [],
+        "alternative_coordinates": null
+      },
+      "previous_evidence": {
+        "url": "https://www.openstreetmap.org/way/232699698",
+        "gln_address_url": "https://redmine.kb99.pro/attachments/1750",
+        "kind": "orenburg_direct_blc_address",
+        "confirmation": "Direct BLC address Tikhaya 14 takes priority for these orders; GLN directory Tikhaya 30 conflicts; X5 facility affiliation and gate unconfirmed"
+      }
+    },
+    {
+      "st": "SNSD-DRI-7717324776",
+      "addr": "SNSD-Пятерочка-1711",
+      "old_lat": "51.8545537",
+      "old_lon": "55.1509325",
+      "new_lat": "51.8545537",
+      "new_lon": "55.1509325",
+      "trip": null,
+      "evidence": {
+        "kind": "research_attribution_correction",
+        "url": "https://www.openstreetmap.org/way/232699698",
+        "verification": "Research selected the direct BLC address Tikhaya 14 for these five orders while retaining the conflicting GLN registry address Tikhaya 30. OSM way 232699698 is tagged Tikhaya street house 14 and the selected point is inside its polygon. This verifies mapped house location, not whether X5 operates a warehouse there; the GLN discrepancy remains unresolved and this decision applies only to these five order IDs.",
+        "precision": "point inside mapped house 14; receiving gate, recipient occupancy and physical delivery are unverified",
+        "location_quality": null,
+        "additional_sources": [],
+        "alternative_coordinates": null
+      },
+      "previous_evidence": {
+        "url": "https://www.openstreetmap.org/way/232699698",
+        "gln_address_url": "https://redmine.kb99.pro/attachments/1750",
+        "kind": "orenburg_direct_blc_address",
+        "confirmation": "Direct BLC address Tikhaya 14 takes priority for these orders; GLN directory Tikhaya 30 conflicts; X5 facility affiliation and gate unconfirmed"
+      }
+    },
+    {
+      "st": "SNSD-DRI-7719202237",
+      "addr": "SNSD-Пятерочка-1939",
+      "old_lat": "51.8545537",
+      "old_lon": "55.1509325",
+      "new_lat": "51.8545537",
+      "new_lon": "55.1509325",
+      "trip": null,
+      "evidence": {
+        "kind": "research_attribution_correction",
+        "url": "https://www.openstreetmap.org/way/232699698",
+        "verification": "Research selected the direct BLC address Tikhaya 14 for these five orders while retaining the conflicting GLN registry address Tikhaya 30. OSM way 232699698 is tagged Tikhaya street house 14 and the selected point is inside its polygon. This verifies mapped house location, not whether X5 operates a warehouse there; the GLN discrepancy remains unresolved and this decision applies only to these five order IDs.",
+        "precision": "point inside mapped house 14; receiving gate, recipient occupancy and physical delivery are unverified",
+        "location_quality": null,
+        "additional_sources": [],
+        "alternative_coordinates": null
+      },
+      "previous_evidence": {
+        "url": "https://www.openstreetmap.org/way/232699698",
+        "gln_address_url": "https://redmine.kb99.pro/attachments/1750",
+        "kind": "orenburg_direct_blc_address",
+        "confirmation": "Direct BLC address Tikhaya 14 takes priority for these orders; GLN directory Tikhaya 30 conflicts; X5 facility affiliation and gate unconfirmed"
+      }
+    },
+    {
+      "st": "SNSD-TOB-23000Y9004861",
+      "addr": "SNSD-860000 РЦ Сургут-195",
+      "old_lat": "61.285753",
+      "old_lon": "73.200716",
+      "new_lat": "61.285753",
+      "new_lon": "73.200716",
+      "trip": null,
+      "evidence": {
+        "kind": "research_attribution_correction",
+        "url": "https://surgut.jsprav.ru/optovyie-magazinyi/magnit-raspredelitelnyi-tsentr/",
+        "verification": "Directory marker is for Magnit distribution center at structure 2. Orders and separate directory name structure 4. Research selected the other Magnit center as an approximate area reference; common site, physical distance, building 4 and receiving gate are not verified. Do not treat this as coordinates of structure 4.",
+        "precision": "approximate other or named facility site marker; target gate unverified",
+        "location_quality": "other_facility_structure2_approximation_structure4_unverified",
+        "additional_sources": [
+          "https://static-maps.yandex.ru/1.x/?l=map&pt=73.200716%2C61.285753%2Cpm2blm&size=400%2C250&z=13",
+          "https://surgut.spravker.ru/arenda-skladov/",
+          "https://lokosovo.ru/wp-content/uploads/2023/06/ep_prilozhenie_1_iam_hmao_surgutskij.pdf"
+        ],
+        "alternative_coordinates": [
+          61.288221,
+          73.223323
+        ]
+      },
+      "previous_evidence": {
+        "kind": "runtime_geodata_inferred",
+        "url": "https://surgut.jsprav.ru/optovyie-magazinyi/magnit-raspredelitelnyi-tsentr/",
+        "gln": "",
+        "address": "628452, Ханты-Мансийский Автономный округ - Югра АО, Сургутский р-н, с4, территория Первая Солнечная Промзона, посёлок Солнечный",
+        "location_quality": "other_facility_structure2_approximation_structure4_unverified",
+        "verification": "Directory marker is for Magnit distribution center at structure 2. Orders and separate directory name structure 4. User requested using the other Magnit center as an approximate area reference; common site, physical distance, building 4 and receiving gate are not verified. Do not treat this as coordinates of structure 4.",
+        "precision": "approximate other or named facility site marker; target gate unverified",
+        "address_equivalence": null,
+        "additional_sources": [
+          "https://static-maps.yandex.ru/1.x/?l=map&pt=73.200716%2C61.285753%2Cpm2blm&size=400%2C250&z=13",
+          "https://surgut.spravker.ru/arenda-skladov/",
+          "https://lokosovo.ru/wp-content/uploads/2023/06/ep_prilozhenie_1_iam_hmao_surgutskij.pdf"
+        ],
+        "address_source": null,
+        "building_source": null,
+        "alternative_coordinates": [
+          61.288221,
+          73.223323
+        ],
+        "alternative_addresses": null,
+        "alternatives": null,
+        "fivepost_comparison": null
+      }
+    },
+    {
+      "st": "SNSD-TOB-23000Y9051044",
+      "addr": "SNSD-РЦ Адыгея-656",
+      "old_lat": "44.872323",
+      "old_lon": "39.180804",
+      "new_lat": "44.872323",
+      "new_lon": "39.180804",
+      "trip": null,
+      "evidence": {
+        "kind": "research_attribution_correction",
+        "url": "https://adyigejsk.jsprav.ru/skladyi-skladskie-uslugi-i-uslugi-hraneniya/industrialnyi-park-romeks-teuchezhskii/",
+        "verification": "Research-identified coordinate is an estimated Romex industrial park reference. ALTLOG associates GLN 4680328733673 and this address with Tander / RC Adygeya. The coordinate is not verified as the Magnit building, receiving point or gate; do not associate these orders with X5 or modify other Kochkin facilities.",
+        "precision": "industrial park estimate; target building and gate unverified",
+        "location_quality": "industrial_park_estimate_indirect_recipient_link",
+        "additional_sources": [
+          "https://altlog.ru/spravochnik-adresov-gln/magnit"
+        ],
+        "alternative_coordinates": null
+      },
+      "previous_evidence": {
+        "kind": "runtime_geodata_inferred",
+        "url": "https://adyigejsk.jsprav.ru/skladyi-skladskie-uslugi-i-uslugi-hraneniya/industrialnyi-park-romeks-teuchezhskii/",
+        "gln": "",
+        "address": "Россия, Республика Адыгея, м. район Теучежский, сельское поселение Пчегатлукайское, хутор Коч-кин, улица Логистическая, строение 1",
+        "location_quality": "industrial_park_estimate_indirect_recipient_link",
+        "verification": "User-supplied coordinate is an estimated Romex industrial park reference. ALTLOG associates GLN 4680328733673 and this address with Tander / RC Adygeya. The coordinate is not verified as the Magnit building, receiving point or gate; do not associate these orders with X5 or modify other Kochkin facilities.",
+        "precision": "industrial park estimate; target building and gate unverified",
+        "address_equivalence": null,
+        "additional_sources": [
+          "https://altlog.ru/spravochnik-adresov-gln/magnit"
+        ],
+        "address_source": null,
+        "building_source": null,
+        "alternative_coordinates": null,
+        "alternative_addresses": null,
+        "alternatives": null,
+        "fivepost_comparison": null
+      }
+    },
+    {
+      "st": "SNSD-TOB-23000Y9055599",
+      "addr": "SNSD-РЦ Адыгея-679",
+      "old_lat": "44.872323",
+      "old_lon": "39.180804",
+      "new_lat": "44.872323",
+      "new_lon": "39.180804",
+      "trip": null,
+      "evidence": {
+        "kind": "research_attribution_correction",
+        "url": "https://adyigejsk.jsprav.ru/skladyi-skladskie-uslugi-i-uslugi-hraneniya/industrialnyi-park-romeks-teuchezhskii/",
+        "verification": "Research-identified coordinate is an estimated Romex industrial park reference. ALTLOG associates GLN 4680328733673 and this address with Tander / RC Adygeya. The coordinate is not verified as the Magnit building, receiving point or gate; do not associate these orders with X5 or modify other Kochkin facilities.",
+        "precision": "industrial park estimate; target building and gate unverified",
+        "location_quality": "industrial_park_estimate_indirect_recipient_link",
+        "additional_sources": [
+          "https://altlog.ru/spravochnik-adresov-gln/magnit"
+        ],
+        "alternative_coordinates": null
+      },
+      "previous_evidence": {
+        "kind": "runtime_geodata_inferred",
+        "url": "https://adyigejsk.jsprav.ru/skladyi-skladskie-uslugi-i-uslugi-hraneniya/industrialnyi-park-romeks-teuchezhskii/",
+        "gln": "",
+        "address": "Россия, Республика Адыгея, м. район Теучежский, сельское поселение Пчегатлукайское, хутор Коч-кин, улица Логистическая, строение 1",
+        "location_quality": "industrial_park_estimate_indirect_recipient_link",
+        "verification": "User-supplied coordinate is an estimated Romex industrial park reference. ALTLOG associates GLN 4680328733673 and this address with Tander / RC Adygeya. The coordinate is not verified as the Magnit building, receiving point or gate; do not associate these orders with X5 or modify other Kochkin facilities.",
+        "precision": "industrial park estimate; target building and gate unverified",
+        "address_equivalence": null,
+        "additional_sources": [
+          "https://altlog.ru/spravochnik-adresov-gln/magnit"
+        ],
+        "address_source": null,
+        "building_source": null,
+        "alternative_coordinates": null,
+        "alternative_addresses": null,
+        "alternatives": null,
+        "fivepost_comparison": null
+      }
+    },
+    {
+      "st": "SNSD-TOB-YB22020744",
+      "addr": "SNSD-860000 РЦ Сургут-22",
+      "old_lat": "61.285753",
+      "old_lon": "73.200716",
+      "new_lat": "61.285753",
+      "new_lon": "73.200716",
+      "trip": null,
+      "evidence": {
+        "kind": "research_attribution_correction",
+        "url": "https://surgut.jsprav.ru/optovyie-magazinyi/magnit-raspredelitelnyi-tsentr/",
+        "verification": "Directory marker is for Magnit distribution center at structure 2. Orders and separate directory name structure 4. Research selected the other Magnit center as an approximate area reference; common site, physical distance, building 4 and receiving gate are not verified. Do not treat this as coordinates of structure 4.",
+        "precision": "approximate other or named facility site marker; target gate unverified",
+        "location_quality": "other_facility_structure2_approximation_structure4_unverified",
+        "additional_sources": [
+          "https://static-maps.yandex.ru/1.x/?l=map&pt=73.200716%2C61.285753%2Cpm2blm&size=400%2C250&z=13",
+          "https://surgut.spravker.ru/arenda-skladov/",
+          "https://lokosovo.ru/wp-content/uploads/2023/06/ep_prilozhenie_1_iam_hmao_surgutskij.pdf"
+        ],
+        "alternative_coordinates": [
+          61.288221,
+          73.223323
+        ]
+      },
+      "previous_evidence": {
+        "kind": "runtime_geodata_inferred",
+        "url": "https://surgut.jsprav.ru/optovyie-magazinyi/magnit-raspredelitelnyi-tsentr/",
+        "gln": "",
+        "address": "628452, Ханты-Мансийский Автономный округ - Югра АО, Сургутский р-н, с4, территория Первая Солнечная Промзона, посёлок Солнечный",
+        "location_quality": "other_facility_structure2_approximation_structure4_unverified",
+        "verification": "Directory marker is for Magnit distribution center at structure 2. Orders and separate directory name structure 4. User requested using the other Magnit center as an approximate area reference; common site, physical distance, building 4 and receiving gate are not verified. Do not treat this as coordinates of structure 4.",
+        "precision": "approximate other or named facility site marker; target gate unverified",
+        "address_equivalence": null,
+        "additional_sources": [
+          "https://static-maps.yandex.ru/1.x/?l=map&pt=73.200716%2C61.285753%2Cpm2blm&size=400%2C250&z=13",
+          "https://surgut.spravker.ru/arenda-skladov/",
+          "https://lokosovo.ru/wp-content/uploads/2023/06/ep_prilozhenie_1_iam_hmao_surgutskij.pdf"
+        ],
+        "address_source": null,
+        "building_source": null,
+        "alternative_coordinates": [
+          61.288221,
+          73.223323
+        ],
+        "alternative_addresses": null,
+        "alternatives": null,
+        "fivepost_comparison": null
+      }
+    },
+    {
+      "st": "SNSD-TOB-YB22140772",
+      "addr": "SNSD-860000 РЦ Сургут-354",
+      "old_lat": "61.285753",
+      "old_lon": "73.200716",
+      "new_lat": "61.285753",
+      "new_lon": "73.200716",
+      "trip": null,
+      "evidence": {
+        "kind": "research_attribution_correction",
+        "url": "https://surgut.jsprav.ru/optovyie-magazinyi/magnit-raspredelitelnyi-tsentr/",
+        "verification": "Directory marker is for Magnit distribution center at structure 2. Orders and separate directory name structure 4. Research selected the other Magnit center as an approximate area reference; common site, physical distance, building 4 and receiving gate are not verified. Do not treat this as coordinates of structure 4.",
+        "precision": "approximate other or named facility site marker; target gate unverified",
+        "location_quality": "other_facility_structure2_approximation_structure4_unverified",
+        "additional_sources": [
+          "https://static-maps.yandex.ru/1.x/?l=map&pt=73.200716%2C61.285753%2Cpm2blm&size=400%2C250&z=13",
+          "https://surgut.spravker.ru/arenda-skladov/",
+          "https://lokosovo.ru/wp-content/uploads/2023/06/ep_prilozhenie_1_iam_hmao_surgutskij.pdf"
+        ],
+        "alternative_coordinates": [
+          61.288221,
+          73.223323
+        ]
+      },
+      "previous_evidence": {
+        "kind": "runtime_geodata_inferred",
+        "url": "https://surgut.jsprav.ru/optovyie-magazinyi/magnit-raspredelitelnyi-tsentr/",
+        "gln": "",
+        "address": "628452, Ханты-Мансийский Автономный округ - Югра АО, Сургутский р-н, с4, территория Первая Солнечная Промзона, посёлок Солнечный",
+        "location_quality": "other_facility_structure2_approximation_structure4_unverified",
+        "verification": "Directory marker is for Magnit distribution center at structure 2. Orders and separate directory name structure 4. User requested using the other Magnit center as an approximate area reference; common site, physical distance, building 4 and receiving gate are not verified. Do not treat this as coordinates of structure 4.",
+        "precision": "approximate other or named facility site marker; target gate unverified",
+        "address_equivalence": null,
+        "additional_sources": [
+          "https://static-maps.yandex.ru/1.x/?l=map&pt=73.200716%2C61.285753%2Cpm2blm&size=400%2C250&z=13",
+          "https://surgut.spravker.ru/arenda-skladov/",
+          "https://lokosovo.ru/wp-content/uploads/2023/06/ep_prilozhenie_1_iam_hmao_surgutskij.pdf"
+        ],
+        "address_source": null,
+        "building_source": null,
+        "alternative_coordinates": [
+          61.288221,
+          73.223323
+        ],
+        "alternative_addresses": null,
+        "alternatives": null,
+        "fivepost_comparison": null
+      }
+    },
+    {
+      "st": "SNSD-TOB-YB22202962",
+      "addr": "SNSD-860000 РЦ Сургут-523",
+      "old_lat": "61.285753",
+      "old_lon": "73.200716",
+      "new_lat": "61.285753",
+      "new_lon": "73.200716",
+      "trip": null,
+      "evidence": {
+        "kind": "research_attribution_correction",
+        "url": "https://surgut.jsprav.ru/optovyie-magazinyi/magnit-raspredelitelnyi-tsentr/",
+        "verification": "Directory marker is for Magnit distribution center at structure 2. Orders and separate directory name structure 4. Research selected the other Magnit center as an approximate area reference; common site, physical distance, building 4 and receiving gate are not verified. Do not treat this as coordinates of structure 4.",
+        "precision": "approximate other or named facility site marker; target gate unverified",
+        "location_quality": "other_facility_structure2_approximation_structure4_unverified",
+        "additional_sources": [
+          "https://static-maps.yandex.ru/1.x/?l=map&pt=73.200716%2C61.285753%2Cpm2blm&size=400%2C250&z=13",
+          "https://surgut.spravker.ru/arenda-skladov/",
+          "https://lokosovo.ru/wp-content/uploads/2023/06/ep_prilozhenie_1_iam_hmao_surgutskij.pdf"
+        ],
+        "alternative_coordinates": [
+          61.288221,
+          73.223323
+        ]
+      },
+      "previous_evidence": {
+        "kind": "runtime_geodata_inferred",
+        "url": "https://surgut.jsprav.ru/optovyie-magazinyi/magnit-raspredelitelnyi-tsentr/",
+        "gln": "",
+        "address": "628452, Ханты-Мансийский Автономный округ - Югра АО, Сургутский р-н, с4, территория Первая Солнечная Промзона, посёлок Солнечный",
+        "location_quality": "other_facility_structure2_approximation_structure4_unverified",
+        "verification": "Directory marker is for Magnit distribution center at structure 2. Orders and separate directory name structure 4. User requested using the other Magnit center as an approximate area reference; common site, physical distance, building 4 and receiving gate are not verified. Do not treat this as coordinates of structure 4.",
+        "precision": "approximate other or named facility site marker; target gate unverified",
+        "address_equivalence": null,
+        "additional_sources": [
+          "https://static-maps.yandex.ru/1.x/?l=map&pt=73.200716%2C61.285753%2Cpm2blm&size=400%2C250&z=13",
+          "https://surgut.spravker.ru/arenda-skladov/",
+          "https://lokosovo.ru/wp-content/uploads/2023/06/ep_prilozhenie_1_iam_hmao_surgutskij.pdf"
+        ],
+        "address_source": null,
+        "building_source": null,
+        "alternative_coordinates": [
+          61.288221,
+          73.223323
+        ],
+        "alternative_addresses": null,
+        "alternatives": null,
+        "fivepost_comparison": null
+      }
+    },
+    {
+      "st": "SNSD-TOB-YB22203672",
+      "addr": "SNSD-РЦ Адыгея-527",
+      "old_lat": "44.872323",
+      "old_lon": "39.180804",
+      "new_lat": "44.872323",
+      "new_lon": "39.180804",
+      "trip": null,
+      "evidence": {
+        "kind": "research_attribution_correction",
+        "url": "https://adyigejsk.jsprav.ru/skladyi-skladskie-uslugi-i-uslugi-hraneniya/industrialnyi-park-romeks-teuchezhskii/",
+        "verification": "Research-identified coordinate is an estimated Romex industrial park reference. ALTLOG associates GLN 4680328733673 and this address with Tander / RC Adygeya. The coordinate is not verified as the Magnit building, receiving point or gate; do not associate these orders with X5 or modify other Kochkin facilities.",
+        "precision": "industrial park estimate; target building and gate unverified",
+        "location_quality": "industrial_park_estimate_indirect_recipient_link",
+        "additional_sources": [
+          "https://altlog.ru/spravochnik-adresov-gln/magnit"
+        ],
+        "alternative_coordinates": null
+      },
+      "previous_evidence": {
+        "kind": "runtime_geodata_inferred",
+        "url": "https://adyigejsk.jsprav.ru/skladyi-skladskie-uslugi-i-uslugi-hraneniya/industrialnyi-park-romeks-teuchezhskii/",
+        "gln": "",
+        "address": "Россия, Республика Адыгея, м. район Теучежский, сельское поселение Пчегатлукайское, хутор Коч-кин, улица Логистическая, строение 1",
+        "location_quality": "industrial_park_estimate_indirect_recipient_link",
+        "verification": "User-supplied coordinate is an estimated Romex industrial park reference. ALTLOG associates GLN 4680328733673 and this address with Tander / RC Adygeya. The coordinate is not verified as the Magnit building, receiving point or gate; do not associate these orders with X5 or modify other Kochkin facilities.",
+        "precision": "industrial park estimate; target building and gate unverified",
+        "address_equivalence": null,
+        "additional_sources": [
+          "https://altlog.ru/spravochnik-adresov-gln/magnit"
+        ],
+        "address_source": null,
+        "building_source": null,
+        "alternative_coordinates": null,
+        "alternative_addresses": null,
+        "alternatives": null,
+        "fivepost_comparison": null
+      }
+    },
+    {
+      "st": "SNSD-TOB-YB22260056",
+      "addr": "SNSD-860000 РЦ Сургут-664",
+      "old_lat": "61.285753",
+      "old_lon": "73.200716",
+      "new_lat": "61.285753",
+      "new_lon": "73.200716",
+      "trip": null,
+      "evidence": {
+        "kind": "research_attribution_correction",
+        "url": "https://surgut.jsprav.ru/optovyie-magazinyi/magnit-raspredelitelnyi-tsentr/",
+        "verification": "Directory marker is for Magnit distribution center at structure 2. Orders and separate directory name structure 4. Research selected the other Magnit center as an approximate area reference; common site, physical distance, building 4 and receiving gate are not verified. Do not treat this as coordinates of structure 4.",
+        "precision": "approximate other or named facility site marker; target gate unverified",
+        "location_quality": "other_facility_structure2_approximation_structure4_unverified",
+        "additional_sources": [
+          "https://static-maps.yandex.ru/1.x/?l=map&pt=73.200716%2C61.285753%2Cpm2blm&size=400%2C250&z=13",
+          "https://surgut.spravker.ru/arenda-skladov/",
+          "https://lokosovo.ru/wp-content/uploads/2023/06/ep_prilozhenie_1_iam_hmao_surgutskij.pdf"
+        ],
+        "alternative_coordinates": [
+          61.288221,
+          73.223323
+        ]
+      },
+      "previous_evidence": {
+        "kind": "runtime_geodata_inferred",
+        "url": "https://surgut.jsprav.ru/optovyie-magazinyi/magnit-raspredelitelnyi-tsentr/",
+        "gln": "",
+        "address": "628452, Ханты-Мансийский Автономный округ - Югра АО, Сургутский р-н, с4, территория Первая Солнечная Промзона, посёлок Солнечный",
+        "location_quality": "other_facility_structure2_approximation_structure4_unverified",
+        "verification": "Directory marker is for Magnit distribution center at structure 2. Orders and separate directory name structure 4. User requested using the other Magnit center as an approximate area reference; common site, physical distance, building 4 and receiving gate are not verified. Do not treat this as coordinates of structure 4.",
+        "precision": "approximate other or named facility site marker; target gate unverified",
+        "address_equivalence": null,
+        "additional_sources": [
+          "https://static-maps.yandex.ru/1.x/?l=map&pt=73.200716%2C61.285753%2Cpm2blm&size=400%2C250&z=13",
+          "https://surgut.spravker.ru/arenda-skladov/",
+          "https://lokosovo.ru/wp-content/uploads/2023/06/ep_prilozhenie_1_iam_hmao_surgutskij.pdf"
+        ],
+        "address_source": null,
+        "building_source": null,
+        "alternative_coordinates": [
+          61.288221,
+          73.223323
+        ],
+        "alternative_addresses": null,
+        "alternatives": null,
+        "fivepost_comparison": null
+      }
+    }
+  ],
+  "selected_runtime": {
+    "SNSD-DRI-6207640952": {
+      "city": "Динская",
+      "district": "Динской район",
+      "address": " 353204,Краснодарский край,Динской м.р-н, Динское с.п., Динская Станица, Агро-Альянс Территория,д.20",
+      "receiver": "Фикспрайс",
+      "lat": "45.201693",
+      "lon": "39.126521",
+      "osm": "https://zakupki.kontur.ru/4625968_4",
+      "district_source": "https://altlog.ru/spravochnik-adresov-gln/magnit"
+    },
+    "SNSD-DRI-6207665260": {
+      "city": "Динская",
+      "district": "Динской район",
+      "address": " 353204,Краснодарский край,Динской м.р-н, Динское с.п., Динская Станица, Агро-Альянс Территория,д.20",
+      "receiver": "Фикспрайс",
+      "lat": "45.201693",
+      "lon": "39.126521",
+      "osm": "https://zakupki.kontur.ru/4625968_4",
+      "district_source": "https://altlog.ru/spravochnik-adresov-gln/magnit"
+    },
+    "SNSD-DRI-6207690297": {
+      "city": "Динская",
+      "district": "Динской район",
+      "address": " 353204,Краснодарский край,Динской м.р-н, Динское с.п., Динская Станица, Агро-Альянс Территория,д.20",
+      "receiver": "Фикспрайс",
+      "lat": "45.201693",
+      "lon": "39.126521",
+      "osm": "https://zakupki.kontur.ru/4625968_4",
+      "district_source": "https://altlog.ru/spravochnik-adresov-gln/magnit"
+    },
+    "SNSD-DRI-6207716714": {
+      "city": "Динская",
+      "district": "Динской район",
+      "address": " 353204,Краснодарский край,Динской м.р-н, Динское с.п., Динская Станица, Агро-Альянс Территория,д.20",
+      "receiver": "Фикспрайс",
+      "lat": "45.201693",
+      "lon": "39.126521",
+      "osm": "https://zakupki.kontur.ru/4625968_4",
+      "district_source": "https://altlog.ru/spravochnik-adresov-gln/magnit"
+    },
+    "SNSD-DRI-6207716715": {
+      "city": "Динская",
+      "district": "Динской район",
+      "address": " 353204,Краснодарский край,Динской м.р-н, Динское с.п., Динская Станица, Агро-Альянс Территория,д.20",
+      "receiver": "Фикспрайс",
+      "lat": "45.201693",
+      "lon": "39.126521",
+      "osm": "https://zakupki.kontur.ru/4625968_4",
+      "district_source": "https://altlog.ru/spravochnik-adresov-gln/magnit"
+    },
+    "SNSD-DRI-6207743666": {
+      "city": "Динская",
+      "district": "Динской район",
+      "address": " 353204,Краснодарский край,Динской м.р-н, Динское с.п., Динская Станица, Агро-Альянс Территория,д.20",
+      "receiver": "Фикспрайс",
+      "lat": "45.201693",
+      "lon": "39.126521",
+      "osm": "https://zakupki.kontur.ru/4625968_4",
+      "district_source": "https://altlog.ru/spravochnik-adresov-gln/magnit"
+    },
+    "SNSD-DRI-6207748120": {
+      "city": "Динская",
+      "district": "Динской район",
+      "address": " 353204,Краснодарский край,Динской м.р-н, Динское с.п., Динская Станица, Агро-Альянс Территория,д.20",
+      "receiver": "Фикспрайс",
+      "lat": "45.201693",
+      "lon": "39.126521",
+      "osm": "https://zakupki.kontur.ru/4625968_4",
+      "district_source": "https://altlog.ru/spravochnik-adresov-gln/magnit"
+    },
+    "SNSD-DRI-7710586430": {
+      "city": "Оренбург",
+      "district": "Дзержинский район",
+      "address": "460961,Оренбургская обл,Оренбург г,Тихая ул,14",
+      "receiver": "Х5 RG",
+      "lat": "51.8545537",
+      "lon": "55.1509325",
+      "osm": "https://www.openstreetmap.org/way/232699698",
+      "district_source": "https://rubrikator.org/russia/orenburg/raspredelitelnyi-centr"
+    },
+    "SNSD-DRI-7713596033": {
+      "city": "Оренбург",
+      "district": "Дзержинский район",
+      "address": "460961,Оренбургская обл,Оренбург г,Тихая ул,14",
+      "receiver": "Х5 RG",
+      "lat": "51.8545537",
+      "lon": "55.1509325",
+      "osm": "https://www.openstreetmap.org/way/232699698",
+      "district_source": "https://rubrikator.org/russia/orenburg/raspredelitelnyi-centr"
+    },
+    "SNSD-DRI-7715457999": {
+      "city": "Оренбург",
+      "district": "Дзержинский район",
+      "address": "460961,Оренбургская обл,Оренбург г,Тихая ул,14",
+      "receiver": "Х5 RG",
+      "lat": "51.8545537",
+      "lon": "55.1509325",
+      "osm": "https://www.openstreetmap.org/way/232699698",
+      "district_source": "https://rubrikator.org/russia/orenburg/raspredelitelnyi-centr"
+    },
+    "SNSD-DRI-7717324776": {
+      "city": "Оренбург",
+      "district": "Дзержинский район",
+      "address": "460961,Оренбургская обл,Оренбург г,Тихая ул,14",
+      "receiver": "Х5 RG",
+      "lat": "51.8545537",
+      "lon": "55.1509325",
+      "osm": "https://www.openstreetmap.org/way/232699698",
+      "district_source": "https://rubrikator.org/russia/orenburg/raspredelitelnyi-centr"
+    },
+    "SNSD-DRI-7719202237": {
+      "city": "Оренбург",
+      "district": "Дзержинский район",
+      "address": "460961,Оренбургская обл,Оренбург г,Тихая ул,14",
+      "receiver": "Х5 RG",
+      "lat": "51.8545537",
+      "lon": "55.1509325",
+      "osm": "https://www.openstreetmap.org/way/232699698",
+      "district_source": "https://rubrikator.org/russia/orenburg/raspredelitelnyi-centr"
+    },
+    "SNSD-TOB-23000Y9004861": {
+      "city": "Солнечный",
+      "district": "Сургутский район",
+      "address": "628452, Ханты-Мансийский Автономный округ - Югра АО, Сургутский р-н, с4, территория Первая Солнечная Промзона, посёлок Солнечный",
+      "receiver": "860000 РЦ Сургут",
+      "lat": "61.285753",
+      "lon": "73.200716",
+      "osm": "https://surgut.jsprav.ru/optovyie-magazinyi/magnit-raspredelitelnyi-tsentr/",
+      "source": "https://altlog.ru/spravochnik-adresov-gln",
+      "gln": "4680328314261",
+      "coordinate_source": "Directory marker is for Magnit distribution center at structure 2. Orders and separate directory name structure 4. Research selected the other Magnit center as an approximate area reference; common site, physical distance, building 4 and receiving gate are not verified. Do not treat this as coordinates of structure 4.",
+      "district_source": "https://1001pochta.ru/pochtovyi-indeks/tyumenskaya-oblast/surgutskiy-rayon/628452/"
+    },
+    "SNSD-TOB-23000Y9051044": {
+      "city": "Кочкин",
+      "district": "Теучежский район",
+      "address": "Россия, Республика Адыгея, м. район Теучежский, сельское поселение Пчегатлукайское, хутор Коч-кин, улица Логистическая, строение 1",
+      "receiver": "РЦ Адыгея",
+      "lat": "44.872323",
+      "lon": "39.180804",
+      "osm": "https://adyigejsk.jsprav.ru/skladyi-skladskie-uslugi-i-uslugi-hraneniya/industrialnyi-park-romeks-teuchezhskii/",
+      "source": "https://altlog.ru/spravochnik-adresov-gln",
+      "gln": "4680328733673",
+      "coordinate_source": "Research-identified coordinate is an estimated Romex industrial park reference. ALTLOG associates GLN 4680328733673 and this address with Tander / RC Adygeya. The coordinate is not verified as the Magnit building, receiving point or gate; do not associate these orders with X5 or modify other Kochkin facilities.",
+      "district_source": "https://altlog.ru/spravochnik-adresov-gln/magnit"
+    },
+    "SNSD-TOB-23000Y9055599": {
+      "city": "Кочкин",
+      "district": "Теучежский район",
+      "address": "Россия, Республика Адыгея, м. район Теучежский, сельское поселение Пчегатлукайское, хутор Коч-кин, улица Логистическая, строение 1",
+      "receiver": "РЦ Адыгея",
+      "lat": "44.872323",
+      "lon": "39.180804",
+      "osm": "https://adyigejsk.jsprav.ru/skladyi-skladskie-uslugi-i-uslugi-hraneniya/industrialnyi-park-romeks-teuchezhskii/",
+      "source": "https://altlog.ru/spravochnik-adresov-gln",
+      "gln": "4680328733673",
+      "coordinate_source": "Research-identified coordinate is an estimated Romex industrial park reference. ALTLOG associates GLN 4680328733673 and this address with Tander / RC Adygeya. The coordinate is not verified as the Magnit building, receiving point or gate; do not associate these orders with X5 or modify other Kochkin facilities.",
+      "district_source": "https://altlog.ru/spravochnik-adresov-gln/magnit"
+    },
+    "SNSD-TOB-YB22020744": {
+      "city": "Солнечный",
+      "district": "Сургутский район",
+      "address": "628452, Ханты-Мансийский Автономный округ - Югра АО, Сургутский р-н, с4, территория Первая Солнечная Промзона, посёлок Солнечный",
+      "receiver": "860000 РЦ Сургут",
+      "lat": "61.285753",
+      "lon": "73.200716",
+      "osm": "https://surgut.jsprav.ru/optovyie-magazinyi/magnit-raspredelitelnyi-tsentr/",
+      "source": "https://altlog.ru/spravochnik-adresov-gln",
+      "gln": "4680328314261",
+      "coordinate_source": "Directory marker is for Magnit distribution center at structure 2. Orders and separate directory name structure 4. Research selected the other Magnit center as an approximate area reference; common site, physical distance, building 4 and receiving gate are not verified. Do not treat this as coordinates of structure 4.",
+      "district_source": "https://1001pochta.ru/pochtovyi-indeks/tyumenskaya-oblast/surgutskiy-rayon/628452/"
+    },
+    "SNSD-TOB-YB22140772": {
+      "city": "Солнечный",
+      "district": "Сургутский район",
+      "address": "628452, Ханты-Мансийский Автономный округ - Югра АО, Сургутский р-н, с4, территория Первая Солнечная Промзона, посёлок Солнечный",
+      "receiver": "860000 РЦ Сургут",
+      "lat": "61.285753",
+      "lon": "73.200716",
+      "osm": "https://surgut.jsprav.ru/optovyie-magazinyi/magnit-raspredelitelnyi-tsentr/",
+      "source": "https://altlog.ru/spravochnik-adresov-gln",
+      "gln": "4680328314261",
+      "coordinate_source": "Directory marker is for Magnit distribution center at structure 2. Orders and separate directory name structure 4. Research selected the other Magnit center as an approximate area reference; common site, physical distance, building 4 and receiving gate are not verified. Do not treat this as coordinates of structure 4.",
+      "district_source": "https://1001pochta.ru/pochtovyi-indeks/tyumenskaya-oblast/surgutskiy-rayon/628452/"
+    },
+    "SNSD-TOB-YB22202962": {
+      "city": "Солнечный",
+      "district": "Сургутский район",
+      "address": "628452, Ханты-Мансийский Автономный округ - Югра АО, Сургутский р-н, с4, территория Первая Солнечная Промзона, посёлок Солнечный",
+      "receiver": "860000 РЦ Сургут",
+      "lat": "61.285753",
+      "lon": "73.200716",
+      "osm": "https://surgut.jsprav.ru/optovyie-magazinyi/magnit-raspredelitelnyi-tsentr/",
+      "source": "https://altlog.ru/spravochnik-adresov-gln",
+      "gln": "4680328314261",
+      "coordinate_source": "Directory marker is for Magnit distribution center at structure 2. Orders and separate directory name structure 4. Research selected the other Magnit center as an approximate area reference; common site, physical distance, building 4 and receiving gate are not verified. Do not treat this as coordinates of structure 4.",
+      "district_source": "https://1001pochta.ru/pochtovyi-indeks/tyumenskaya-oblast/surgutskiy-rayon/628452/"
+    },
+    "SNSD-TOB-YB22203672": {
+      "city": "Кочкин",
+      "district": "Теучежский район",
+      "address": "Россия, Республика Адыгея, м. район Теучежский, сельское поселение Пчегатлукайское, хутор Коч-кин, улица Логистическая, строение 1",
+      "receiver": "РЦ Адыгея",
+      "lat": "44.872323",
+      "lon": "39.180804",
+      "osm": "https://adyigejsk.jsprav.ru/skladyi-skladskie-uslugi-i-uslugi-hraneniya/industrialnyi-park-romeks-teuchezhskii/",
+      "source": "https://altlog.ru/spravochnik-adresov-gln",
+      "gln": "4680328733673",
+      "coordinate_source": "Research-identified coordinate is an estimated Romex industrial park reference. ALTLOG associates GLN 4680328733673 and this address with Tander / RC Adygeya. The coordinate is not verified as the Magnit building, receiving point or gate; do not associate these orders with X5 or modify other Kochkin facilities.",
+      "district_source": "https://altlog.ru/spravochnik-adresov-gln/magnit"
+    },
+    "SNSD-TOB-YB22260056": {
+      "city": "Солнечный",
+      "district": "Сургутский район",
+      "address": "628452, Ханты-Мансийский Автономный округ - Югра АО, Сургутский р-н, с4, территория Первая Солнечная Промзона, посёлок Солнечный",
+      "receiver": "860000 РЦ Сургут",
+      "lat": "61.285753",
+      "lon": "73.200716",
+      "osm": "https://surgut.jsprav.ru/optovyie-magazinyi/magnit-raspredelitelnyi-tsentr/",
+      "source": "https://altlog.ru/spravochnik-adresov-gln",
+      "gln": "4680328314261",
+      "coordinate_source": "Directory marker is for Magnit distribution center at structure 2. Orders and separate directory name structure 4. Research selected the other Magnit center as an approximate area reference; common site, physical distance, building 4 and receiving gate are not verified. Do not treat this as coordinates of structure 4.",
+      "district_source": "https://1001pochta.ru/pochtovyi-indeks/tyumenskaya-oblast/surgutskiy-rayon/628452/"
+    }
+  },
+  "selected_geo": {
+    "353204краснодарскийкрайдинскоймрндинскоеспдинскаястаницаагроальянстерриторияд20": {
+      "normalized_address": "353204краснодарскийкрайдинскоймрндинскоеспдинскаястаницаагроальянстерриторияд20",
+      "address": " 353204,Краснодарский край,Динской м.р-н, Динское с.п., Динская Станица, Агро-Альянс Территория,д.20",
+      "order_ids": [
+        "SNSD-DRI-6207640952",
+        "SNSD-DRI-6207743666",
+        "SNSD-DRI-6207748120",
+        "SNSD-DRI-6207665260",
+        "SNSD-DRI-6207690297",
+        "SNSD-DRI-6207716714",
+        "SNSD-DRI-6207716715"
+      ],
+      "latitude": 45.201693,
+      "longitude": 39.126521,
+      "source": "https://zakupki.kontur.ru/4625968_4",
+      "building_source": "https://www.openstreetmap.org/way/1228776701",
+      "additional_sources": [
+        "https://dreamjob.ru/employers/25704/vakansii/138308006",
+        "https://krasnodar.hh.ru/vacancies/komplektovshik_tovara/ot_pryamih_rabotodateley?hhtmFrom=vacancy_search_list&page=2&search_session_id=7df0200e-00dd-461d-9977-b25d45e56973"
+      ],
+      "address_equivalence": "inferred_truncated_address",
+      "verification": "Best Price procurement gives exact address Agro-Alyans 2000/1126 and coordinates 45.201693,39.126521 for fire systems at its distribution centre. Point is inside OSM building 1228776701. The seven Fix Price order addresses all end at exactly 100 characters with house 20, consistent with truncation of 2000/1126; the untruncated original address or GLN was not independently verified. A Fix Price vacancy gives navigator coordinates 45.198679,39.129770, outside this building; its function is not identified. Research identified GLN 4670104505464 for all seven source orders and address truncation at character 100; independent GLN directory and receiving gate remain unchecked.",
+      "precision": "point published by customer within mapped building; exact unloading gate and truncated-address equivalence unverified",
+      "alternative_coordinates": {
+        "latitude": 45.198679,
+        "longitude": 39.12977,
+        "source": "https://dreamjob.ru/employers/25704/vakansii/138308006",
+        "status": "navigator_point_outside_building_function_unverified"
+      },
+      "gln": "4670104505464"
+    },
+    "460961оренбургскаяоблоренбурггтихаяул14": {
+      "normalized_address": "460961оренбургскаяоблоренбурггтихаяул14",
+      "address": "460961,Оренбургская обл,Оренбург г,Тихая ул,14",
+      "order_ids": [
+        "SNSD-DRI-7719202237",
+        "SNSD-DRI-7710586430",
+        "SNSD-DRI-7713596033",
+        "SNSD-DRI-7715457999",
+        "SNSD-DRI-7717324776"
+      ],
+      "latitude": 51.8545537,
+      "longitude": 55.1509325,
+      "source": "https://www.openstreetmap.org/way/232699698",
+      "building_source": "https://www.openstreetmap.org/way/232699698",
+      "gln": "4606038309441",
+      "address_equivalence": "research_selected_direct_blc_address_with_gln_conflict",
+      "verification": "Research selected the direct BLC address Tikhaya 14 for these five orders while retaining the conflicting GLN registry address Tikhaya 30. OSM way 232699698 is tagged Tikhaya street house 14 and the selected point is inside its polygon. This verifies mapped house location, not whether X5 operates a warehouse there; the GLN discrepancy remains unresolved and this decision applies only to these five order IDs.",
+      "precision": "point inside mapped house 14; receiving gate, recipient occupancy and physical delivery are unverified",
+      "address_conflict": {
+        "gln": "4606038309441",
+        "alternative_address": "Orenburg, Tikhaya street 30",
+        "source": "https://altlog.ru/spravochnik-adresov-gln/magnit",
+        "status": "registry_conflict_unresolved",
+        "selection": "direct BLC address selected by research; GLN registry conflict remains unresolved"
+      }
+    },
+    "628452хантымансийскийавтономныйокругюграаосургутскийрнс4территорияперваясолнечнаяпромзонапоселоксолнечный": {
+      "normalized_address": "628452хантымансийскийавтономныйокругюграаосургутскийрнс4территорияперваясолнечнаяпромзонапоселоксолнечный",
+      "address": "628452, Ханты-Мансийский Автономный округ - Югра АО, Сургутский р-н, с4, территория Первая Солнечная Промзона, посёлок Солнечный",
+      "order_ids": [
+        "SNSD-TOB-YB22020744",
+        "SNSD-TOB-23000Y9004861",
+        "SNSD-TOB-YB22140772",
+        "SNSD-TOB-YB22202962",
+        "SNSD-TOB-YB22260056"
+      ],
+      "latitude": 61.285753,
+      "longitude": 73.200716,
+      "gln": "4680328314261",
+      "source": "https://surgut.jsprav.ru/optovyie-magazinyi/magnit-raspredelitelnyi-tsentr/",
+      "additional_sources": [
+        "https://static-maps.yandex.ru/1.x/?l=map&pt=73.200716%2C61.285753%2Cpm2blm&size=400%2C250&z=13",
+        "https://surgut.spravker.ru/arenda-skladov/",
+        "https://lokosovo.ru/wp-content/uploads/2023/06/ep_prilozhenie_1_iam_hmao_surgutskij.pdf"
+      ],
+      "verification": "Directory marker is for Magnit distribution center at structure 2. Orders and separate directory name structure 4. Research selected the other Magnit center as an approximate area reference; common site, physical distance, building 4 and receiving gate are not verified. Do not treat this as coordinates of structure 4.",
+      "precision": "approximate other or named facility site marker; target gate unverified",
+      "location_quality": "other_facility_structure2_approximation_structure4_unverified",
+      "alternative_coordinates": [
+        61.288221,
+        73.223323
+      ],
+      "alternative_source": "https://www.b2b-center.ru/market/okazanie-uslug-po-predostavleniiu-kanala-sviazi-s-zashchitoi-ot-ddos-dlia/tender-3697822/",
+      "alternative_note": "Tander procurement separately lists first Solnechnaya industrial zone plot 5 structure 1 with coordinate 61.288221,73.223323, but the same source inconsistently calls it Khabarovsk Krai/Solnechny district. It is about 1.3 km from the chosen structure 2 marker. Neither candidate is established as structure 4; no automatic substitution."
+    },
+    "россияреспубликаадыгеямрайонтеучежскийсельскоепоселениепчегатлукайскоехуторкочкинулицалогистическаястроение1": {
+      "normalized_address": "россияреспубликаадыгеямрайонтеучежскийсельскоепоселениепчегатлукайскоехуторкочкинулицалогистическаястроение1",
+      "address": "Россия, Республика Адыгея, м. район Теучежский, сельское поселение Пчегатлукайское, хутор Коч-кин, улица Логистическая, строение 1",
+      "order_ids": [
+        "SNSD-TOB-23000Y9051044",
+        "SNSD-TOB-23000Y9055599",
+        "SNSD-TOB-YB22203672"
+      ],
+      "latitude": 44.872323,
+      "longitude": 39.180804,
+      "gln": "4680328733673",
+      "source": "https://adyigejsk.jsprav.ru/skladyi-skladskie-uslugi-i-uslugi-hraneniya/industrialnyi-park-romeks-teuchezhskii/",
+      "additional_sources": [
+        "https://altlog.ru/spravochnik-adresov-gln/magnit"
+      ],
+      "verification": "Research-identified coordinate is an estimated Romex industrial park reference. ALTLOG associates GLN 4680328733673 and this address with Tander / RC Adygeya. The coordinate is not verified as the Magnit building, receiving point or gate; do not associate these orders with X5 or modify other Kochkin facilities.",
+      "precision": "industrial park estimate; target building and gate unverified",
+      "location_quality": "industrial_park_estimate_indirect_recipient_link"
+    }
+  }
+}
