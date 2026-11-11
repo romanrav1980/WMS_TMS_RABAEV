@@ -1,0 +1,3234 @@
+{
+  "migration_id": "2026-11-11-sns-coordinates-batch2",
+  "prepared_at_utc": "2026-11-10T23:57:40.012530+00:00",
+  "source_sha256": {
+    "api\\wms_api_server\\runtime\\sns_dispatch_addresses.json": "d162ab3821d0a96bbaf2bbdbe3d056ff196d3de84568a0511a31aca1e53eee6b",
+    "SNS График поставок\\data\\gln_geo_5post_verified.json": "e12905ef27a5c21306a041ec67bcf1d5c9312565cb4027f2d6ece19bf2f55c67",
+    "SNS График поставок\\reports\\sns_gln_geography_research_202610.json": "83baaa86d4fe7ec9a42def4b27f69653fe137d41d8c61a36bc8ac2d9090ae483",
+    "tmp\\sns_5post_regulations.pdf": "69581f8d1b09eed8f0c4dd4ef39bbd356284ef7c24d6ae00cc45c48c07967b0e",
+    "SNS График поставок\\EXPORT1.XLSX": "bb7f61ba1b63cb5d48bdd2d0d3d7ca16aafaa48459098c1f43994337b81a4500",
+    "SNS График поставок\\data\\october.json": "4f314412fd9230369331d512ac3cbe990e8ddac71215529c0af82baee7cc5917",
+    "db\\migrations\\2026-11-11_sns_coordinates_batch1\\snapshot.json": "d42641fa9bff87707a3c33f8d69100851fc56d6a45c9127ad9022d88b3f44cf4",
+    "SNS График поставок\\data\\sns_metro_liquimoly_verified.json": "dbf2601c64f355f005623e1af8613ae40f2004d78c8739f23aa9267bf8cfd5ec",
+    "tmp\\sns_metro_liquimoly_source.json": "877ef75b34f38e8f573645a94fde7a552e01fe6c8573109c1c46c7d11c1eda30",
+    "db\\migrations\\2026-11-11_sns_confirmed_coordinates_v1\\snapshot.json": "1d288032655eb722928b937a234a8ce96c29464b2843db679205f9144e1adb91",
+    "db\\migrations\\2026-11-11_sns_coordinates_batch1\\manifest.json": "7277349b9a09e0e71d27dbdb0328b5eb0906e79b2ea6a7679a695cbaf02ff4ef"
+  },
+  "count": 67,
+  "excluded": [
+    {
+      "st": "SNSD-TOB-2639000738677",
+      "gln": "4607081904867",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-TOB-7712429051",
+      "gln": "4606038030215",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-TOB-7712426468",
+      "gln": "4606038169434",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-TOB-ЦО-07260503",
+      "gln": "4640027155220",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-TOB-7712720662",
+      "gln": "4606038177385",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-TOB-7712722410",
+      "gln": "4606038236235",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-TOB-ЦО-07291990",
+      "gln": "4640027155220",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-TOB-2639001224931",
+      "gln": "4607081904867",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-TOB-ЦО-07324713",
+      "gln": "4640027155220",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-TOB-7713300192",
+      "gln": "4606038236235",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-TOB-7713301917",
+      "gln": "4606038030215",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-TOB-7713302702",
+      "gln": "4606038177385",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-TOB-7713301465",
+      "gln": "4606038303586",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-TOB-ЦО-07361212",
+      "gln": "4640027155220",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-TOB-7714318833",
+      "gln": "4606038030215",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-TOB-7714325674",
+      "gln": "4606038169434",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-TOB-ЦО-07467172",
+      "gln": "4640027155220",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-TOB-7714602492",
+      "gln": "4606038177385",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-TOB-7714603013",
+      "gln": "4606038236235",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-TOB-7714882131",
+      "gln": "4606038125737",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-TOB-ЦО-07532060",
+      "gln": "4640027155220",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-TOB-7715171599",
+      "gln": "4606038030215",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-TOB-7715173678",
+      "gln": "4606038236235",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-TOB-7715174026",
+      "gln": "4606038177385",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-TOB-7715174218",
+      "gln": "4606038303586",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-TOB-ЦО-07568020",
+      "gln": "4640027155220",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-TOB-7716153108",
+      "gln": "4606038030215",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-TOB-7716148569",
+      "gln": "4606038169434",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-TOB-ЦО-07679418",
+      "gln": "4640027155220",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-TOB-7716438126",
+      "gln": "4606038236235",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-TOB-7716438402",
+      "gln": "4606038177385",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-TOB-7716712137",
+      "gln": "4606038125737",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-TOB-7716714562",
+      "gln": "4606038267161",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-TOB-ЦО-07745170",
+      "gln": "4640027155220",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-TOB-7717016360",
+      "gln": "4606038030215",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-TOB-7717016569",
+      "gln": "4606038236235",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-TOB-7717017158",
+      "gln": "4606038177385",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-TOB-ЦО-07779750",
+      "gln": "4640027155220",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-TOB-7717293641",
+      "gln": "4606038267161",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-TOB-7718017576",
+      "gln": "4606038030215",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-TOB-7718017903",
+      "gln": "4606038169434",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-TOB-ЦО-07885956",
+      "gln": "4640027155220",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-TOB-7718307678",
+      "gln": "4606038236235",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-TOB-7718309013",
+      "gln": "4606038177385",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-TOB-ЦО-07913735",
+      "gln": "4640027155220",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-TOB-2010368/2",
+      "gln": "4610017440940",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-TOB-7718609569",
+      "gln": "4606038125737",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-TOB-7718620242",
+      "gln": "4606038267161",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-TOB-YB22252134",
+      "gln": "4607164991302",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-TOB-ЦО-07947270",
+      "gln": "4640027155220",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-TOB-7718920684",
+      "gln": "4606038236235",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-TOB-7718921751",
+      "gln": "4606038030215",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-TOB-ЦО-07946286",
+      "gln": "4630055299911",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-TOB-7718922832",
+      "gln": "4606038177385",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-TOB-YB22260495",
+      "gln": "4607164990022",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-TOB-7718921481",
+      "gln": "4606038303586",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-TOB-2011478/3",
+      "gln": "4610017440940",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-TOB-ЦО-08050804",
+      "gln": "4640027155220",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-DRI-2639001224889",
+      "gln": "4607081904867",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-DRI-2639001224892",
+      "gln": "4607081904867",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-DRI-7713301456",
+      "gln": "4606038303586",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-DRI-7713306078",
+      "gln": "4606038291920",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-DRI-7714317493",
+      "gln": "4606038177385",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-DRI-7714318830",
+      "gln": "4606038030215",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-DRI-7714325673",
+      "gln": "4606038169434",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-DRI-7714319315",
+      "gln": "4606038236235",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-DRI-7714882127",
+      "gln": "4606038125737",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-DRI-7714888779",
+      "gln": "4606038335365",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-DRI-7715172754",
+      "gln": "4606038291920",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-DRI-7715174216",
+      "gln": "4606038303586",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-DRI-7716152062",
+      "gln": "4606038177385",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-DRI-7716148568",
+      "gln": "4606038169434",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-DRI-7716150291",
+      "gln": "4606038236235",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-DRI-7716153104",
+      "gln": "4606038030215",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-DRI-7716712136",
+      "gln": "4606038125737",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-DRI-7716714561",
+      "gln": "4606038267161",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-DRI-7716709086",
+      "gln": "4606038335365",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-DRI-7716973813",
+      "gln": "4606038291920",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-DRI-7717293640",
+      "gln": "4606038267161",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-DRI-7718019031",
+      "gln": "4606038177385",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-DRI-7718017353",
+      "gln": "4606038236235",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-DRI-7718017575",
+      "gln": "4606038030215",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-DRI-7718017902",
+      "gln": "4606038169434",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-DRI-7718609567",
+      "gln": "4606038125737",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-DRI-7718620238",
+      "gln": "4606038267161",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-DRI-YB22256124",
+      "gln": "4607164991302",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-DRI-YB22256180P",
+      "gln": "4607164991302",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-DRI-7718601479",
+      "gln": "4606038335365",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-DRI-7718920381",
+      "gln": "4606038283468",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-DRI-YB22264518",
+      "gln": "4607164990022",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-DRI-YB22265187",
+      "gln": "4680328733673",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-DRI-7718919342",
+      "gln": "4606038291920",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-DRI-YB22263718P",
+      "gln": "4607164991302",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-DRI-YB22263793",
+      "gln": "4607164991302",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-DRI-YB22263886",
+      "gln": "4607164991302",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-DRI-2011333/0",
+      "gln": "4610017440940",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-DRI-7719206361",
+      "gln": "4606038267161",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-DRI-7719912367",
+      "gln": "4606038176883",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-DRI-7719916593",
+      "gln": "4606038177385",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-TOB-7711428608",
+      "gln": "4606038303586",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-TOB-7711723657",
+      "gln": "4606038125737",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-TOB-7711720529",
+      "gln": "4606038267161",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-TOB-2002192/0",
+      "gln": "4610017440940",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-TOB-7713002404",
+      "gln": "4606038125737",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-TOB-23000Y9003553",
+      "gln": "4607164991302",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-TOB-7713003711",
+      "gln": "4606038267161",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-TOB-YB22067837",
+      "gln": "4607164991302",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-TOB-ЦО-07324465",
+      "gln": "4630055299911",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-TOB-YB22071843",
+      "gln": "4607164990022",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-TOB-2003131/1",
+      "gln": "4610017440940",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-TOB-7713591587",
+      "gln": "4606038267161",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-TOB-2640002369193",
+      "gln": "4607081904867",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-TOB-ЦО-07499049",
+      "gln": "4640027155220",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-TOB-2004956/2",
+      "gln": "4610017440940",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-TOB-23000Y9017358",
+      "gln": "4607164991302",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-TOB-7714881123",
+      "gln": "4606038267161",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-TOB-YB22133608",
+      "gln": "4607164991302",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-TOB-ЦО-07531024",
+      "gln": "4630055299911",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-TOB-YB22140851",
+      "gln": "4607164990022",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-TOB-2005893/2",
+      "gln": "4610017440940",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-TOB-7715454539",
+      "gln": "4606038267161",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-TOB-ЦО-07710338",
+      "gln": "4640027155220",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-TOB-2007573/2",
+      "gln": "4610017440940",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-TOB-23000Y9031930",
+      "gln": "4607164991302",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-TOB-YB22198219",
+      "gln": "4607164991302",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-TOB-ЦО-07743523",
+      "gln": "4630055299911",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-TOB-YB22203314",
+      "gln": "4607164990022",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-TOB-7717016766",
+      "gln": "4606038303586",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-TOB-2008614/2",
+      "gln": "4610017440940",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-TOB-7719206362",
+      "gln": "4606038267161",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-TOB-7719917142",
+      "gln": "4606038030215",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-TOB-7719916562",
+      "gln": "4606038169434",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-TOB-ЦО-08083388",
+      "gln": "4640027155220",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-TOB-7720207525",
+      "gln": "4606038177385",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-TOB-7720207808",
+      "gln": "4606038236235",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-TOB-ЦО-08115260",
+      "gln": "4640027155220",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-DRI-7711091353",
+      "gln": "4606038335365",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-DRI-7711415498",
+      "gln": "4606038291920",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-DRI-7711428607",
+      "gln": "4606038303586",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-DRI-YB22025217P",
+      "gln": "4607164991302",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-DRI-7711431701",
+      "gln": "4606038283468",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-DRI-2000364/0",
+      "gln": "4610017440940",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-DRI-7711720525",
+      "gln": "4606038267161",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-DRI-2639000737480",
+      "gln": "4607081904867",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-DRI-2639000737487",
+      "gln": "4607081904867",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-DRI-7712425668",
+      "gln": "4606038176883",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-DRI-7712427844",
+      "gln": "4606038236235",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-DRI-7712429109",
+      "gln": "4606038177385",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-DRI-7712429050",
+      "gln": "4606038030215",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-DRI-7712437150",
+      "gln": "4606038335365",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-DRI-7713002401",
+      "gln": "4606038125737",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-DRI-7713003708",
+      "gln": "4606038267161",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-DRI-YB22067990",
+      "gln": "4607164991302",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-DRI-YB22068010P",
+      "gln": "4607164991302",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-DRI-7713016091",
+      "gln": "4606038335365",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-DRI-7713293696",
+      "gln": "4606038283468",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-DRI-YB22076212",
+      "gln": "4607164990022",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-DRI-YB22075335P",
+      "gln": "4607164991302",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-DRI-YB22075339",
+      "gln": "4607164991302",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-DRI-YB22075686",
+      "gln": "4607164991302",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-DRI-2003106/0",
+      "gln": "4610017440940",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-DRI-7713591586",
+      "gln": "4606038267161",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-DRI-2640002369157",
+      "gln": "4607081904867",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-DRI-7714311082",
+      "gln": "4606038176883",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-DRI-2640002839681",
+      "gln": "4607081904867",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-DRI-2640002839687",
+      "gln": "4607081904867",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-DRI-2004807/0",
+      "gln": "4610017440940",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-DRI-7714881121",
+      "gln": "4606038267161",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-DRI-YB22133031",
+      "gln": "4607164991302",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-DRI-YB22133132",
+      "gln": "4607164991302",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-DRI-YB22133217P",
+      "gln": "4607164991302",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-DRI-7715173929",
+      "gln": "4606038283468",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-DRI-YB22145018",
+      "gln": "4607164990022",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-DRI-YB22144418",
+      "gln": "4607164991302",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-DRI-YB22144662",
+      "gln": "4607164991302",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-DRI-YB22144665P",
+      "gln": "4607164991302",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-DRI-2005741/0",
+      "gln": "4610017440940",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-DRI-7715454537",
+      "gln": "4606038267161",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-DRI-2641003993279",
+      "gln": "4607081904867",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-DRI-7716150935",
+      "gln": "4606038176883",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-DRI-2641004476381",
+      "gln": "4607081904867",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-DRI-2007446/0",
+      "gln": "4610017440940",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-DRI-YB22198557",
+      "gln": "4607164991302",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-DRI-YB22198558P",
+      "gln": "4607164991302",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-DRI-7717015776",
+      "gln": "4606038283468",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-DRI-YB22205408",
+      "gln": "4607164990022",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-DRI-7717016764",
+      "gln": "4606038303586",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-DRI-YB22207576",
+      "gln": "4607164991302",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-DRI-YB22207899P",
+      "gln": "4607164991302",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-DRI-YB22205955",
+      "gln": "4680328733673",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-DRI-2008452/0",
+      "gln": "4610017440940",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-DRI-2642005644820",
+      "gln": "4607081904867",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-DRI-7718013762",
+      "gln": "4606038176883",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-DRI-2642006127166",
+      "gln": "4607081904867",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-DRI-2010234/0",
+      "gln": "4610017440940",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-DRI-7718921480",
+      "gln": "4606038303586",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-DRI-7719913897",
+      "gln": "4606038236235",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-DRI-7719916559",
+      "gln": "4606038169434",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-DRI-7719917139",
+      "gln": "4606038030215",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-TOB-627400327-4607070199984",
+      "gln": "4607070199984",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-DRI-УР-11278703",
+      "gln": "4630178870615",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-DRI-627400330-4607070199984",
+      "gln": "4607070199984",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-DRI-УР-11381868",
+      "gln": "4630178870615",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-DRI-628100427-4607070199984",
+      "gln": "4607070199984",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-DRI-УР-11483579",
+      "gln": "4630178870615",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-DRI-628800315-4607070199984",
+      "gln": "4607070199984",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-DRI-629500224-4607070199984",
+      "gln": "4607070199984",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    },
+    {
+      "st": "SNSD-DRI-УР-11698792",
+      "gln": "4630178870615",
+      "reason": "No independently matched OSM object or complete 5Post evidence"
+    }
+  ],
+  "v1_overlap": 0,
+  "v1_changed": [],
+  "v1_current_ledger_status": null,
+  "rows": [
+    {
+      "st": "SNSD-DRI-627400163-4607070199441",
+      "addr": "SNSD-Филиал ООО \"МЕТРО Кэш энд Керри\"-1012",
+      "old_lat": "55.7558",
+      "old_lon": "37.6173",
+      "new_lat": "56.95041",
+      "new_lon": "40.95420",
+      "trip": null,
+      "evidence": {
+        "kind": "metro_liquimoly",
+        "gln": "4607070199441",
+        "key": "153009ивановскаяобливановскийрнюжнеедигнатовостроение1",
+        "url": "https://liquimoly.ru/ajax/map_api.php",
+        "partner_id": "102",
+        "partner_address": "Россия, Иваново, Ивановская область, Ивановский район, южнее деревни Игнатово, строение 1",
+        "target_address": "153009, Ивановская обл., Ивановский р-н, южнее д. Игнатово, строение 1"
+      },
+      "address": "153009, Ивановская обл., Ивановский р-н, южнее д. Игнатово, строение 1",
+      "source": "https://supplier-support.metro-cc.ru/dannyepottsmetro/76000045136-Адреса-Торговых-Центров-МЕТРО",
+      "osm": "https://www.openstreetmap.org/?mlat=56.95041&mlon=40.95420"
+    },
+    {
+      "st": "SNSD-DRI-627400194-4607070198727",
+      "addr": "SNSD-ООО \"Метро Кэш энд Керри\"-1015",
+      "old_lat": "55.7558",
+      "old_lon": "37.6173",
+      "new_lat": "55.80088",
+      "new_lon": "37.59488",
+      "trip": null,
+      "evidence": {
+        "kind": "metro_liquimoly",
+        "gln": "4607070198727",
+        "key": "127018гмоскваулскладочнаяд1стр1",
+        "url": "https://liquimoly.ru/ajax/map_api.php",
+        "partner_id": "3929",
+        "partner_address": "Россия, Москва, улица Складочная, д.1, стр.1",
+        "target_address": "127018, г. Москва, ул. Складочная, д. 1, стр. 1"
+      },
+      "address": "127018, г. Москва, ул. Складочная, д. 1, стр. 1",
+      "source": "https://supplier-support.metro-cc.ru/dannyepottsmetro/76000045136-Адреса-Торговых-Центров-МЕТРО",
+      "osm": "https://www.openstreetmap.org/?mlat=55.80088&mlon=37.59488"
+    },
+    {
+      "st": "SNSD-DRI-627400223-4607070198567",
+      "addr": "SNSD-ООО \"МЕТРО Кэш энд Керри\"-1022",
+      "old_lat": "55.7558",
+      "old_lon": "37.6173",
+      "new_lat": "64.59548",
+      "new_lon": "40.69058",
+      "trip": null,
+      "evidence": {
+        "kind": "metro_liquimoly",
+        "gln": "4607070198567",
+        "key": "163045архангельскаяоблприморскийрнмоталажскоеталажскоешоссед22стр31",
+        "url": "https://liquimoly.ru/ajax/map_api.php",
+        "partner_id": "11029",
+        "partner_address": "Архангельск, Талажское шоссе Талажское шоссе 22, стр. 31",
+        "target_address": "163045, Архангельская обл., Приморский р-н, МО «Талажское», Талажское шоссе, д. 22 стр.31"
+      },
+      "address": "163045, Архангельская обл., Приморский р-н, МО «Талажское», Талажское шоссе, д. 22 стр.31",
+      "source": "https://supplier-support.metro-cc.ru/dannyepottsmetro/76000045136-Адреса-Торговых-Центров-МЕТРО",
+      "osm": "https://www.openstreetmap.org/?mlat=64.59548&mlon=40.69058"
+    },
+    {
+      "st": "SNSD-DRI-627400269-4607070198673",
+      "addr": "SNSD-ООО \"Метро Кэш энд Керри\"-1027",
+      "old_lat": "55.7558",
+      "old_lon": "37.6173",
+      "new_lat": "55.72247",
+      "new_lon": "37.67459",
+      "trip": null,
+      "evidence": {
+        "kind": "metro_liquimoly",
+        "gln": "4607070198673",
+        "key": "115088гмоскваул1аядубровскаяд13а1",
+        "url": "https://liquimoly.ru/ajax/map_api.php",
+        "partner_id": "11035",
+        "partner_address": "Москва г, Дубровская 1-я ул, д. 13А",
+        "target_address": "115088, г. Москва, ул. 1-ая Дубровская, д. 13А, 1"
+      },
+      "address": "115088, г. Москва, ул. 1-ая Дубровская, д. 13А, 1",
+      "source": "https://supplier-support.metro-cc.ru/dannyepottsmetro/76000045136-Адреса-Торговых-Центров-МЕТРО",
+      "osm": "https://www.openstreetmap.org/?mlat=55.72247&mlon=37.67459"
+    },
+    {
+      "st": "SNSD-DRI-627400310-4607070199830",
+      "addr": "SNSD-Филиал ООО \"Метро Кэш энд Керри\"-1037",
+      "old_lat": "55.7558",
+      "old_lon": "37.6173",
+      "new_lat": "51.67866",
+      "new_lon": "39.28430",
+      "trip": null,
+      "evidence": {
+        "kind": "metro_liquimoly",
+        "gln": "4607070199830",
+        "key": "394042гворонежулостужевад56",
+        "url": "https://liquimoly.ru/ajax/map_api.php",
+        "partner_id": "94",
+        "partner_address": "Россия, Воронежская область, Воронеж, ул. Остужева, д.56",
+        "target_address": "394042, г. Воронеж, ул. Остужева, д. 56"
+      },
+      "address": "394042, г. Воронеж, ул. Остужева, д. 56",
+      "source": "https://supplier-support.metro-cc.ru/dannyepottsmetro/76000045136-Адреса-Торговых-Центров-МЕТРО",
+      "osm": "https://www.openstreetmap.org/?mlat=51.67866&mlon=39.28430"
+    },
+    {
+      "st": "SNSD-DRI-627400342-4607070199977",
+      "addr": "SNSD-ООО \"МЕТРО Кэш энд Керри\"-1041",
+      "old_lat": "55.7558",
+      "old_lon": "37.6173",
+      "new_lat": "55.63049",
+      "new_lon": "37.62481",
+      "trip": null,
+      "evidence": {
+        "kind": "metro_liquimoly",
+        "gln": "4607070199977",
+        "key": "117545гмоскваулдорожнаяд1корп1",
+        "url": "https://liquimoly.ru/ajax/map_api.php",
+        "partner_id": "82",
+        "partner_address": "Россия, г. Москва, ул.Дорожная, д.1, стр.1",
+        "target_address": "117545, г. Москва, ул. Дорожная, д.1, корп.1"
+      },
+      "address": "117545, г. Москва, ул. Дорожная, д.1, корп.1",
+      "source": "https://supplier-support.metro-cc.ru/dannyepottsmetro/76000045136-Адреса-Торговых-Центров-МЕТРО",
+      "osm": "https://www.openstreetmap.org/?mlat=55.63049&mlon=37.62481"
+    },
+    {
+      "st": "SNSD-DRI-627400356-4607070199908",
+      "addr": "SNSD-Филиал ООО \"МЕТРО Кэш энд Керри\"-1044",
+      "old_lat": "55.7558",
+      "old_lon": "37.6173",
+      "new_lat": "55.81215",
+      "new_lon": "49.08198",
+      "trip": null,
+      "evidence": {
+        "kind": "metro_liquimoly",
+        "gln": "4607070199908",
+        "key": "420034респтатарстангказаньулмуллануравахитовад4",
+        "url": "https://liquimoly.ru/ajax/map_api.php",
+        "partner_id": "90",
+        "partner_address": "Россия, республика Татарстан,г. Казань, ул. Вахитова, д. 4",
+        "target_address": "420034, Респ. Татарстан,г. Казань, ул. Мулланура Вахитова, д. 4"
+      },
+      "address": "420034, Респ. Татарстан,г. Казань, ул. Мулланура Вахитова, д. 4",
+      "source": "https://supplier-support.metro-cc.ru/dannyepottsmetro/76000045136-Адреса-Торговых-Центров-МЕТРО",
+      "osm": "https://www.openstreetmap.org/?mlat=55.81215&mlon=49.08198"
+    },
+    {
+      "st": "SNSD-DRI-627400486-4607070198680",
+      "addr": "SNSD-ООО \"МЕТРО Кэш энд Керри\"-1051",
+      "old_lat": "55.7558",
+      "old_lon": "37.6173",
+      "new_lat": "55.57494",
+      "new_lon": "37.75492",
+      "trip": null,
+      "evidence": {
+        "kind": "metro_liquimoly",
+        "gln": "4607070198680",
+        "key": "142715московскаяоблленинскийгопоссовхозаимленинавлд8",
+        "url": "https://liquimoly.ru/ajax/map_api.php",
+        "partner_id": "13364",
+        "partner_address": "142715, Московская область, Ленинский район, с/п Совхоз имени Ленина, пос. совхоза им. Ленина, 8",
+        "target_address": "142715, Московская обл., Ленинский г.о., пос. совхоза им. Ленина, влд.8"
+      },
+      "address": "142715, Московская обл., Ленинский г.о., пос. совхоза им. Ленина, влд.8",
+      "source": "https://supplier-support.metro-cc.ru/dannyepottsmetro/76000045136-Адреса-Торговых-Центров-МЕТРО",
+      "osm": "https://www.openstreetmap.org/?mlat=55.57494&mlon=37.75492"
+    },
+    {
+      "st": "SNSD-DRI-628100182-4607070199441",
+      "addr": "SNSD-Филиал ООО \"МЕТРО Кэш энд Керри\"-1363",
+      "old_lat": "55.7558",
+      "old_lon": "37.6173",
+      "new_lat": "56.95041",
+      "new_lon": "40.95420",
+      "trip": null,
+      "evidence": {
+        "kind": "metro_liquimoly",
+        "gln": "4607070199441",
+        "key": "153009ивановскаяобливановскийрнюжнеедигнатовостроение1",
+        "url": "https://liquimoly.ru/ajax/map_api.php",
+        "partner_id": "102",
+        "partner_address": "Россия, Иваново, Ивановская область, Ивановский район, южнее деревни Игнатово, строение 1",
+        "target_address": "153009, Ивановская обл., Ивановский р-н, южнее д. Игнатово, строение 1"
+      },
+      "address": "153009, Ивановская обл., Ивановский р-н, южнее д. Игнатово, строение 1",
+      "source": "https://supplier-support.metro-cc.ru/dannyepottsmetro/76000045136-Адреса-Торговых-Центров-МЕТРО",
+      "osm": "https://www.openstreetmap.org/?mlat=56.95041&mlon=40.95420"
+    },
+    {
+      "st": "SNSD-DRI-628100312-4607070198567",
+      "addr": "SNSD-ООО \"МЕТРО Кэш энд Керри\"-1325",
+      "old_lat": "55.7558",
+      "old_lon": "37.6173",
+      "new_lat": "64.59548",
+      "new_lon": "40.69058",
+      "trip": null,
+      "evidence": {
+        "kind": "metro_liquimoly",
+        "gln": "4607070198567",
+        "key": "163045архангельскаяоблприморскийрнмоталажскоеталажскоешоссед22стр31",
+        "url": "https://liquimoly.ru/ajax/map_api.php",
+        "partner_id": "11029",
+        "partner_address": "Архангельск, Талажское шоссе Талажское шоссе 22, стр. 31",
+        "target_address": "163045, Архангельская обл., Приморский р-н, МО «Талажское», Талажское шоссе, д. 22 стр.31"
+      },
+      "address": "163045, Архангельская обл., Приморский р-н, МО «Талажское», Талажское шоссе, д. 22 стр.31",
+      "source": "https://supplier-support.metro-cc.ru/dannyepottsmetro/76000045136-Адреса-Торговых-Центров-МЕТРО",
+      "osm": "https://www.openstreetmap.org/?mlat=64.59548&mlon=40.69058"
+    },
+    {
+      "st": "SNSD-DRI-628100324-4607070198673",
+      "addr": "SNSD-ООО \"Метро Кэш энд Керри\"-1328",
+      "old_lat": "55.7558",
+      "old_lon": "37.6173",
+      "new_lat": "55.72247",
+      "new_lon": "37.67459",
+      "trip": null,
+      "evidence": {
+        "kind": "metro_liquimoly",
+        "gln": "4607070198673",
+        "key": "115088гмоскваул1аядубровскаяд13а1",
+        "url": "https://liquimoly.ru/ajax/map_api.php",
+        "partner_id": "11035",
+        "partner_address": "Москва г, Дубровская 1-я ул, д. 13А",
+        "target_address": "115088, г. Москва, ул. 1-ая Дубровская, д. 13А, 1"
+      },
+      "address": "115088, г. Москва, ул. 1-ая Дубровская, д. 13А, 1",
+      "source": "https://supplier-support.metro-cc.ru/dannyepottsmetro/76000045136-Адреса-Торговых-Центров-МЕТРО",
+      "osm": "https://www.openstreetmap.org/?mlat=55.72247&mlon=37.67459"
+    },
+    {
+      "st": "SNSD-DRI-628100355-4607070198680",
+      "addr": "SNSD-ООО \"МЕТРО Кэш энд Керри\"-1329",
+      "old_lat": "55.7558",
+      "old_lon": "37.6173",
+      "new_lat": "55.57494",
+      "new_lon": "37.75492",
+      "trip": null,
+      "evidence": {
+        "kind": "metro_liquimoly",
+        "gln": "4607070198680",
+        "key": "142715московскаяоблленинскийгопоссовхозаимленинавлд8",
+        "url": "https://liquimoly.ru/ajax/map_api.php",
+        "partner_id": "13364",
+        "partner_address": "142715, Московская область, Ленинский район, с/п Совхоз имени Ленина, пос. совхоза им. Ленина, 8",
+        "target_address": "142715, Московская обл., Ленинский г.о., пос. совхоза им. Ленина, влд.8"
+      },
+      "address": "142715, Московская обл., Ленинский г.о., пос. совхоза им. Ленина, влд.8",
+      "source": "https://supplier-support.metro-cc.ru/dannyepottsmetro/76000045136-Адреса-Торговых-Центров-МЕТРО",
+      "osm": "https://www.openstreetmap.org/?mlat=55.57494&mlon=37.75492"
+    },
+    {
+      "st": "SNSD-DRI-628100378-4607070198727",
+      "addr": "SNSD-ООО \"Метро Кэш энд Керри\"-1333",
+      "old_lat": "55.7558",
+      "old_lon": "37.6173",
+      "new_lat": "55.80088",
+      "new_lon": "37.59488",
+      "trip": null,
+      "evidence": {
+        "kind": "metro_liquimoly",
+        "gln": "4607070198727",
+        "key": "127018гмоскваулскладочнаяд1стр1",
+        "url": "https://liquimoly.ru/ajax/map_api.php",
+        "partner_id": "3929",
+        "partner_address": "Россия, Москва, улица Складочная, д.1, стр.1",
+        "target_address": "127018, г. Москва, ул. Складочная, д. 1, стр. 1"
+      },
+      "address": "127018, г. Москва, ул. Складочная, д. 1, стр. 1",
+      "source": "https://supplier-support.metro-cc.ru/dannyepottsmetro/76000045136-Адреса-Торговых-Центров-МЕТРО",
+      "osm": "https://www.openstreetmap.org/?mlat=55.80088&mlon=37.59488"
+    },
+    {
+      "st": "SNSD-DRI-628100460-4607070199830",
+      "addr": "SNSD-Филиал ООО \"Метро Кэш энд Керри\"-1344",
+      "old_lat": "55.7558",
+      "old_lon": "37.6173",
+      "new_lat": "51.67866",
+      "new_lon": "39.28430",
+      "trip": null,
+      "evidence": {
+        "kind": "metro_liquimoly",
+        "gln": "4607070199830",
+        "key": "394042гворонежулостужевад56",
+        "url": "https://liquimoly.ru/ajax/map_api.php",
+        "partner_id": "94",
+        "partner_address": "Россия, Воронежская область, Воронеж, ул. Остужева, д.56",
+        "target_address": "394042, г. Воронеж, ул. Остужева, д. 56"
+      },
+      "address": "394042, г. Воронеж, ул. Остужева, д. 56",
+      "source": "https://supplier-support.metro-cc.ru/dannyepottsmetro/76000045136-Адреса-Торговых-Центров-МЕТРО",
+      "osm": "https://www.openstreetmap.org/?mlat=51.67866&mlon=39.28430"
+    },
+    {
+      "st": "SNSD-DRI-628100499-4607070199977",
+      "addr": "SNSD-ООО \"МЕТРО Кэш энд Керри\"-1348",
+      "old_lat": "55.7558",
+      "old_lon": "37.6173",
+      "new_lat": "55.63049",
+      "new_lon": "37.62481",
+      "trip": null,
+      "evidence": {
+        "kind": "metro_liquimoly",
+        "gln": "4607070199977",
+        "key": "117545гмоскваулдорожнаяд1корп1",
+        "url": "https://liquimoly.ru/ajax/map_api.php",
+        "partner_id": "82",
+        "partner_address": "Россия, г. Москва, ул.Дорожная, д.1, стр.1",
+        "target_address": "117545, г. Москва, ул. Дорожная, д.1, корп.1"
+      },
+      "address": "117545, г. Москва, ул. Дорожная, д.1, корп.1",
+      "source": "https://supplier-support.metro-cc.ru/dannyepottsmetro/76000045136-Адреса-Торговых-Центров-МЕТРО",
+      "osm": "https://www.openstreetmap.org/?mlat=55.63049&mlon=37.62481"
+    },
+    {
+      "st": "SNSD-DRI-628100568-4607070199908",
+      "addr": "SNSD-Филиал ООО \"МЕТРО Кэш энд Керри\"-1349",
+      "old_lat": "55.7558",
+      "old_lon": "37.6173",
+      "new_lat": "55.81215",
+      "new_lon": "49.08198",
+      "trip": null,
+      "evidence": {
+        "kind": "metro_liquimoly",
+        "gln": "4607070199908",
+        "key": "420034респтатарстангказаньулмуллануравахитовад4",
+        "url": "https://liquimoly.ru/ajax/map_api.php",
+        "partner_id": "90",
+        "partner_address": "Россия, республика Татарстан,г. Казань, ул. Вахитова, д. 4",
+        "target_address": "420034, Респ. Татарстан,г. Казань, ул. Мулланура Вахитова, д. 4"
+      },
+      "address": "420034, Респ. Татарстан,г. Казань, ул. Мулланура Вахитова, д. 4",
+      "source": "https://supplier-support.metro-cc.ru/dannyepottsmetro/76000045136-Адреса-Торговых-Центров-МЕТРО",
+      "osm": "https://www.openstreetmap.org/?mlat=55.81215&mlon=49.08198"
+    },
+    {
+      "st": "SNSD-DRI-628800134-4607070199441",
+      "addr": "SNSD-Филиал ООО \"МЕТРО Кэш энд Керри\"-1556",
+      "old_lat": "55.7558",
+      "old_lon": "37.6173",
+      "new_lat": "56.95041",
+      "new_lon": "40.95420",
+      "trip": null,
+      "evidence": {
+        "kind": "metro_liquimoly",
+        "gln": "4607070199441",
+        "key": "153009ивановскаяобливановскийрнюжнеедигнатовостроение1",
+        "url": "https://liquimoly.ru/ajax/map_api.php",
+        "partner_id": "102",
+        "partner_address": "Россия, Иваново, Ивановская область, Ивановский район, южнее деревни Игнатово, строение 1",
+        "target_address": "153009, Ивановская обл., Ивановский р-н, южнее д. Игнатово, строение 1"
+      },
+      "address": "153009, Ивановская обл., Ивановский р-н, южнее д. Игнатово, строение 1",
+      "source": "https://supplier-support.metro-cc.ru/dannyepottsmetro/76000045136-Адреса-Торговых-Центров-МЕТРО",
+      "osm": "https://www.openstreetmap.org/?mlat=56.95041&mlon=40.95420"
+    },
+    {
+      "st": "SNSD-DRI-628800178-4607070198673",
+      "addr": "SNSD-ООО \"Метро Кэш энд Керри\"-1562",
+      "old_lat": "55.7558",
+      "old_lon": "37.6173",
+      "new_lat": "55.72247",
+      "new_lon": "37.67459",
+      "trip": null,
+      "evidence": {
+        "kind": "metro_liquimoly",
+        "gln": "4607070198673",
+        "key": "115088гмоскваул1аядубровскаяд13а1",
+        "url": "https://liquimoly.ru/ajax/map_api.php",
+        "partner_id": "11035",
+        "partner_address": "Москва г, Дубровская 1-я ул, д. 13А",
+        "target_address": "115088, г. Москва, ул. 1-ая Дубровская, д. 13А, 1"
+      },
+      "address": "115088, г. Москва, ул. 1-ая Дубровская, д. 13А, 1",
+      "source": "https://supplier-support.metro-cc.ru/dannyepottsmetro/76000045136-Адреса-Торговых-Центров-МЕТРО",
+      "osm": "https://www.openstreetmap.org/?mlat=55.72247&mlon=37.67459"
+    },
+    {
+      "st": "SNSD-DRI-628800247-4607070199830",
+      "addr": "SNSD-Филиал ООО \"Метро Кэш энд Керри\"-1604",
+      "old_lat": "55.7558",
+      "old_lon": "37.6173",
+      "new_lat": "51.67866",
+      "new_lon": "39.28430",
+      "trip": null,
+      "evidence": {
+        "kind": "metro_liquimoly",
+        "gln": "4607070199830",
+        "key": "394042гворонежулостужевад56",
+        "url": "https://liquimoly.ru/ajax/map_api.php",
+        "partner_id": "94",
+        "partner_address": "Россия, Воронежская область, Воронеж, ул. Остужева, д.56",
+        "target_address": "394042, г. Воронеж, ул. Остужева, д. 56"
+      },
+      "address": "394042, г. Воронеж, ул. Остужева, д. 56",
+      "source": "https://supplier-support.metro-cc.ru/dannyepottsmetro/76000045136-Адреса-Торговых-Центров-МЕТРО",
+      "osm": "https://www.openstreetmap.org/?mlat=51.67866&mlon=39.28430"
+    },
+    {
+      "st": "SNSD-DRI-628800261-4607070199908",
+      "addr": "SNSD-Филиал ООО \"МЕТРО Кэш энд Керри\"-1577",
+      "old_lat": "55.7558",
+      "old_lon": "37.6173",
+      "new_lat": "55.81215",
+      "new_lon": "49.08198",
+      "trip": null,
+      "evidence": {
+        "kind": "metro_liquimoly",
+        "gln": "4607070199908",
+        "key": "420034респтатарстангказаньулмуллануравахитовад4",
+        "url": "https://liquimoly.ru/ajax/map_api.php",
+        "partner_id": "90",
+        "partner_address": "Россия, республика Татарстан,г. Казань, ул. Вахитова, д. 4",
+        "target_address": "420034, Респ. Татарстан,г. Казань, ул. Мулланура Вахитова, д. 4"
+      },
+      "address": "420034, Респ. Татарстан,г. Казань, ул. Мулланура Вахитова, д. 4",
+      "source": "https://supplier-support.metro-cc.ru/dannyepottsmetro/76000045136-Адреса-Торговых-Центров-МЕТРО",
+      "osm": "https://www.openstreetmap.org/?mlat=55.81215&mlon=49.08198"
+    },
+    {
+      "st": "SNSD-DRI-628800262-4607070198680",
+      "addr": "SNSD-ООО \"МЕТРО Кэш энд Керри\"-1578",
+      "old_lat": "55.7558",
+      "old_lon": "37.6173",
+      "new_lat": "55.57494",
+      "new_lon": "37.75492",
+      "trip": null,
+      "evidence": {
+        "kind": "metro_liquimoly",
+        "gln": "4607070198680",
+        "key": "142715московскаяоблленинскийгопоссовхозаимленинавлд8",
+        "url": "https://liquimoly.ru/ajax/map_api.php",
+        "partner_id": "13364",
+        "partner_address": "142715, Московская область, Ленинский район, с/п Совхоз имени Ленина, пос. совхоза им. Ленина, 8",
+        "target_address": "142715, Московская обл., Ленинский г.о., пос. совхоза им. Ленина, влд.8"
+      },
+      "address": "142715, Московская обл., Ленинский г.о., пос. совхоза им. Ленина, влд.8",
+      "source": "https://supplier-support.metro-cc.ru/dannyepottsmetro/76000045136-Адреса-Торговых-Центров-МЕТРО",
+      "osm": "https://www.openstreetmap.org/?mlat=55.57494&mlon=37.75492"
+    },
+    {
+      "st": "SNSD-DRI-628800325-4607070198727",
+      "addr": "SNSD-ООО \"Метро Кэш энд Керри\"-1584",
+      "old_lat": "55.7558",
+      "old_lon": "37.6173",
+      "new_lat": "55.80088",
+      "new_lon": "37.59488",
+      "trip": null,
+      "evidence": {
+        "kind": "metro_liquimoly",
+        "gln": "4607070198727",
+        "key": "127018гмоскваулскладочнаяд1стр1",
+        "url": "https://liquimoly.ru/ajax/map_api.php",
+        "partner_id": "3929",
+        "partner_address": "Россия, Москва, улица Складочная, д.1, стр.1",
+        "target_address": "127018, г. Москва, ул. Складочная, д. 1, стр. 1"
+      },
+      "address": "127018, г. Москва, ул. Складочная, д. 1, стр. 1",
+      "source": "https://supplier-support.metro-cc.ru/dannyepottsmetro/76000045136-Адреса-Торговых-Центров-МЕТРО",
+      "osm": "https://www.openstreetmap.org/?mlat=55.80088&mlon=37.59488"
+    },
+    {
+      "st": "SNSD-DRI-628800348-4607070198567",
+      "addr": "SNSD-ООО \"МЕТРО Кэш энд Керри\"-1587",
+      "old_lat": "55.7558",
+      "old_lon": "37.6173",
+      "new_lat": "64.59548",
+      "new_lon": "40.69058",
+      "trip": null,
+      "evidence": {
+        "kind": "metro_liquimoly",
+        "gln": "4607070198567",
+        "key": "163045архангельскаяоблприморскийрнмоталажскоеталажскоешоссед22стр31",
+        "url": "https://liquimoly.ru/ajax/map_api.php",
+        "partner_id": "11029",
+        "partner_address": "Архангельск, Талажское шоссе Талажское шоссе 22, стр. 31",
+        "target_address": "163045, Архангельская обл., Приморский р-н, МО «Талажское», Талажское шоссе, д. 22 стр.31"
+      },
+      "address": "163045, Архангельская обл., Приморский р-н, МО «Талажское», Талажское шоссе, д. 22 стр.31",
+      "source": "https://supplier-support.metro-cc.ru/dannyepottsmetro/76000045136-Адреса-Торговых-Центров-МЕТРО",
+      "osm": "https://www.openstreetmap.org/?mlat=64.59548&mlon=40.69058"
+    },
+    {
+      "st": "SNSD-DRI-629500111-4607070199441",
+      "addr": "SNSD-Филиал ООО \"МЕТРО Кэш энд Керри\"-1919",
+      "old_lat": "55.7558",
+      "old_lon": "37.6173",
+      "new_lat": "56.95041",
+      "new_lon": "40.95420",
+      "trip": null,
+      "evidence": {
+        "kind": "metro_liquimoly",
+        "gln": "4607070199441",
+        "key": "153009ивановскаяобливановскийрнюжнеедигнатовостроение1",
+        "url": "https://liquimoly.ru/ajax/map_api.php",
+        "partner_id": "102",
+        "partner_address": "Россия, Иваново, Ивановская область, Ивановский район, южнее деревни Игнатово, строение 1",
+        "target_address": "153009, Ивановская обл., Ивановский р-н, южнее д. Игнатово, строение 1"
+      },
+      "address": "153009, Ивановская обл., Ивановский р-н, южнее д. Игнатово, строение 1",
+      "source": "https://supplier-support.metro-cc.ru/dannyepottsmetro/76000045136-Адреса-Торговых-Центров-МЕТРО",
+      "osm": "https://www.openstreetmap.org/?mlat=56.95041&mlon=40.95420"
+    },
+    {
+      "st": "SNSD-DRI-629500160-4607070198673",
+      "addr": "SNSD-ООО \"Метро Кэш энд Керри\"-1850",
+      "old_lat": "55.7558",
+      "old_lon": "37.6173",
+      "new_lat": "55.72247",
+      "new_lon": "37.67459",
+      "trip": null,
+      "evidence": {
+        "kind": "metro_liquimoly",
+        "gln": "4607070198673",
+        "key": "115088гмоскваул1аядубровскаяд13а1",
+        "url": "https://liquimoly.ru/ajax/map_api.php",
+        "partner_id": "11035",
+        "partner_address": "Москва г, Дубровская 1-я ул, д. 13А",
+        "target_address": "115088, г. Москва, ул. 1-ая Дубровская, д. 13А, 1"
+      },
+      "address": "115088, г. Москва, ул. 1-ая Дубровская, д. 13А, 1",
+      "source": "https://supplier-support.metro-cc.ru/dannyepottsmetro/76000045136-Адреса-Торговых-Центров-МЕТРО",
+      "osm": "https://www.openstreetmap.org/?mlat=55.72247&mlon=37.67459"
+    },
+    {
+      "st": "SNSD-DRI-629500198-4607070198727",
+      "addr": "SNSD-ООО \"Метро Кэш энд Керри\"-1858",
+      "old_lat": "55.7558",
+      "old_lon": "37.6173",
+      "new_lat": "55.80088",
+      "new_lon": "37.59488",
+      "trip": null,
+      "evidence": {
+        "kind": "metro_liquimoly",
+        "gln": "4607070198727",
+        "key": "127018гмоскваулскладочнаяд1стр1",
+        "url": "https://liquimoly.ru/ajax/map_api.php",
+        "partner_id": "3929",
+        "partner_address": "Россия, Москва, улица Складочная, д.1, стр.1",
+        "target_address": "127018, г. Москва, ул. Складочная, д. 1, стр. 1"
+      },
+      "address": "127018, г. Москва, ул. Складочная, д. 1, стр. 1",
+      "source": "https://supplier-support.metro-cc.ru/dannyepottsmetro/76000045136-Адреса-Торговых-Центров-МЕТРО",
+      "osm": "https://www.openstreetmap.org/?mlat=55.80088&mlon=37.59488"
+    },
+    {
+      "st": "SNSD-DRI-629500202-4607070198680",
+      "addr": "SNSD-ООО \"МЕТРО Кэш энд Керри\"-1862",
+      "old_lat": "55.7558",
+      "old_lon": "37.6173",
+      "new_lat": "55.57494",
+      "new_lon": "37.75492",
+      "trip": null,
+      "evidence": {
+        "kind": "metro_liquimoly",
+        "gln": "4607070198680",
+        "key": "142715московскаяоблленинскийгопоссовхозаимленинавлд8",
+        "url": "https://liquimoly.ru/ajax/map_api.php",
+        "partner_id": "13364",
+        "partner_address": "142715, Московская область, Ленинский район, с/п Совхоз имени Ленина, пос. совхоза им. Ленина, 8",
+        "target_address": "142715, Московская обл., Ленинский г.о., пос. совхоза им. Ленина, влд.8"
+      },
+      "address": "142715, Московская обл., Ленинский г.о., пос. совхоза им. Ленина, влд.8",
+      "source": "https://supplier-support.metro-cc.ru/dannyepottsmetro/76000045136-Адреса-Торговых-Центров-МЕТРО",
+      "osm": "https://www.openstreetmap.org/?mlat=55.57494&mlon=37.75492"
+    },
+    {
+      "st": "SNSD-DRI-629500226-4607070199908",
+      "addr": "SNSD-Филиал ООО \"МЕТРО Кэш энд Керри\"-1868",
+      "old_lat": "55.7558",
+      "old_lon": "37.6173",
+      "new_lat": "55.81215",
+      "new_lon": "49.08198",
+      "trip": null,
+      "evidence": {
+        "kind": "metro_liquimoly",
+        "gln": "4607070199908",
+        "key": "420034респтатарстангказаньулмуллануравахитовад4",
+        "url": "https://liquimoly.ru/ajax/map_api.php",
+        "partner_id": "90",
+        "partner_address": "Россия, республика Татарстан,г. Казань, ул. Вахитова, д. 4",
+        "target_address": "420034, Респ. Татарстан,г. Казань, ул. Мулланура Вахитова, д. 4"
+      },
+      "address": "420034, Респ. Татарстан,г. Казань, ул. Мулланура Вахитова, д. 4",
+      "source": "https://supplier-support.metro-cc.ru/dannyepottsmetro/76000045136-Адреса-Торговых-Центров-МЕТРО",
+      "osm": "https://www.openstreetmap.org/?mlat=55.81215&mlon=49.08198"
+    },
+    {
+      "st": "SNSD-DRI-629500232-4607070199977",
+      "addr": "SNSD-ООО \"МЕТРО Кэш энд Керри\"-1871",
+      "old_lat": "55.7558",
+      "old_lon": "37.6173",
+      "new_lat": "55.63049",
+      "new_lon": "37.62481",
+      "trip": null,
+      "evidence": {
+        "kind": "metro_liquimoly",
+        "gln": "4607070199977",
+        "key": "117545гмоскваулдорожнаяд1корп1",
+        "url": "https://liquimoly.ru/ajax/map_api.php",
+        "partner_id": "82",
+        "partner_address": "Россия, г. Москва, ул.Дорожная, д.1, стр.1",
+        "target_address": "117545, г. Москва, ул. Дорожная, д.1, корп.1"
+      },
+      "address": "117545, г. Москва, ул. Дорожная, д.1, корп.1",
+      "source": "https://supplier-support.metro-cc.ru/dannyepottsmetro/76000045136-Адреса-Торговых-Центров-МЕТРО",
+      "osm": "https://www.openstreetmap.org/?mlat=55.63049&mlon=37.62481"
+    },
+    {
+      "st": "SNSD-DRI-629500284-4607070199830",
+      "addr": "SNSD-Филиал ООО \"Метро Кэш энд Керри\"-1874",
+      "old_lat": "55.7558",
+      "old_lon": "37.6173",
+      "new_lat": "51.67866",
+      "new_lon": "39.28430",
+      "trip": null,
+      "evidence": {
+        "kind": "metro_liquimoly",
+        "gln": "4607070199830",
+        "key": "394042гворонежулостужевад56",
+        "url": "https://liquimoly.ru/ajax/map_api.php",
+        "partner_id": "94",
+        "partner_address": "Россия, Воронежская область, Воронеж, ул. Остужева, д.56",
+        "target_address": "394042, г. Воронеж, ул. Остужева, д. 56"
+      },
+      "address": "394042, г. Воронеж, ул. Остужева, д. 56",
+      "source": "https://supplier-support.metro-cc.ru/dannyepottsmetro/76000045136-Адреса-Торговых-Центров-МЕТРО",
+      "osm": "https://www.openstreetmap.org/?mlat=51.67866&mlon=39.28430"
+    },
+    {
+      "st": "SNSD-DRI-YB22029593",
+      "addr": "SNSD-АО Тандер РЦ-837",
+      "old_lat": "55.7558",
+      "old_lon": "37.6173",
+      "new_lat": "51.6242666",
+      "new_lon": "39.3384588",
+      "trip": null,
+      "evidence": {
+        "kind": "osm_object",
+        "url": "https://www.openstreetmap.org/way/291149769"
+      },
+      "address": "396311,Воронежская обл,Новоусманский р-н,Нечаевка с,Виноградная ул,90а",
+      "source": "",
+      "osm": "https://www.openstreetmap.org/way/291149769"
+    },
+    {
+      "st": "SNSD-DRI-YB22029600",
+      "addr": "SNSD-АО Тандер РЦ-838",
+      "old_lat": "55.7558",
+      "old_lon": "37.6173",
+      "new_lat": "51.6242666",
+      "new_lon": "39.3384588",
+      "trip": null,
+      "evidence": {
+        "kind": "osm_object",
+        "url": "https://www.openstreetmap.org/way/291149769"
+      },
+      "address": "396311,Воронежская обл,Новоусманский р-н,Нечаевка с,Виноградная ул,90а",
+      "source": "",
+      "osm": "https://www.openstreetmap.org/way/291149769"
+    },
+    {
+      "st": "SNSD-DRI-YB22084880",
+      "addr": "SNSD-АО Тандер РЦ-1130",
+      "old_lat": "55.7558",
+      "old_lon": "37.6173",
+      "new_lat": "51.6242666",
+      "new_lon": "39.3384588",
+      "trip": null,
+      "evidence": {
+        "kind": "osm_object",
+        "url": "https://www.openstreetmap.org/way/291149769"
+      },
+      "address": "396311,Воронежская обл,Новоусманский р-н,Нечаевка с,Виноградная ул,90а",
+      "source": "",
+      "osm": "https://www.openstreetmap.org/way/291149769"
+    },
+    {
+      "st": "SNSD-DRI-YB22154064",
+      "addr": "SNSD-АО Тандер РЦ-1428",
+      "old_lat": "55.7558",
+      "old_lon": "37.6173",
+      "new_lat": "51.6242666",
+      "new_lon": "39.3384588",
+      "trip": null,
+      "evidence": {
+        "kind": "osm_object",
+        "url": "https://www.openstreetmap.org/way/291149769"
+      },
+      "address": "396311,Воронежская обл,Новоусманский р-н,Нечаевка с,Виноградная ул,90а",
+      "source": "",
+      "osm": "https://www.openstreetmap.org/way/291149769"
+    },
+    {
+      "st": "SNSD-DRI-YB22154081",
+      "addr": "SNSD-АО Тандер РЦ-1429",
+      "old_lat": "55.7558",
+      "old_lon": "37.6173",
+      "new_lat": "51.6242666",
+      "new_lon": "39.3384588",
+      "trip": null,
+      "evidence": {
+        "kind": "osm_object",
+        "url": "https://www.openstreetmap.org/way/291149769"
+      },
+      "address": "396311,Воронежская обл,Новоусманский р-н,Нечаевка с,Виноградная ул,90а",
+      "source": "",
+      "osm": "https://www.openstreetmap.org/way/291149769"
+    },
+    {
+      "st": "SNSD-DRI-YB22212630",
+      "addr": "SNSD-АО Тандер РЦ-1720",
+      "old_lat": "55.7558",
+      "old_lon": "37.6173",
+      "new_lat": "51.6242666",
+      "new_lon": "39.3384588",
+      "trip": null,
+      "evidence": {
+        "kind": "osm_object",
+        "url": "https://www.openstreetmap.org/way/291149769"
+      },
+      "address": "396311,Воронежская обл,Новоусманский р-н,Нечаевка с,Виноградная ул,90а",
+      "source": "",
+      "osm": "https://www.openstreetmap.org/way/291149769"
+    },
+    {
+      "st": "SNSD-DRI-YB22269739",
+      "addr": "SNSD-АО Тандер РЦ-1963",
+      "old_lat": "55.7558",
+      "old_lon": "37.6173",
+      "new_lat": "51.6242666",
+      "new_lon": "39.3384588",
+      "trip": null,
+      "evidence": {
+        "kind": "osm_object",
+        "url": "https://www.openstreetmap.org/way/291149769"
+      },
+      "address": "396311,Воронежская обл,Новоусманский р-н,Нечаевка с,Виноградная ул,90а",
+      "source": "",
+      "osm": "https://www.openstreetmap.org/way/291149769"
+    },
+    {
+      "st": "SNSD-DRI-YB22269855",
+      "addr": "SNSD-АО Тандер РЦ-1964",
+      "old_lat": "55.7558",
+      "old_lon": "37.6173",
+      "new_lat": "51.6242666",
+      "new_lon": "39.3384588",
+      "trip": null,
+      "evidence": {
+        "kind": "osm_object",
+        "url": "https://www.openstreetmap.org/way/291149769"
+      },
+      "address": "396311,Воронежская обл,Новоусманский р-н,Нечаевка с,Виноградная ул,90а",
+      "source": "",
+      "osm": "https://www.openstreetmap.org/way/291149769"
+    },
+    {
+      "st": "SNSD-DRI-ZPO-042181",
+      "addr": "SNSD-ООО \"Оазиc\" ИНН 0274192135 КПП 743045001-762",
+      "old_lat": "55.7558",
+      "old_lon": "37.6173",
+      "new_lat": "55.0103874",
+      "new_lon": "61.4827937",
+      "trip": null,
+      "evidence": {
+        "kind": "osm_object",
+        "url": "https://www.openstreetmap.org/way/340252752"
+      },
+      "address": " 456658,Челябинская обл.,г.Копейск,ул.Логопарковая,д.1,нежилое здание,назначение:нежилое,литера А,эт",
+      "source": "",
+      "osm": "https://www.openstreetmap.org/way/340252752"
+    },
+    {
+      "st": "SNSD-DRI-ZPO-042182",
+      "addr": "SNSD-ООО \"Оазиc\" ИНН 0274192135 КПП 743045001-776",
+      "old_lat": "55.7558",
+      "old_lon": "37.6173",
+      "new_lat": "55.0103874",
+      "new_lon": "61.4827937",
+      "trip": null,
+      "evidence": {
+        "kind": "osm_object",
+        "url": "https://www.openstreetmap.org/way/340252752"
+      },
+      "address": " 456658,Челябинская обл.,г.Копейск,ул.Логопарковая,д.1,нежилое здание,назначение:нежилое,литера А,эт",
+      "source": "",
+      "osm": "https://www.openstreetmap.org/way/340252752"
+    },
+    {
+      "st": "SNSD-DRI-ZPO-043589",
+      "addr": "SNSD-ООО \"Оазиc\" ИНН 0274192135 КПП 743045001-912",
+      "old_lat": "55.7558",
+      "old_lon": "37.6173",
+      "new_lat": "55.0103874",
+      "new_lon": "61.4827937",
+      "trip": null,
+      "evidence": {
+        "kind": "osm_object",
+        "url": "https://www.openstreetmap.org/way/340252752"
+      },
+      "address": " 456658,Челябинская обл.,г.Копейск,ул.Логопарковая,д.1,нежилое здание,назначение:нежилое,литера А,эт",
+      "source": "",
+      "osm": "https://www.openstreetmap.org/way/340252752"
+    },
+    {
+      "st": "SNSD-DRI-ZPO-043591",
+      "addr": "SNSD-ООО \"Оазиc\" ИНН 0274192135 КПП 743045001-920",
+      "old_lat": "55.7558",
+      "old_lon": "37.6173",
+      "new_lat": "55.0103874",
+      "new_lon": "61.4827937",
+      "trip": null,
+      "evidence": {
+        "kind": "osm_object",
+        "url": "https://www.openstreetmap.org/way/340252752"
+      },
+      "address": " 456658,Челябинская обл.,г.Копейск,ул.Логопарковая,д.1,нежилое здание,назначение:нежилое,литера А,эт",
+      "source": "",
+      "osm": "https://www.openstreetmap.org/way/340252752"
+    },
+    {
+      "st": "SNSD-DRI-ZPO-043592",
+      "addr": "SNSD-ООО \"Оазиc\" ИНН 0274192135 КПП 743045001-927",
+      "old_lat": "55.7558",
+      "old_lon": "37.6173",
+      "new_lat": "55.0103874",
+      "new_lon": "61.4827937",
+      "trip": null,
+      "evidence": {
+        "kind": "osm_object",
+        "url": "https://www.openstreetmap.org/way/340252752"
+      },
+      "address": " 456658,Челябинская обл.,г.Копейск,ул.Логопарковая,д.1,нежилое здание,назначение:нежилое,литера А,эт",
+      "source": "",
+      "osm": "https://www.openstreetmap.org/way/340252752"
+    },
+    {
+      "st": "SNSD-DRI-ZPO-043593",
+      "addr": "SNSD-ООО \"Оазиc\" ИНН 0274192135 КПП 743045001-946",
+      "old_lat": "55.7558",
+      "old_lon": "37.6173",
+      "new_lat": "55.0103874",
+      "new_lon": "61.4827937",
+      "trip": null,
+      "evidence": {
+        "kind": "osm_object",
+        "url": "https://www.openstreetmap.org/way/340252752"
+      },
+      "address": " 456658,Челябинская обл.,г.Копейск,ул.Логопарковая,д.1,нежилое здание,назначение:нежилое,литера А,эт",
+      "source": "",
+      "osm": "https://www.openstreetmap.org/way/340252752"
+    },
+    {
+      "st": "SNSD-DRI-ZPO-043594",
+      "addr": "SNSD-ООО \"Оазиc\" ИНН 0274192135 КПП 743045001-954",
+      "old_lat": "55.7558",
+      "old_lon": "37.6173",
+      "new_lat": "55.0103874",
+      "new_lon": "61.4827937",
+      "trip": null,
+      "evidence": {
+        "kind": "osm_object",
+        "url": "https://www.openstreetmap.org/way/340252752"
+      },
+      "address": " 456658,Челябинская обл.,г.Копейск,ул.Логопарковая,д.1,нежилое здание,назначение:нежилое,литера А,эт",
+      "source": "",
+      "osm": "https://www.openstreetmap.org/way/340252752"
+    },
+    {
+      "st": "SNSD-DRI-ZPO-045036",
+      "addr": "SNSD-ООО \"Оазиc\" ИНН 0274192135 КПП 743045001-1212",
+      "old_lat": "55.7558",
+      "old_lon": "37.6173",
+      "new_lat": "55.0103874",
+      "new_lon": "61.4827937",
+      "trip": null,
+      "evidence": {
+        "kind": "osm_object",
+        "url": "https://www.openstreetmap.org/way/340252752"
+      },
+      "address": " 456658,Челябинская обл.,г.Копейск,ул.Логопарковая,д.1,нежилое здание,назначение:нежилое,литера А,эт",
+      "source": "",
+      "osm": "https://www.openstreetmap.org/way/340252752"
+    },
+    {
+      "st": "SNSD-DRI-ZPO-045038",
+      "addr": "SNSD-ООО \"Оазиc\" ИНН 0274192135 КПП 743045001-1254",
+      "old_lat": "55.7558",
+      "old_lon": "37.6173",
+      "new_lat": "55.0103874",
+      "new_lon": "61.4827937",
+      "trip": null,
+      "evidence": {
+        "kind": "osm_object",
+        "url": "https://www.openstreetmap.org/way/340252752"
+      },
+      "address": " 456658,Челябинская обл.,г.Копейск,ул.Логопарковая,д.1,нежилое здание,назначение:нежилое,литера А,эт",
+      "source": "",
+      "osm": "https://www.openstreetmap.org/way/340252752"
+    },
+    {
+      "st": "SNSD-DRI-ZPO-045040",
+      "addr": "SNSD-ООО \"Оазиc\" ИНН 0274192135 КПП 743045001-1275",
+      "old_lat": "55.7558",
+      "old_lon": "37.6173",
+      "new_lat": "55.0103874",
+      "new_lon": "61.4827937",
+      "trip": null,
+      "evidence": {
+        "kind": "osm_object",
+        "url": "https://www.openstreetmap.org/way/340252752"
+      },
+      "address": " 456658,Челябинская обл.,г.Копейск,ул.Логопарковая,д.1,нежилое здание,назначение:нежилое,литера А,эт",
+      "source": "",
+      "osm": "https://www.openstreetmap.org/way/340252752"
+    },
+    {
+      "st": "SNSD-DRI-ZPO-045041",
+      "addr": "SNSD-ООО \"Оазиc\" ИНН 0274192135 КПП 743045001-1286",
+      "old_lat": "55.7558",
+      "old_lon": "37.6173",
+      "new_lat": "55.0103874",
+      "new_lon": "61.4827937",
+      "trip": null,
+      "evidence": {
+        "kind": "osm_object",
+        "url": "https://www.openstreetmap.org/way/340252752"
+      },
+      "address": " 456658,Челябинская обл.,г.Копейск,ул.Логопарковая,д.1,нежилое здание,назначение:нежилое,литера А,эт",
+      "source": "",
+      "osm": "https://www.openstreetmap.org/way/340252752"
+    },
+    {
+      "st": "SNSD-DRI-ZPO-045042",
+      "addr": "SNSD-ООО \"Оазиc\" ИНН 0274192135 КПП 743045001-1294",
+      "old_lat": "55.7558",
+      "old_lon": "37.6173",
+      "new_lat": "55.0103874",
+      "new_lon": "61.4827937",
+      "trip": null,
+      "evidence": {
+        "kind": "osm_object",
+        "url": "https://www.openstreetmap.org/way/340252752"
+      },
+      "address": " 456658,Челябинская обл.,г.Копейск,ул.Логопарковая,д.1,нежилое здание,назначение:нежилое,литера А,эт",
+      "source": "",
+      "osm": "https://www.openstreetmap.org/way/340252752"
+    },
+    {
+      "st": "SNSD-DRI-ZPO-046599",
+      "addr": "SNSD-ООО \"Оазиc\" ИНН 0274192135 КПП 743045001-1597",
+      "old_lat": "55.7558",
+      "old_lon": "37.6173",
+      "new_lat": "55.0103874",
+      "new_lon": "61.4827937",
+      "trip": null,
+      "evidence": {
+        "kind": "osm_object",
+        "url": "https://www.openstreetmap.org/way/340252752"
+      },
+      "address": " 456658,Челябинская обл.,г.Копейск,ул.Логопарковая,д.1,нежилое здание,назначение:нежилое,литера А,эт",
+      "source": "",
+      "osm": "https://www.openstreetmap.org/way/340252752"
+    },
+    {
+      "st": "SNSD-DRI-ZPO-046600",
+      "addr": "SNSD-ООО \"Оазиc\" ИНН 0274192135 КПП 743045001-1640",
+      "old_lat": "55.7558",
+      "old_lon": "37.6173",
+      "new_lat": "55.0103874",
+      "new_lon": "61.4827937",
+      "trip": null,
+      "evidence": {
+        "kind": "osm_object",
+        "url": "https://www.openstreetmap.org/way/340252752"
+      },
+      "address": " 456658,Челябинская обл.,г.Копейск,ул.Логопарковая,д.1,нежилое здание,назначение:нежилое,литера А,эт",
+      "source": "",
+      "osm": "https://www.openstreetmap.org/way/340252752"
+    },
+    {
+      "st": "SNSD-DRI-ZPO-046601",
+      "addr": "SNSD-ООО \"Оазиc\" ИНН 0274192135 КПП 743045001-1646",
+      "old_lat": "55.7558",
+      "old_lon": "37.6173",
+      "new_lat": "55.0103874",
+      "new_lon": "61.4827937",
+      "trip": null,
+      "evidence": {
+        "kind": "osm_object",
+        "url": "https://www.openstreetmap.org/way/340252752"
+      },
+      "address": " 456658,Челябинская обл.,г.Копейск,ул.Логопарковая,д.1,нежилое здание,назначение:нежилое,литера А,эт",
+      "source": "",
+      "osm": "https://www.openstreetmap.org/way/340252752"
+    },
+    {
+      "st": "SNSD-DRI-ZPO-046603",
+      "addr": "SNSD-ООО \"Оазиc\" ИНН 0274192135 КПП 743045001-1664",
+      "old_lat": "55.7558",
+      "old_lon": "37.6173",
+      "new_lat": "55.0103874",
+      "new_lon": "61.4827937",
+      "trip": null,
+      "evidence": {
+        "kind": "osm_object",
+        "url": "https://www.openstreetmap.org/way/340252752"
+      },
+      "address": " 456658,Челябинская обл.,г.Копейск,ул.Логопарковая,д.1,нежилое здание,назначение:нежилое,литера А,эт",
+      "source": "",
+      "osm": "https://www.openstreetmap.org/way/340252752"
+    },
+    {
+      "st": "SNSD-DRI-ZPO-046604",
+      "addr": "SNSD-ООО \"Оазиc\" ИНН 0274192135 КПП 743045001-1689",
+      "old_lat": "55.7558",
+      "old_lon": "37.6173",
+      "new_lat": "55.0103874",
+      "new_lon": "61.4827937",
+      "trip": null,
+      "evidence": {
+        "kind": "osm_object",
+        "url": "https://www.openstreetmap.org/way/340252752"
+      },
+      "address": " 456658,Челябинская обл.,г.Копейск,ул.Логопарковая,д.1,нежилое здание,назначение:нежилое,литера А,эт",
+      "source": "",
+      "osm": "https://www.openstreetmap.org/way/340252752"
+    },
+    {
+      "st": "SNSD-DRI-ZPO-047999",
+      "addr": "SNSD-ООО \"Оазиc\" ИНН 0274192135 КПП 743045001-1946",
+      "old_lat": "55.7558",
+      "old_lon": "37.6173",
+      "new_lat": "55.0103874",
+      "new_lon": "61.4827937",
+      "trip": null,
+      "evidence": {
+        "kind": "osm_object",
+        "url": "https://www.openstreetmap.org/way/340252752"
+      },
+      "address": " 456658,Челябинская обл.,г.Копейск,ул.Логопарковая,д.1,нежилое здание,назначение:нежилое,литера А,эт",
+      "source": "",
+      "osm": "https://www.openstreetmap.org/way/340252752"
+    },
+    {
+      "st": "SNSD-DRI-ZPO-048000",
+      "addr": "SNSD-ООО \"Оазиc\" ИНН 0274192135 КПП 743045001-1979",
+      "old_lat": "55.7558",
+      "old_lon": "37.6173",
+      "new_lat": "55.0103874",
+      "new_lon": "61.4827937",
+      "trip": null,
+      "evidence": {
+        "kind": "osm_object",
+        "url": "https://www.openstreetmap.org/way/340252752"
+      },
+      "address": " 456658,Челябинская обл.,г.Копейск,ул.Логопарковая,д.1,нежилое здание,назначение:нежилое,литера А,эт",
+      "source": "",
+      "osm": "https://www.openstreetmap.org/way/340252752"
+    },
+    {
+      "st": "SNSD-TOB-627400161-4607070199441",
+      "addr": "SNSD-Филиал ООО \"МЕТРО Кэш энд Керри\"-150",
+      "old_lat": "55.7558",
+      "old_lon": "37.6173",
+      "new_lat": "56.95041",
+      "new_lon": "40.95420",
+      "trip": null,
+      "evidence": {
+        "kind": "metro_liquimoly",
+        "gln": "4607070199441",
+        "key": "153009ивановскаяобливановскийрнюжнеедигнатовостроение1",
+        "url": "https://liquimoly.ru/ajax/map_api.php",
+        "partner_id": "102",
+        "partner_address": "Россия, Иваново, Ивановская область, Ивановский район, южнее деревни Игнатово, строение 1",
+        "target_address": "153009, Ивановская обл., Ивановский р-н, южнее д. Игнатово, строение 1"
+      },
+      "address": "153009, Ивановская обл., Ивановский р-н, южнее д. Игнатово, строение 1",
+      "source": "https://supplier-support.metro-cc.ru/dannyepottsmetro/76000045136-Адреса-Торговых-Центров-МЕТРО",
+      "osm": "https://www.openstreetmap.org/?mlat=56.95041&mlon=40.95420"
+    },
+    {
+      "st": "SNSD-TOB-627400225-4607070198567",
+      "addr": "SNSD-ООО \"МЕТРО Кэш энд Керри\"-160",
+      "old_lat": "55.7558",
+      "old_lon": "37.6173",
+      "new_lat": "64.59548",
+      "new_lon": "40.69058",
+      "trip": null,
+      "evidence": {
+        "kind": "metro_liquimoly",
+        "gln": "4607070198567",
+        "key": "163045архангельскаяоблприморскийрнмоталажскоеталажскоешоссед22стр31",
+        "url": "https://liquimoly.ru/ajax/map_api.php",
+        "partner_id": "11029",
+        "partner_address": "Архангельск, Талажское шоссе Талажское шоссе 22, стр. 31",
+        "target_address": "163045, Архангельская обл., Приморский р-н, МО «Талажское», Талажское шоссе, д. 22 стр.31"
+      },
+      "address": "163045, Архангельская обл., Приморский р-н, МО «Талажское», Талажское шоссе, д. 22 стр.31",
+      "source": "https://supplier-support.metro-cc.ru/dannyepottsmetro/76000045136-Адреса-Торговых-Центров-МЕТРО",
+      "osm": "https://www.openstreetmap.org/?mlat=64.59548&mlon=40.69058"
+    },
+    {
+      "st": "SNSD-TOB-627400232-4607070199069",
+      "addr": "SNSD-ООО \"МЕТРО Кэш энд Керри\"-187",
+      "old_lat": "55.7558",
+      "old_lon": "37.6173",
+      "new_lat": "55.99039",
+      "new_lon": "92.98224",
+      "trip": null,
+      "evidence": {
+        "kind": "metro_liquimoly",
+        "gln": "4607070199069",
+        "key": "660050красноярскийкрайгкрасноярскулкутузовад1уч196",
+        "url": "https://liquimoly.ru/ajax/map_api.php",
+        "partner_id": "11046",
+        "partner_address": "Красноярск г, Кутузова ул, д. 1 уч.196",
+        "target_address": "660050, Красноярский край, г. Красноярск, ул. Кутузова, д. 1, уч. 196"
+      },
+      "address": "660050, Красноярский край, г. Красноярск, ул. Кутузова, д. 1, уч. 196",
+      "source": "https://supplier-support.metro-cc.ru/dannyepottsmetro/76000045136-Адреса-Торговых-Центров-МЕТРО",
+      "osm": "https://www.openstreetmap.org/?mlat=55.99039&mlon=92.98224"
+    },
+    {
+      "st": "SNSD-TOB-627400237-4607070199786",
+      "addr": "SNSD-Филиал ООО \"МЕТРО Кэш энд Керри\"-161",
+      "old_lat": "55.7558",
+      "old_lon": "37.6173",
+      "new_lat": "57.11403",
+      "new_lon": "65.54341",
+      "trip": null,
+      "evidence": {
+        "kind": "metro_liquimoly",
+        "gln": "4607070199786",
+        "key": "625062тюменскаяоблгтюменьулмельникайтед141",
+        "url": "https://liquimoly.ru/ajax/map_api.php",
+        "partner_id": "96",
+        "partner_address": "Россия, Тюмень, Мельникайте улица, д. 141",
+        "target_address": "625062, Тюменская обл. г. Тюмень, ул. Мельникайте, д. 141"
+      },
+      "address": "625062, Тюменская обл. г. Тюмень, ул. Мельникайте, д. 141",
+      "source": "https://supplier-support.metro-cc.ru/dannyepottsmetro/76000045136-Адреса-Торговых-Центров-МЕТРО",
+      "osm": "https://www.openstreetmap.org/?mlat=57.11403&mlon=65.54341"
+    },
+    {
+      "st": "SNSD-TOB-627400321-4607070199106",
+      "addr": "SNSD-ООО \"МЕТРО Кэш энд Керри\"-170",
+      "old_lat": "55.7558",
+      "old_lon": "37.6173",
+      "new_lat": "53.34526",
+      "new_lon": "83.64219",
+      "trip": null,
+      "evidence": {
+        "kind": "metro_liquimoly",
+        "gln": "4607070199106",
+        "key": "656922алтайскийкрайгбарнаулпавловскийтрактд309",
+        "url": "https://liquimoly.ru/ajax/map_api.php",
+        "partner_id": "11030",
+        "partner_address": "Барнаул, Павловский тракт, д. 309",
+        "target_address": "656922, Алтайский край, г. Барнаул, Павловский тракт, д. 309"
+      },
+      "address": "656922, Алтайский край, г. Барнаул, Павловский тракт, д. 309",
+      "source": "https://supplier-support.metro-cc.ru/dannyepottsmetro/76000045136-Адреса-Торговых-Центров-МЕТРО",
+      "osm": "https://www.openstreetmap.org/?mlat=53.34526&mlon=83.64219"
+    },
+    {
+      "st": "SNSD-TOB-628800190-4607070199441",
+      "addr": "SNSD-Филиал ООО \"МЕТРО Кэш энд Керри\"-476",
+      "old_lat": "55.7558",
+      "old_lon": "37.6173",
+      "new_lat": "56.95041",
+      "new_lon": "40.95420",
+      "trip": null,
+      "evidence": {
+        "kind": "metro_liquimoly",
+        "gln": "4607070199441",
+        "key": "153009ивановскаяобливановскийрнюжнеедигнатовостроение1",
+        "url": "https://liquimoly.ru/ajax/map_api.php",
+        "partner_id": "102",
+        "partner_address": "Россия, Иваново, Ивановская область, Ивановский район, южнее деревни Игнатово, строение 1",
+        "target_address": "153009, Ивановская обл., Ивановский р-н, южнее д. Игнатово, строение 1"
+      },
+      "address": "153009, Ивановская обл., Ивановский р-н, южнее д. Игнатово, строение 1",
+      "source": "https://supplier-support.metro-cc.ru/dannyepottsmetro/76000045136-Адреса-Торговых-Центров-МЕТРО",
+      "osm": "https://www.openstreetmap.org/?mlat=56.95041&mlon=40.95420"
+    },
+    {
+      "st": "SNSD-TOB-628800239-4607070199786",
+      "addr": "SNSD-Филиал ООО \"МЕТРО Кэш энд Керри\"-478",
+      "old_lat": "55.7558",
+      "old_lon": "37.6173",
+      "new_lat": "57.11403",
+      "new_lon": "65.54341",
+      "trip": null,
+      "evidence": {
+        "kind": "metro_liquimoly",
+        "gln": "4607070199786",
+        "key": "625062тюменскаяоблгтюменьулмельникайтед141",
+        "url": "https://liquimoly.ru/ajax/map_api.php",
+        "partner_id": "96",
+        "partner_address": "Россия, Тюмень, Мельникайте улица, д. 141",
+        "target_address": "625062, Тюменская обл. г. Тюмень, ул. Мельникайте, д. 141"
+      },
+      "address": "625062, Тюменская обл. г. Тюмень, ул. Мельникайте, д. 141",
+      "source": "https://supplier-support.metro-cc.ru/dannyepottsmetro/76000045136-Адреса-Торговых-Центров-МЕТРО",
+      "osm": "https://www.openstreetmap.org/?mlat=57.11403&mlon=65.54341"
+    },
+    {
+      "st": "SNSD-TOB-628800324-4607070199106",
+      "addr": "SNSD-ООО \"МЕТРО Кэш энд Керри\"-488",
+      "old_lat": "55.7558",
+      "old_lon": "37.6173",
+      "new_lat": "53.34526",
+      "new_lon": "83.64219",
+      "trip": null,
+      "evidence": {
+        "kind": "metro_liquimoly",
+        "gln": "4607070199106",
+        "key": "656922алтайскийкрайгбарнаулпавловскийтрактд309",
+        "url": "https://liquimoly.ru/ajax/map_api.php",
+        "partner_id": "11030",
+        "partner_address": "Барнаул, Павловский тракт, д. 309",
+        "target_address": "656922, Алтайский край, г. Барнаул, Павловский тракт, д. 309"
+      },
+      "address": "656922, Алтайский край, г. Барнаул, Павловский тракт, д. 309",
+      "source": "https://supplier-support.metro-cc.ru/dannyepottsmetro/76000045136-Адреса-Торговых-Центров-МЕТРО",
+      "osm": "https://www.openstreetmap.org/?mlat=53.34526&mlon=83.64219"
+    },
+    {
+      "st": "SNSD-TOB-628800375-4607070199069",
+      "addr": "SNSD-ООО \"МЕТРО Кэш энд Керри\"-493",
+      "old_lat": "55.7558",
+      "old_lon": "37.6173",
+      "new_lat": "55.99039",
+      "new_lon": "92.98224",
+      "trip": null,
+      "evidence": {
+        "kind": "metro_liquimoly",
+        "gln": "4607070199069",
+        "key": "660050красноярскийкрайгкрасноярскулкутузовад1уч196",
+        "url": "https://liquimoly.ru/ajax/map_api.php",
+        "partner_id": "11046",
+        "partner_address": "Красноярск г, Кутузова ул, д. 1 уч.196",
+        "target_address": "660050, Красноярский край, г. Красноярск, ул. Кутузова, д. 1, уч. 196"
+      },
+      "address": "660050, Красноярский край, г. Красноярск, ул. Кутузова, д. 1, уч. 196",
+      "source": "https://supplier-support.metro-cc.ru/dannyepottsmetro/76000045136-Адреса-Торговых-Центров-МЕТРО",
+      "osm": "https://www.openstreetmap.org/?mlat=55.99039&mlon=92.98224"
+    },
+    {
+      "st": "SNSD-TOB-628800492-4607070199557",
+      "addr": "SNSD-ООО \"МЕТРО Кэш энд Керри\"-499",
+      "old_lat": "55.7558",
+      "old_lon": "37.6173",
+      "new_lat": "56.06255",
+      "new_lon": "92.84105",
+      "trip": null,
+      "evidence": {
+        "kind": "metro_liquimoly",
+        "gln": "4607070199557",
+        "key": "660015красноярскийкрайемельяновскийрайонпсолонцыпроспекткотельниковад1",
+        "url": "https://liquimoly.ru/ajax/map_api.php",
+        "partner_id": "11045",
+        "partner_address": "Красноярский край, Емельяновский р-н, Солонцы п, Котельникова, д.1",
+        "target_address": "660015, Красноярский край, Емельяновский район, п. Солонцы, проспект Котельникова, д. 1"
+      },
+      "address": "660015, Красноярский край, Емельяновский район, п. Солонцы, проспект Котельникова, д. 1",
+      "source": "https://supplier-support.metro-cc.ru/dannyepottsmetro/76000045136-Адреса-Торговых-Центров-МЕТРО",
+      "osm": "https://www.openstreetmap.org/?mlat=56.06255&mlon=92.84105"
+    }
+  ],
+  "protected_batch1_count": 598,
+  "selected_runtime": {
+    "SNSD-DRI-627400163-4607070199441": {
+      "city": "Иваново",
+      "district": "Ивановский район",
+      "address": "153009, Ивановская обл., Ивановский р-н, южнее д. Игнатово, строение 1",
+      "receiver": "Филиал ООО \"МЕТРО Кэш энд Керри\"",
+      "lat": "56.95041",
+      "lon": "40.95420",
+      "osm": "https://www.openstreetmap.org/?mlat=56.95041&mlon=40.95420",
+      "source": "https://supplier-support.metro-cc.ru/dannyepottsmetro/76000045136-Адреса-Торговых-Центров-МЕТРО",
+      "gln": "4607070199441",
+      "coordinate_source": "https://liquimoly.ru/ajax/map_api.php"
+    },
+    "SNSD-DRI-627400194-4607070198727": {
+      "city": "Москва",
+      "district": "Бутырский район",
+      "address": "127018, г. Москва, ул. Складочная, д. 1, стр. 1",
+      "receiver": "ООО \"Метро Кэш энд Керри\"",
+      "lat": "55.80088",
+      "lon": "37.59488",
+      "osm": "https://www.openstreetmap.org/?mlat=55.80088&mlon=37.59488",
+      "source": "https://supplier-support.metro-cc.ru/dannyepottsmetro/76000045136-Адреса-Торговых-Центров-МЕТРО",
+      "gln": "4607070198727",
+      "coordinate_source": "https://liquimoly.ru/ajax/map_api.php",
+      "district_source": "https://totadres.ru/moskva/org/stroykomplekt/3623072"
+    },
+    "SNSD-DRI-627400223-4607070198567": {
+      "city": "Архангельск",
+      "district": "Приморский район",
+      "address": "163045, Архангельская обл., Приморский р-н, МО «Талажское», Талажское шоссе, д. 22 стр.31",
+      "receiver": "ООО \"МЕТРО Кэш энд Керри\"",
+      "lat": "64.59548",
+      "lon": "40.69058",
+      "osm": "https://www.openstreetmap.org/?mlat=64.59548&mlon=40.69058",
+      "source": "https://supplier-support.metro-cc.ru/dannyepottsmetro/76000045136-Адреса-Торговых-Центров-МЕТРО",
+      "gln": "4607070198567",
+      "coordinate_source": "https://liquimoly.ru/ajax/map_api.php"
+    },
+    "SNSD-DRI-627400269-4607070198673": {
+      "city": "Москва",
+      "district": "Южнопортовый район",
+      "address": "115088, г. Москва, ул. 1-ая Дубровская, д. 13А, 1",
+      "receiver": "ООО \"Метро Кэш энд Керри\"",
+      "lat": "55.72247",
+      "lon": "37.67459",
+      "osm": "https://www.openstreetmap.org/?mlat=55.72247&mlon=37.67459",
+      "source": "https://supplier-support.metro-cc.ru/dannyepottsmetro/76000045136-Адреса-Торговых-Центров-МЕТРО",
+      "gln": "4607070198673",
+      "coordinate_source": "https://liquimoly.ru/ajax/map_api.php",
+      "district_source": "https://totadres.ru/moskva/org/metro_cash_carry/370248"
+    },
+    "SNSD-DRI-627400310-4607070199830": {
+      "city": "Воронеж",
+      "district": "Железнодорожный район",
+      "address": "394042, г. Воронеж, ул. Остужева, д. 56",
+      "receiver": "Филиал ООО \"Метро Кэш энд Керри\"",
+      "lat": "51.67866",
+      "lon": "39.28430",
+      "osm": "https://www.openstreetmap.org/?mlat=51.67866&mlon=39.28430",
+      "source": "https://supplier-support.metro-cc.ru/dannyepottsmetro/76000045136-Адреса-Торговых-Центров-МЕТРО",
+      "gln": "4607070199830",
+      "coordinate_source": "https://liquimoly.ru/ajax/map_api.php",
+      "district_source": "https://voronezh.spravka.city/company/metro-kesh-end-kerri-12"
+    },
+    "SNSD-DRI-627400342-4607070199977": {
+      "city": "Москва",
+      "district": "Чертаново Северное",
+      "address": "117545, г. Москва, ул. Дорожная, д.1, корп.1",
+      "receiver": "ООО \"МЕТРО Кэш энд Керри\"",
+      "lat": "55.63049",
+      "lon": "37.62481",
+      "osm": "https://www.openstreetmap.org/?mlat=55.63049&mlon=37.62481",
+      "source": "https://supplier-support.metro-cc.ru/dannyepottsmetro/76000045136-Адреса-Торговых-Центров-МЕТРО",
+      "gln": "4607070199977",
+      "coordinate_source": "https://liquimoly.ru/ajax/map_api.php",
+      "district_source": "https://www.minimum-price.ru/shops/metro/"
+    },
+    "SNSD-DRI-627400356-4607070199908": {
+      "city": "Казань",
+      "district": "Кировский район",
+      "address": "420034, Респ. Татарстан,г. Казань, ул. Мулланура Вахитова, д. 4",
+      "receiver": "Филиал ООО \"МЕТРО Кэш энд Керри\"",
+      "lat": "55.81215",
+      "lon": "49.08198",
+      "osm": "https://www.openstreetmap.org/?mlat=55.81215&mlon=49.08198",
+      "source": "https://supplier-support.metro-cc.ru/dannyepottsmetro/76000045136-Адреса-Торговых-Центров-МЕТРО",
+      "gln": "4607070199908",
+      "coordinate_source": "https://liquimoly.ru/ajax/map_api.php",
+      "district_source": "https://kazan.ros-spravka.ru/catalog/shopping_malls/metro_metro_cash_carry_kazan_ul_vakhitova_4/"
+    },
+    "SNSD-DRI-627400486-4607070198680": {
+      "city": "Д. Апаринки",
+      "district": "",
+      "address": "142715, Московская обл., Ленинский г.о., пос. совхоза им. Ленина, влд.8",
+      "receiver": "ООО \"МЕТРО Кэш энд Керри\"",
+      "lat": "55.57494",
+      "lon": "37.75492",
+      "osm": "https://www.openstreetmap.org/?mlat=55.57494&mlon=37.75492",
+      "source": "https://supplier-support.metro-cc.ru/dannyepottsmetro/76000045136-Адреса-Торговых-Центров-МЕТРО",
+      "gln": "4607070198680",
+      "coordinate_source": "https://liquimoly.ru/ajax/map_api.php"
+    },
+    "SNSD-DRI-628100182-4607070199441": {
+      "city": "Иваново",
+      "district": "Ивановский район",
+      "address": "153009, Ивановская обл., Ивановский р-н, южнее д. Игнатово, строение 1",
+      "receiver": "Филиал ООО \"МЕТРО Кэш энд Керри\"",
+      "lat": "56.95041",
+      "lon": "40.95420",
+      "osm": "https://www.openstreetmap.org/?mlat=56.95041&mlon=40.95420",
+      "source": "https://supplier-support.metro-cc.ru/dannyepottsmetro/76000045136-Адреса-Торговых-Центров-МЕТРО",
+      "gln": "4607070199441",
+      "coordinate_source": "https://liquimoly.ru/ajax/map_api.php"
+    },
+    "SNSD-DRI-628100312-4607070198567": {
+      "city": "Архангельск",
+      "district": "Приморский район",
+      "address": "163045, Архангельская обл., Приморский р-н, МО «Талажское», Талажское шоссе, д. 22 стр.31",
+      "receiver": "ООО \"МЕТРО Кэш энд Керри\"",
+      "lat": "64.59548",
+      "lon": "40.69058",
+      "osm": "https://www.openstreetmap.org/?mlat=64.59548&mlon=40.69058",
+      "source": "https://supplier-support.metro-cc.ru/dannyepottsmetro/76000045136-Адреса-Торговых-Центров-МЕТРО",
+      "gln": "4607070198567",
+      "coordinate_source": "https://liquimoly.ru/ajax/map_api.php"
+    },
+    "SNSD-DRI-628100324-4607070198673": {
+      "city": "Москва",
+      "district": "Южнопортовый район",
+      "address": "115088, г. Москва, ул. 1-ая Дубровская, д. 13А, 1",
+      "receiver": "ООО \"Метро Кэш энд Керри\"",
+      "lat": "55.72247",
+      "lon": "37.67459",
+      "osm": "https://www.openstreetmap.org/?mlat=55.72247&mlon=37.67459",
+      "source": "https://supplier-support.metro-cc.ru/dannyepottsmetro/76000045136-Адреса-Торговых-Центров-МЕТРО",
+      "gln": "4607070198673",
+      "coordinate_source": "https://liquimoly.ru/ajax/map_api.php",
+      "district_source": "https://totadres.ru/moskva/org/metro_cash_carry/370248"
+    },
+    "SNSD-DRI-628100355-4607070198680": {
+      "city": "Д. Апаринки",
+      "district": "",
+      "address": "142715, Московская обл., Ленинский г.о., пос. совхоза им. Ленина, влд.8",
+      "receiver": "ООО \"МЕТРО Кэш энд Керри\"",
+      "lat": "55.57494",
+      "lon": "37.75492",
+      "osm": "https://www.openstreetmap.org/?mlat=55.57494&mlon=37.75492",
+      "source": "https://supplier-support.metro-cc.ru/dannyepottsmetro/76000045136-Адреса-Торговых-Центров-МЕТРО",
+      "gln": "4607070198680",
+      "coordinate_source": "https://liquimoly.ru/ajax/map_api.php"
+    },
+    "SNSD-DRI-628100378-4607070198727": {
+      "city": "Москва",
+      "district": "Бутырский район",
+      "address": "127018, г. Москва, ул. Складочная, д. 1, стр. 1",
+      "receiver": "ООО \"Метро Кэш энд Керри\"",
+      "lat": "55.80088",
+      "lon": "37.59488",
+      "osm": "https://www.openstreetmap.org/?mlat=55.80088&mlon=37.59488",
+      "source": "https://supplier-support.metro-cc.ru/dannyepottsmetro/76000045136-Адреса-Торговых-Центров-МЕТРО",
+      "gln": "4607070198727",
+      "coordinate_source": "https://liquimoly.ru/ajax/map_api.php",
+      "district_source": "https://totadres.ru/moskva/org/stroykomplekt/3623072"
+    },
+    "SNSD-DRI-628100460-4607070199830": {
+      "city": "Воронеж",
+      "district": "Железнодорожный район",
+      "address": "394042, г. Воронеж, ул. Остужева, д. 56",
+      "receiver": "Филиал ООО \"Метро Кэш энд Керри\"",
+      "lat": "51.67866",
+      "lon": "39.28430",
+      "osm": "https://www.openstreetmap.org/?mlat=51.67866&mlon=39.28430",
+      "source": "https://supplier-support.metro-cc.ru/dannyepottsmetro/76000045136-Адреса-Торговых-Центров-МЕТРО",
+      "gln": "4607070199830",
+      "coordinate_source": "https://liquimoly.ru/ajax/map_api.php",
+      "district_source": "https://voronezh.spravka.city/company/metro-kesh-end-kerri-12"
+    },
+    "SNSD-DRI-628100499-4607070199977": {
+      "city": "Москва",
+      "district": "Чертаново Северное",
+      "address": "117545, г. Москва, ул. Дорожная, д.1, корп.1",
+      "receiver": "ООО \"МЕТРО Кэш энд Керри\"",
+      "lat": "55.63049",
+      "lon": "37.62481",
+      "osm": "https://www.openstreetmap.org/?mlat=55.63049&mlon=37.62481",
+      "source": "https://supplier-support.metro-cc.ru/dannyepottsmetro/76000045136-Адреса-Торговых-Центров-МЕТРО",
+      "gln": "4607070199977",
+      "coordinate_source": "https://liquimoly.ru/ajax/map_api.php",
+      "district_source": "https://www.minimum-price.ru/shops/metro/"
+    },
+    "SNSD-DRI-628100568-4607070199908": {
+      "city": "Казань",
+      "district": "Кировский район",
+      "address": "420034, Респ. Татарстан,г. Казань, ул. Мулланура Вахитова, д. 4",
+      "receiver": "Филиал ООО \"МЕТРО Кэш энд Керри\"",
+      "lat": "55.81215",
+      "lon": "49.08198",
+      "osm": "https://www.openstreetmap.org/?mlat=55.81215&mlon=49.08198",
+      "source": "https://supplier-support.metro-cc.ru/dannyepottsmetro/76000045136-Адреса-Торговых-Центров-МЕТРО",
+      "gln": "4607070199908",
+      "coordinate_source": "https://liquimoly.ru/ajax/map_api.php",
+      "district_source": "https://kazan.ros-spravka.ru/catalog/shopping_malls/metro_metro_cash_carry_kazan_ul_vakhitova_4/"
+    },
+    "SNSD-DRI-628800134-4607070199441": {
+      "city": "Иваново",
+      "district": "Ивановский район",
+      "address": "153009, Ивановская обл., Ивановский р-н, южнее д. Игнатово, строение 1",
+      "receiver": "Филиал ООО \"МЕТРО Кэш энд Керри\"",
+      "lat": "56.95041",
+      "lon": "40.95420",
+      "osm": "https://www.openstreetmap.org/?mlat=56.95041&mlon=40.95420",
+      "source": "https://supplier-support.metro-cc.ru/dannyepottsmetro/76000045136-Адреса-Торговых-Центров-МЕТРО",
+      "gln": "4607070199441",
+      "coordinate_source": "https://liquimoly.ru/ajax/map_api.php"
+    },
+    "SNSD-DRI-628800178-4607070198673": {
+      "city": "Москва",
+      "district": "Южнопортовый район",
+      "address": "115088, г. Москва, ул. 1-ая Дубровская, д. 13А, 1",
+      "receiver": "ООО \"Метро Кэш энд Керри\"",
+      "lat": "55.72247",
+      "lon": "37.67459",
+      "osm": "https://www.openstreetmap.org/?mlat=55.72247&mlon=37.67459",
+      "source": "https://supplier-support.metro-cc.ru/dannyepottsmetro/76000045136-Адреса-Торговых-Центров-МЕТРО",
+      "gln": "4607070198673",
+      "coordinate_source": "https://liquimoly.ru/ajax/map_api.php",
+      "district_source": "https://totadres.ru/moskva/org/metro_cash_carry/370248"
+    },
+    "SNSD-DRI-628800247-4607070199830": {
+      "city": "Воронеж",
+      "district": "Железнодорожный район",
+      "address": "394042, г. Воронеж, ул. Остужева, д. 56",
+      "receiver": "Филиал ООО \"Метро Кэш энд Керри\"",
+      "lat": "51.67866",
+      "lon": "39.28430",
+      "osm": "https://www.openstreetmap.org/?mlat=51.67866&mlon=39.28430",
+      "source": "https://supplier-support.metro-cc.ru/dannyepottsmetro/76000045136-Адреса-Торговых-Центров-МЕТРО",
+      "gln": "4607070199830",
+      "coordinate_source": "https://liquimoly.ru/ajax/map_api.php",
+      "district_source": "https://voronezh.spravka.city/company/metro-kesh-end-kerri-12"
+    },
+    "SNSD-DRI-628800261-4607070199908": {
+      "city": "Казань",
+      "district": "Кировский район",
+      "address": "420034, Респ. Татарстан,г. Казань, ул. Мулланура Вахитова, д. 4",
+      "receiver": "Филиал ООО \"МЕТРО Кэш энд Керри\"",
+      "lat": "55.81215",
+      "lon": "49.08198",
+      "osm": "https://www.openstreetmap.org/?mlat=55.81215&mlon=49.08198",
+      "source": "https://supplier-support.metro-cc.ru/dannyepottsmetro/76000045136-Адреса-Торговых-Центров-МЕТРО",
+      "gln": "4607070199908",
+      "coordinate_source": "https://liquimoly.ru/ajax/map_api.php",
+      "district_source": "https://kazan.ros-spravka.ru/catalog/shopping_malls/metro_metro_cash_carry_kazan_ul_vakhitova_4/"
+    },
+    "SNSD-DRI-628800262-4607070198680": {
+      "city": "Д. Апаринки",
+      "district": "",
+      "address": "142715, Московская обл., Ленинский г.о., пос. совхоза им. Ленина, влд.8",
+      "receiver": "ООО \"МЕТРО Кэш энд Керри\"",
+      "lat": "55.57494",
+      "lon": "37.75492",
+      "osm": "https://www.openstreetmap.org/?mlat=55.57494&mlon=37.75492",
+      "source": "https://supplier-support.metro-cc.ru/dannyepottsmetro/76000045136-Адреса-Торговых-Центров-МЕТРО",
+      "gln": "4607070198680",
+      "coordinate_source": "https://liquimoly.ru/ajax/map_api.php"
+    },
+    "SNSD-DRI-628800325-4607070198727": {
+      "city": "Москва",
+      "district": "Бутырский район",
+      "address": "127018, г. Москва, ул. Складочная, д. 1, стр. 1",
+      "receiver": "ООО \"Метро Кэш энд Керри\"",
+      "lat": "55.80088",
+      "lon": "37.59488",
+      "osm": "https://www.openstreetmap.org/?mlat=55.80088&mlon=37.59488",
+      "source": "https://supplier-support.metro-cc.ru/dannyepottsmetro/76000045136-Адреса-Торговых-Центров-МЕТРО",
+      "gln": "4607070198727",
+      "coordinate_source": "https://liquimoly.ru/ajax/map_api.php",
+      "district_source": "https://totadres.ru/moskva/org/stroykomplekt/3623072"
+    },
+    "SNSD-DRI-628800348-4607070198567": {
+      "city": "Архангельск",
+      "district": "Приморский район",
+      "address": "163045, Архангельская обл., Приморский р-н, МО «Талажское», Талажское шоссе, д. 22 стр.31",
+      "receiver": "ООО \"МЕТРО Кэш энд Керри\"",
+      "lat": "64.59548",
+      "lon": "40.69058",
+      "osm": "https://www.openstreetmap.org/?mlat=64.59548&mlon=40.69058",
+      "source": "https://supplier-support.metro-cc.ru/dannyepottsmetro/76000045136-Адреса-Торговых-Центров-МЕТРО",
+      "gln": "4607070198567",
+      "coordinate_source": "https://liquimoly.ru/ajax/map_api.php"
+    },
+    "SNSD-DRI-629500111-4607070199441": {
+      "city": "Иваново",
+      "district": "Ивановский район",
+      "address": "153009, Ивановская обл., Ивановский р-н, южнее д. Игнатово, строение 1",
+      "receiver": "Филиал ООО \"МЕТРО Кэш энд Керри\"",
+      "lat": "56.95041",
+      "lon": "40.95420",
+      "osm": "https://www.openstreetmap.org/?mlat=56.95041&mlon=40.95420",
+      "source": "https://supplier-support.metro-cc.ru/dannyepottsmetro/76000045136-Адреса-Торговых-Центров-МЕТРО",
+      "gln": "4607070199441",
+      "coordinate_source": "https://liquimoly.ru/ajax/map_api.php"
+    },
+    "SNSD-DRI-629500160-4607070198673": {
+      "city": "Москва",
+      "district": "Южнопортовый район",
+      "address": "115088, г. Москва, ул. 1-ая Дубровская, д. 13А, 1",
+      "receiver": "ООО \"Метро Кэш энд Керри\"",
+      "lat": "55.72247",
+      "lon": "37.67459",
+      "osm": "https://www.openstreetmap.org/?mlat=55.72247&mlon=37.67459",
+      "source": "https://supplier-support.metro-cc.ru/dannyepottsmetro/76000045136-Адреса-Торговых-Центров-МЕТРО",
+      "gln": "4607070198673",
+      "coordinate_source": "https://liquimoly.ru/ajax/map_api.php",
+      "district_source": "https://totadres.ru/moskva/org/metro_cash_carry/370248"
+    },
+    "SNSD-DRI-629500198-4607070198727": {
+      "city": "Москва",
+      "district": "Бутырский район",
+      "address": "127018, г. Москва, ул. Складочная, д. 1, стр. 1",
+      "receiver": "ООО \"Метро Кэш энд Керри\"",
+      "lat": "55.80088",
+      "lon": "37.59488",
+      "osm": "https://www.openstreetmap.org/?mlat=55.80088&mlon=37.59488",
+      "source": "https://supplier-support.metro-cc.ru/dannyepottsmetro/76000045136-Адреса-Торговых-Центров-МЕТРО",
+      "gln": "4607070198727",
+      "coordinate_source": "https://liquimoly.ru/ajax/map_api.php",
+      "district_source": "https://totadres.ru/moskva/org/stroykomplekt/3623072"
+    },
+    "SNSD-DRI-629500202-4607070198680": {
+      "city": "Д. Апаринки",
+      "district": "",
+      "address": "142715, Московская обл., Ленинский г.о., пос. совхоза им. Ленина, влд.8",
+      "receiver": "ООО \"МЕТРО Кэш энд Керри\"",
+      "lat": "55.57494",
+      "lon": "37.75492",
+      "osm": "https://www.openstreetmap.org/?mlat=55.57494&mlon=37.75492",
+      "source": "https://supplier-support.metro-cc.ru/dannyepottsmetro/76000045136-Адреса-Торговых-Центров-МЕТРО",
+      "gln": "4607070198680",
+      "coordinate_source": "https://liquimoly.ru/ajax/map_api.php"
+    },
+    "SNSD-DRI-629500226-4607070199908": {
+      "city": "Казань",
+      "district": "Кировский район",
+      "address": "420034, Респ. Татарстан,г. Казань, ул. Мулланура Вахитова, д. 4",
+      "receiver": "Филиал ООО \"МЕТРО Кэш энд Керри\"",
+      "lat": "55.81215",
+      "lon": "49.08198",
+      "osm": "https://www.openstreetmap.org/?mlat=55.81215&mlon=49.08198",
+      "source": "https://supplier-support.metro-cc.ru/dannyepottsmetro/76000045136-Адреса-Торговых-Центров-МЕТРО",
+      "gln": "4607070199908",
+      "coordinate_source": "https://liquimoly.ru/ajax/map_api.php",
+      "district_source": "https://kazan.ros-spravka.ru/catalog/shopping_malls/metro_metro_cash_carry_kazan_ul_vakhitova_4/"
+    },
+    "SNSD-DRI-629500232-4607070199977": {
+      "city": "Москва",
+      "district": "Чертаново Северное",
+      "address": "117545, г. Москва, ул. Дорожная, д.1, корп.1",
+      "receiver": "ООО \"МЕТРО Кэш энд Керри\"",
+      "lat": "55.63049",
+      "lon": "37.62481",
+      "osm": "https://www.openstreetmap.org/?mlat=55.63049&mlon=37.62481",
+      "source": "https://supplier-support.metro-cc.ru/dannyepottsmetro/76000045136-Адреса-Торговых-Центров-МЕТРО",
+      "gln": "4607070199977",
+      "coordinate_source": "https://liquimoly.ru/ajax/map_api.php",
+      "district_source": "https://www.minimum-price.ru/shops/metro/"
+    },
+    "SNSD-DRI-629500284-4607070199830": {
+      "city": "Воронеж",
+      "district": "Железнодорожный район",
+      "address": "394042, г. Воронеж, ул. Остужева, д. 56",
+      "receiver": "Филиал ООО \"Метро Кэш энд Керри\"",
+      "lat": "51.67866",
+      "lon": "39.28430",
+      "osm": "https://www.openstreetmap.org/?mlat=51.67866&mlon=39.28430",
+      "source": "https://supplier-support.metro-cc.ru/dannyepottsmetro/76000045136-Адреса-Торговых-Центров-МЕТРО",
+      "gln": "4607070199830",
+      "coordinate_source": "https://liquimoly.ru/ajax/map_api.php",
+      "district_source": "https://voronezh.spravka.city/company/metro-kesh-end-kerri-12"
+    },
+    "SNSD-DRI-YB22029593": {
+      "city": "Воронеж",
+      "district": "Новоусманский район",
+      "address": "396311,Воронежская обл,Новоусманский р-н,Нечаевка с,Виноградная ул,90а",
+      "receiver": "Магнит",
+      "lat": "51.6242666",
+      "lon": "39.3384588",
+      "osm": "https://www.openstreetmap.org/way/291149769"
+    },
+    "SNSD-DRI-YB22029600": {
+      "city": "Воронеж",
+      "district": "Новоусманский район",
+      "address": "396311,Воронежская обл,Новоусманский р-н,Нечаевка с,Виноградная ул,90а",
+      "receiver": "Магнит",
+      "lat": "51.6242666",
+      "lon": "39.3384588",
+      "osm": "https://www.openstreetmap.org/way/291149769"
+    },
+    "SNSD-DRI-YB22084880": {
+      "city": "Воронеж",
+      "district": "Новоусманский район",
+      "address": "396311,Воронежская обл,Новоусманский р-н,Нечаевка с,Виноградная ул,90а",
+      "receiver": "Магнит",
+      "lat": "51.6242666",
+      "lon": "39.3384588",
+      "osm": "https://www.openstreetmap.org/way/291149769"
+    },
+    "SNSD-DRI-YB22154064": {
+      "city": "Воронеж",
+      "district": "Новоусманский район",
+      "address": "396311,Воронежская обл,Новоусманский р-н,Нечаевка с,Виноградная ул,90а",
+      "receiver": "Магнит",
+      "lat": "51.6242666",
+      "lon": "39.3384588",
+      "osm": "https://www.openstreetmap.org/way/291149769"
+    },
+    "SNSD-DRI-YB22154081": {
+      "city": "Воронеж",
+      "district": "Новоусманский район",
+      "address": "396311,Воронежская обл,Новоусманский р-н,Нечаевка с,Виноградная ул,90а",
+      "receiver": "Магнит",
+      "lat": "51.6242666",
+      "lon": "39.3384588",
+      "osm": "https://www.openstreetmap.org/way/291149769"
+    },
+    "SNSD-DRI-YB22212630": {
+      "city": "Воронеж",
+      "district": "Новоусманский район",
+      "address": "396311,Воронежская обл,Новоусманский р-н,Нечаевка с,Виноградная ул,90а",
+      "receiver": "Магнит",
+      "lat": "51.6242666",
+      "lon": "39.3384588",
+      "osm": "https://www.openstreetmap.org/way/291149769"
+    },
+    "SNSD-DRI-YB22269739": {
+      "city": "Воронеж",
+      "district": "Новоусманский район",
+      "address": "396311,Воронежская обл,Новоусманский р-н,Нечаевка с,Виноградная ул,90а",
+      "receiver": "Магнит",
+      "lat": "51.6242666",
+      "lon": "39.3384588",
+      "osm": "https://www.openstreetmap.org/way/291149769"
+    },
+    "SNSD-DRI-YB22269855": {
+      "city": "Воронеж",
+      "district": "Новоусманский район",
+      "address": "396311,Воронежская обл,Новоусманский р-н,Нечаевка с,Виноградная ул,90а",
+      "receiver": "Магнит",
+      "lat": "51.6242666",
+      "lon": "39.3384588",
+      "osm": "https://www.openstreetmap.org/way/291149769"
+    },
+    "SNSD-DRI-ZPO-042181": {
+      "city": "Челябинск",
+      "district": "Копейский городской округ",
+      "address": " 456658,Челябинская обл.,г.Копейск,ул.Логопарковая,д.1,нежилое здание,назначение:нежилое,литера А,эт",
+      "receiver": "Красное и Белое",
+      "lat": "55.0103874",
+      "lon": "61.4827937",
+      "osm": "https://www.openstreetmap.org/way/340252752"
+    },
+    "SNSD-DRI-ZPO-042182": {
+      "city": "Челябинск",
+      "district": "Копейский городской округ",
+      "address": " 456658,Челябинская обл.,г.Копейск,ул.Логопарковая,д.1,нежилое здание,назначение:нежилое,литера А,эт",
+      "receiver": "Красное и Белое",
+      "lat": "55.0103874",
+      "lon": "61.4827937",
+      "osm": "https://www.openstreetmap.org/way/340252752"
+    },
+    "SNSD-DRI-ZPO-043589": {
+      "city": "Челябинск",
+      "district": "Копейский городской округ",
+      "address": " 456658,Челябинская обл.,г.Копейск,ул.Логопарковая,д.1,нежилое здание,назначение:нежилое,литера А,эт",
+      "receiver": "Красное и Белое",
+      "lat": "55.0103874",
+      "lon": "61.4827937",
+      "osm": "https://www.openstreetmap.org/way/340252752"
+    },
+    "SNSD-DRI-ZPO-043591": {
+      "city": "Челябинск",
+      "district": "Копейский городской округ",
+      "address": " 456658,Челябинская обл.,г.Копейск,ул.Логопарковая,д.1,нежилое здание,назначение:нежилое,литера А,эт",
+      "receiver": "Красное и Белое",
+      "lat": "55.0103874",
+      "lon": "61.4827937",
+      "osm": "https://www.openstreetmap.org/way/340252752"
+    },
+    "SNSD-DRI-ZPO-043592": {
+      "city": "Челябинск",
+      "district": "Копейский городской округ",
+      "address": " 456658,Челябинская обл.,г.Копейск,ул.Логопарковая,д.1,нежилое здание,назначение:нежилое,литера А,эт",
+      "receiver": "Красное и Белое",
+      "lat": "55.0103874",
+      "lon": "61.4827937",
+      "osm": "https://www.openstreetmap.org/way/340252752"
+    },
+    "SNSD-DRI-ZPO-043593": {
+      "city": "Челябинск",
+      "district": "Копейский городской округ",
+      "address": " 456658,Челябинская обл.,г.Копейск,ул.Логопарковая,д.1,нежилое здание,назначение:нежилое,литера А,эт",
+      "receiver": "Красное и Белое",
+      "lat": "55.0103874",
+      "lon": "61.4827937",
+      "osm": "https://www.openstreetmap.org/way/340252752"
+    },
+    "SNSD-DRI-ZPO-043594": {
+      "city": "Челябинск",
+      "district": "Копейский городской округ",
+      "address": " 456658,Челябинская обл.,г.Копейск,ул.Логопарковая,д.1,нежилое здание,назначение:нежилое,литера А,эт",
+      "receiver": "Красное и Белое",
+      "lat": "55.0103874",
+      "lon": "61.4827937",
+      "osm": "https://www.openstreetmap.org/way/340252752"
+    },
+    "SNSD-DRI-ZPO-045036": {
+      "city": "Челябинск",
+      "district": "Копейский городской округ",
+      "address": " 456658,Челябинская обл.,г.Копейск,ул.Логопарковая,д.1,нежилое здание,назначение:нежилое,литера А,эт",
+      "receiver": "Красное и Белое",
+      "lat": "55.0103874",
+      "lon": "61.4827937",
+      "osm": "https://www.openstreetmap.org/way/340252752"
+    },
+    "SNSD-DRI-ZPO-045038": {
+      "city": "Челябинск",
+      "district": "Копейский городской округ",
+      "address": " 456658,Челябинская обл.,г.Копейск,ул.Логопарковая,д.1,нежилое здание,назначение:нежилое,литера А,эт",
+      "receiver": "Красное и Белое",
+      "lat": "55.0103874",
+      "lon": "61.4827937",
+      "osm": "https://www.openstreetmap.org/way/340252752"
+    },
+    "SNSD-DRI-ZPO-045040": {
+      "city": "Челябинск",
+      "district": "Копейский городской округ",
+      "address": " 456658,Челябинская обл.,г.Копейск,ул.Логопарковая,д.1,нежилое здание,назначение:нежилое,литера А,эт",
+      "receiver": "Красное и Белое",
+      "lat": "55.0103874",
+      "lon": "61.4827937",
+      "osm": "https://www.openstreetmap.org/way/340252752"
+    },
+    "SNSD-DRI-ZPO-045041": {
+      "city": "Челябинск",
+      "district": "Копейский городской округ",
+      "address": " 456658,Челябинская обл.,г.Копейск,ул.Логопарковая,д.1,нежилое здание,назначение:нежилое,литера А,эт",
+      "receiver": "Красное и Белое",
+      "lat": "55.0103874",
+      "lon": "61.4827937",
+      "osm": "https://www.openstreetmap.org/way/340252752"
+    },
+    "SNSD-DRI-ZPO-045042": {
+      "city": "Челябинск",
+      "district": "Копейский городской округ",
+      "address": " 456658,Челябинская обл.,г.Копейск,ул.Логопарковая,д.1,нежилое здание,назначение:нежилое,литера А,эт",
+      "receiver": "Красное и Белое",
+      "lat": "55.0103874",
+      "lon": "61.4827937",
+      "osm": "https://www.openstreetmap.org/way/340252752"
+    },
+    "SNSD-DRI-ZPO-046599": {
+      "city": "Челябинск",
+      "district": "Копейский городской округ",
+      "address": " 456658,Челябинская обл.,г.Копейск,ул.Логопарковая,д.1,нежилое здание,назначение:нежилое,литера А,эт",
+      "receiver": "Красное и Белое",
+      "lat": "55.0103874",
+      "lon": "61.4827937",
+      "osm": "https://www.openstreetmap.org/way/340252752"
+    },
+    "SNSD-DRI-ZPO-046600": {
+      "city": "Челябинск",
+      "district": "Копейский городской округ",
+      "address": " 456658,Челябинская обл.,г.Копейск,ул.Логопарковая,д.1,нежилое здание,назначение:нежилое,литера А,эт",
+      "receiver": "Красное и Белое",
+      "lat": "55.0103874",
+      "lon": "61.4827937",
+      "osm": "https://www.openstreetmap.org/way/340252752"
+    },
+    "SNSD-DRI-ZPO-046601": {
+      "city": "Челябинск",
+      "district": "Копейский городской округ",
+      "address": " 456658,Челябинская обл.,г.Копейск,ул.Логопарковая,д.1,нежилое здание,назначение:нежилое,литера А,эт",
+      "receiver": "Красное и Белое",
+      "lat": "55.0103874",
+      "lon": "61.4827937",
+      "osm": "https://www.openstreetmap.org/way/340252752"
+    },
+    "SNSD-DRI-ZPO-046603": {
+      "city": "Челябинск",
+      "district": "Копейский городской округ",
+      "address": " 456658,Челябинская обл.,г.Копейск,ул.Логопарковая,д.1,нежилое здание,назначение:нежилое,литера А,эт",
+      "receiver": "Красное и Белое",
+      "lat": "55.0103874",
+      "lon": "61.4827937",
+      "osm": "https://www.openstreetmap.org/way/340252752"
+    },
+    "SNSD-DRI-ZPO-046604": {
+      "city": "Челябинск",
+      "district": "Копейский городской округ",
+      "address": " 456658,Челябинская обл.,г.Копейск,ул.Логопарковая,д.1,нежилое здание,назначение:нежилое,литера А,эт",
+      "receiver": "Красное и Белое",
+      "lat": "55.0103874",
+      "lon": "61.4827937",
+      "osm": "https://www.openstreetmap.org/way/340252752"
+    },
+    "SNSD-DRI-ZPO-047999": {
+      "city": "Челябинск",
+      "district": "Копейский городской округ",
+      "address": " 456658,Челябинская обл.,г.Копейск,ул.Логопарковая,д.1,нежилое здание,назначение:нежилое,литера А,эт",
+      "receiver": "Красное и Белое",
+      "lat": "55.0103874",
+      "lon": "61.4827937",
+      "osm": "https://www.openstreetmap.org/way/340252752"
+    },
+    "SNSD-DRI-ZPO-048000": {
+      "city": "Челябинск",
+      "district": "Копейский городской округ",
+      "address": " 456658,Челябинская обл.,г.Копейск,ул.Логопарковая,д.1,нежилое здание,назначение:нежилое,литера А,эт",
+      "receiver": "Красное и Белое",
+      "lat": "55.0103874",
+      "lon": "61.4827937",
+      "osm": "https://www.openstreetmap.org/way/340252752"
+    },
+    "SNSD-TOB-627400161-4607070199441": {
+      "city": "Иваново",
+      "district": "Ивановский район",
+      "address": "153009, Ивановская обл., Ивановский р-н, южнее д. Игнатово, строение 1",
+      "receiver": "Филиал ООО \"МЕТРО Кэш энд Керри\"",
+      "lat": "56.95041",
+      "lon": "40.95420",
+      "osm": "https://www.openstreetmap.org/?mlat=56.95041&mlon=40.95420",
+      "source": "https://supplier-support.metro-cc.ru/dannyepottsmetro/76000045136-Адреса-Торговых-Центров-МЕТРО",
+      "gln": "4607070199441",
+      "coordinate_source": "https://liquimoly.ru/ajax/map_api.php"
+    },
+    "SNSD-TOB-627400225-4607070198567": {
+      "city": "Архангельск",
+      "district": "Приморский район",
+      "address": "163045, Архангельская обл., Приморский р-н, МО «Талажское», Талажское шоссе, д. 22 стр.31",
+      "receiver": "ООО \"МЕТРО Кэш энд Керри\"",
+      "lat": "64.59548",
+      "lon": "40.69058",
+      "osm": "https://www.openstreetmap.org/?mlat=64.59548&mlon=40.69058",
+      "source": "https://supplier-support.metro-cc.ru/dannyepottsmetro/76000045136-Адреса-Торговых-Центров-МЕТРО",
+      "gln": "4607070198567",
+      "coordinate_source": "https://liquimoly.ru/ajax/map_api.php"
+    },
+    "SNSD-TOB-627400232-4607070199069": {
+      "city": "Красноярск",
+      "district": "",
+      "address": "660050, Красноярский край, г. Красноярск, ул. Кутузова, д. 1, уч. 196",
+      "receiver": "ООО \"МЕТРО Кэш энд Керри\"",
+      "lat": "55.99039",
+      "lon": "92.98224",
+      "osm": "https://www.openstreetmap.org/?mlat=55.99039&mlon=92.98224",
+      "source": "https://supplier-support.metro-cc.ru/dannyepottsmetro/76000045136-Адреса-Торговых-Центров-МЕТРО",
+      "gln": "4607070199069",
+      "coordinate_source": "https://liquimoly.ru/ajax/map_api.php"
+    },
+    "SNSD-TOB-627400237-4607070199786": {
+      "city": "Тюмень",
+      "district": "",
+      "address": "625062, Тюменская обл. г. Тюмень, ул. Мельникайте, д. 141",
+      "receiver": "Филиал ООО \"МЕТРО Кэш энд Керри\"",
+      "lat": "57.11403",
+      "lon": "65.54341",
+      "osm": "https://www.openstreetmap.org/?mlat=57.11403&mlon=65.54341",
+      "source": "https://supplier-support.metro-cc.ru/dannyepottsmetro/76000045136-Адреса-Торговых-Центров-МЕТРО",
+      "gln": "4607070199786",
+      "coordinate_source": "https://liquimoly.ru/ajax/map_api.php"
+    },
+    "SNSD-TOB-627400321-4607070199106": {
+      "city": "Барнаул",
+      "district": "",
+      "address": "656922, Алтайский край, г. Барнаул, Павловский тракт, д. 309",
+      "receiver": "ООО \"МЕТРО Кэш энд Керри\"",
+      "lat": "53.34526",
+      "lon": "83.64219",
+      "osm": "https://www.openstreetmap.org/?mlat=53.34526&mlon=83.64219",
+      "source": "https://supplier-support.metro-cc.ru/dannyepottsmetro/76000045136-Адреса-Торговых-Центров-МЕТРО",
+      "gln": "4607070199106",
+      "coordinate_source": "https://liquimoly.ru/ajax/map_api.php"
+    },
+    "SNSD-TOB-628800190-4607070199441": {
+      "city": "Иваново",
+      "district": "Ивановский район",
+      "address": "153009, Ивановская обл., Ивановский р-н, южнее д. Игнатово, строение 1",
+      "receiver": "Филиал ООО \"МЕТРО Кэш энд Керри\"",
+      "lat": "56.95041",
+      "lon": "40.95420",
+      "osm": "https://www.openstreetmap.org/?mlat=56.95041&mlon=40.95420",
+      "source": "https://supplier-support.metro-cc.ru/dannyepottsmetro/76000045136-Адреса-Торговых-Центров-МЕТРО",
+      "gln": "4607070199441",
+      "coordinate_source": "https://liquimoly.ru/ajax/map_api.php"
+    },
+    "SNSD-TOB-628800239-4607070199786": {
+      "city": "Тюмень",
+      "district": "",
+      "address": "625062, Тюменская обл. г. Тюмень, ул. Мельникайте, д. 141",
+      "receiver": "Филиал ООО \"МЕТРО Кэш энд Керри\"",
+      "lat": "57.11403",
+      "lon": "65.54341",
+      "osm": "https://www.openstreetmap.org/?mlat=57.11403&mlon=65.54341",
+      "source": "https://supplier-support.metro-cc.ru/dannyepottsmetro/76000045136-Адреса-Торговых-Центров-МЕТРО",
+      "gln": "4607070199786",
+      "coordinate_source": "https://liquimoly.ru/ajax/map_api.php"
+    },
+    "SNSD-TOB-628800324-4607070199106": {
+      "city": "Барнаул",
+      "district": "",
+      "address": "656922, Алтайский край, г. Барнаул, Павловский тракт, д. 309",
+      "receiver": "ООО \"МЕТРО Кэш энд Керри\"",
+      "lat": "53.34526",
+      "lon": "83.64219",
+      "osm": "https://www.openstreetmap.org/?mlat=53.34526&mlon=83.64219",
+      "source": "https://supplier-support.metro-cc.ru/dannyepottsmetro/76000045136-Адреса-Торговых-Центров-МЕТРО",
+      "gln": "4607070199106",
+      "coordinate_source": "https://liquimoly.ru/ajax/map_api.php"
+    },
+    "SNSD-TOB-628800375-4607070199069": {
+      "city": "Красноярск",
+      "district": "",
+      "address": "660050, Красноярский край, г. Красноярск, ул. Кутузова, д. 1, уч. 196",
+      "receiver": "ООО \"МЕТРО Кэш энд Керри\"",
+      "lat": "55.99039",
+      "lon": "92.98224",
+      "osm": "https://www.openstreetmap.org/?mlat=55.99039&mlon=92.98224",
+      "source": "https://supplier-support.metro-cc.ru/dannyepottsmetro/76000045136-Адреса-Торговых-Центров-МЕТРО",
+      "gln": "4607070199069",
+      "coordinate_source": "https://liquimoly.ru/ajax/map_api.php"
+    },
+    "SNSD-TOB-628800492-4607070199557": {
+      "city": "П. Солонцы",
+      "district": "Емельяновский район",
+      "address": "660015, Красноярский край, Емельяновский район, п. Солонцы, проспект Котельникова, д. 1",
+      "receiver": "ООО \"МЕТРО Кэш энд Керри\"",
+      "lat": "56.06255",
+      "lon": "92.84105",
+      "osm": "https://www.openstreetmap.org/?mlat=56.06255&mlon=92.84105",
+      "source": "https://supplier-support.metro-cc.ru/dannyepottsmetro/76000045136-Адреса-Торговых-Центров-МЕТРО",
+      "gln": "4607070199557",
+      "coordinate_source": "https://liquimoly.ru/ajax/map_api.php"
+    }
+  },
+  "selected_metro": {
+    "153009ивановскаяобливановскийрнюжнеедигнатовостроение1": {
+      "target": "153009, Ивановская обл., Ивановский р-н, южнее д. Игнатово, строение 1",
+      "directory_address": "Россия, Иваново, Ивановская область, Ивановский район, южнее деревни Игнатово, строение 1",
+      "lat": "56.95041",
+      "lon": "40.95420",
+      "orders": [
+        "SNSD-TOB-627400161-4607070199441",
+        "SNSD-TOB-628800190-4607070199441",
+        "SNSD-DRI-627400163-4607070199441",
+        "SNSD-DRI-628100182-4607070199441",
+        "SNSD-DRI-628800134-4607070199441",
+        "SNSD-DRI-629500111-4607070199441"
+      ],
+      "source": "https://liquimoly.ru/ajax/map_api.php"
+    },
+    "127018гмоскваулскладочнаяд1стр1": {
+      "target": "127018, г. Москва, ул. Складочная, д. 1, стр. 1",
+      "directory_address": "Россия, Москва, улица Складочная, д.1, стр.1",
+      "lat": "55.80088",
+      "lon": "37.59488",
+      "orders": [
+        "SNSD-DRI-627400194-4607070198727",
+        "SNSD-DRI-628100378-4607070198727",
+        "SNSD-DRI-628800325-4607070198727",
+        "SNSD-DRI-629500198-4607070198727"
+      ],
+      "source": "https://liquimoly.ru/ajax/map_api.php"
+    },
+    "163045архангельскаяоблприморскийрнмоталажскоеталажскоешоссед22стр31": {
+      "target": "163045, Архангельская обл., Приморский р-н, МО «Талажское», Талажское шоссе, д. 22 стр.31",
+      "directory_address": "Архангельск, Талажское шоссе Талажское шоссе 22, стр. 31",
+      "lat": "64.59548",
+      "lon": "40.69058",
+      "orders": [
+        "SNSD-TOB-627400225-4607070198567",
+        "SNSD-DRI-627400223-4607070198567",
+        "SNSD-DRI-628100312-4607070198567",
+        "SNSD-DRI-628800348-4607070198567"
+      ],
+      "source": "https://liquimoly.ru/ajax/map_api.php"
+    },
+    "115088гмоскваул1аядубровскаяд13а1": {
+      "target": "115088, г. Москва, ул. 1-ая Дубровская, д. 13А, 1",
+      "directory_address": "Москва г, Дубровская 1-я ул, д. 13А",
+      "lat": "55.72247",
+      "lon": "37.67459",
+      "orders": [
+        "SNSD-DRI-627400269-4607070198673",
+        "SNSD-DRI-628100324-4607070198673",
+        "SNSD-DRI-628800178-4607070198673",
+        "SNSD-DRI-629500160-4607070198673"
+      ],
+      "source": "https://liquimoly.ru/ajax/map_api.php"
+    },
+    "394042гворонежулостужевад56": {
+      "target": "394042, г. Воронеж, ул. Остужева, д. 56",
+      "directory_address": "Россия, Воронежская область, Воронеж, ул. Остужева, д.56",
+      "lat": "51.67866",
+      "lon": "39.28430",
+      "orders": [
+        "SNSD-DRI-627400310-4607070199830",
+        "SNSD-DRI-628100460-4607070199830",
+        "SNSD-DRI-628800247-4607070199830",
+        "SNSD-DRI-629500284-4607070199830"
+      ],
+      "source": "https://liquimoly.ru/ajax/map_api.php"
+    },
+    "117545гмоскваулдорожнаяд1корп1": {
+      "target": "117545, г. Москва, ул. Дорожная, д.1, корп.1",
+      "directory_address": "Россия, г. Москва, ул.Дорожная, д.1, стр.1",
+      "lat": "55.63049",
+      "lon": "37.62481",
+      "orders": [
+        "SNSD-DRI-627400342-4607070199977",
+        "SNSD-DRI-628100499-4607070199977",
+        "SNSD-DRI-629500232-4607070199977"
+      ],
+      "source": "https://liquimoly.ru/ajax/map_api.php"
+    },
+    "420034респтатарстангказаньулмуллануравахитовад4": {
+      "target": "420034, Респ. Татарстан,г. Казань, ул. Мулланура Вахитова, д. 4",
+      "directory_address": "Россия, республика Татарстан,г. Казань, ул. Вахитова, д. 4",
+      "lat": "55.81215",
+      "lon": "49.08198",
+      "orders": [
+        "SNSD-DRI-627400356-4607070199908",
+        "SNSD-DRI-628100568-4607070199908",
+        "SNSD-DRI-628800261-4607070199908",
+        "SNSD-DRI-629500226-4607070199908"
+      ],
+      "source": "https://liquimoly.ru/ajax/map_api.php"
+    },
+    "142715московскаяоблленинскийгопоссовхозаимленинавлд8": {
+      "target": "142715, Московская обл., Ленинский г.о., пос. совхоза им. Ленина, влд.8",
+      "directory_address": "142715, Московская область, Ленинский район, с/п Совхоз имени Ленина, пос. совхоза им. Ленина, 8",
+      "lat": "55.57494",
+      "lon": "37.75492",
+      "orders": [
+        "SNSD-DRI-627400486-4607070198680",
+        "SNSD-DRI-628100355-4607070198680",
+        "SNSD-DRI-628800262-4607070198680",
+        "SNSD-DRI-629500202-4607070198680"
+      ],
+      "source": "https://liquimoly.ru/ajax/map_api.php"
+    },
+    "660050красноярскийкрайгкрасноярскулкутузовад1уч196": {
+      "target": "660050, Красноярский край, г. Красноярск, ул. Кутузова, д. 1, уч. 196",
+      "directory_address": "Красноярск г, Кутузова ул, д. 1 уч.196",
+      "lat": "55.99039",
+      "lon": "92.98224",
+      "orders": [
+        "SNSD-TOB-627400232-4607070199069",
+        "SNSD-TOB-628800375-4607070199069"
+      ],
+      "source": "https://liquimoly.ru/ajax/map_api.php"
+    },
+    "625062тюменскаяоблгтюменьулмельникайтед141": {
+      "target": "625062, Тюменская обл. г. Тюмень, ул. Мельникайте, д. 141",
+      "directory_address": "Россия, Тюмень, Мельникайте улица, д. 141",
+      "lat": "57.11403",
+      "lon": "65.54341",
+      "orders": [
+        "SNSD-TOB-627400237-4607070199786",
+        "SNSD-TOB-628800239-4607070199786"
+      ],
+      "source": "https://liquimoly.ru/ajax/map_api.php"
+    },
+    "656922алтайскийкрайгбарнаулпавловскийтрактд309": {
+      "target": "656922, Алтайский край, г. Барнаул, Павловский тракт, д. 309",
+      "directory_address": "Барнаул, Павловский тракт, д. 309",
+      "lat": "53.34526",
+      "lon": "83.64219",
+      "orders": [
+        "SNSD-TOB-627400321-4607070199106",
+        "SNSD-TOB-628800324-4607070199106"
+      ],
+      "source": "https://liquimoly.ru/ajax/map_api.php"
+    },
+    "660015красноярскийкрайемельяновскийрайонпсолонцыпроспекткотельниковад1": {
+      "target": "660015, Красноярский край, Емельяновский район, п. Солонцы, проспект Котельникова, д. 1",
+      "directory_address": "Красноярский край, Емельяновский р-н, Солонцы п, Котельникова, д.1",
+      "lat": "56.06255",
+      "lon": "92.84105",
+      "orders": [
+        "SNSD-TOB-628800492-4607070199557"
+      ],
+      "source": "https://liquimoly.ru/ajax/map_api.php"
+    }
+  },
+  "selected_5post_verified": {},
+  "selected_5post_research": {}
+}
