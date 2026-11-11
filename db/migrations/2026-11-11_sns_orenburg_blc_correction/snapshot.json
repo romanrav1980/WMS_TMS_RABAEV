@@ -1,0 +1,168 @@
+{
+  "migration_id": "2026-11-11-sns-orenburg-blc-correction",
+  "prepared_at_utc": "2026-11-11T01:40:58.419003+00:00",
+  "source_sha256": {
+    "api\\wms_api_server\\runtime\\sns_dispatch_addresses.json": "30a4b8fdf74ed53d2c0d5ee1bebb7935f4fc23cd79961de719dd83d0678cfe24",
+    "SNS График поставок\\EXPORT1.XLSX": "bb7f61ba1b63cb5d48bdd2d0d3d7ca16aafaa48459098c1f43994337b81a4500",
+    "SNS График поставок\\data\\october.json": "4f314412fd9230369331d512ac3cbe990e8ddac71215529c0af82baee7cc5917",
+    "db\\migrations\\2026-11-11_sns_coordinates_batch1\\snapshot.json": "d42641fa9bff87707a3c33f8d69100851fc56d6a45c9127ad9022d88b3f44cf4",
+    "db\\migrations\\2026-11-11_sns_coordinates_batch1\\manifest.json": "7277349b9a09e0e71d27dbdb0328b5eb0906e79b2ea6a7679a695cbaf02ff4ef",
+    "db\\migrations\\2026-11-11_sns_coordinates_batch2\\snapshot.json": "19c7fe5d195a6cc5a6ee9b14ac439737a370113c6aaa4a731387d97ec19eb1b2",
+    "db\\migrations\\2026-11-11_sns_coordinates_batch2\\manifest.json": "39051f1cbf722a4d8b88e603ca00737d4792be66f2c48d478e208524f0ad0c7d",
+    "db\\migrations\\2026-11-11_sns_coordinates_batch3\\snapshot.json": "527a1019a4ac7cee8f8d79b6e626eb492d260f1d83e59bc407e69655061c553f",
+    "db\\migrations\\2026-11-11_sns_coordinates_batch3\\manifest.json": "c23ef0b8b57b6dbb21ffabed0417d4aa1ca5aac338f7e099df81393bc9113465",
+    "db\\migrations\\2026-11-11_sns_coordinates_batch4\\snapshot.json": "18960515e5ca2c5f486a62fd5f720557c3b1dd4c9c562a9d73bb8d02820c8b9e",
+    "db\\migrations\\2026-11-11_sns_coordinates_batch4\\manifest.json": "8576276bade24b6001769d2d81dadfb3236199a7d2c45fe59fa92f63eca6aa58",
+    "db\\migrations\\2026-11-11_sns_coordinates_batch5\\snapshot.json": "ba6738cb6e4d81d2f38e48a3bb7647c692cc71fde2be438023ca0d185595a7df",
+    "db\\migrations\\2026-11-11_sns_coordinates_batch5\\manifest.json": "0d2c729d728636d2e975e9c842c8fc5347c9d0c7eb3e3f1937295de2b20c2018",
+    "db\\migrations\\2026-11-11_sns_coordinates_batch6\\snapshot.json": "bd036d532d0b9c5a6ee5dfcf97533a9ae6021b5b137f71a2094b3f148aea0baf",
+    "db\\migrations\\2026-11-11_sns_coordinates_batch6\\manifest.json": "351cc7818047dfc1a2be29e28044238bd95d3f7101db389134cc5dad28b30174",
+    "db\\migrations\\2026-11-11_sns_coordinates_batch7\\snapshot.json": "a319b8b2330662ad683eeeddaecb61f2904124c61a9b06d117655d465d4e322e",
+    "db\\migrations\\2026-11-11_sns_coordinates_batch7\\manifest.json": "59543b7c01987210656706eeb00c26df0aa4355b3814f97ec602b37ccc6ab7b4",
+    "db\\migrations\\2026-11-11_sns_5post_gln_correction\\snapshot.json": "583ea2f21312606d24b2ac172afbaad4583a77db9283fd40467d8153b8b062ac",
+    "db\\migrations\\2026-11-11_sns_5post_gln_correction\\manifest.json": "e2c813c381d73d72deef904f7c27bea2ac3520c596f786ce5b9108d98d62e78e"
+  },
+  "count": 5,
+  "counts_by_gln": {
+    "4606038309441": 5
+  },
+  "rows": [
+    {
+      "st": "SNSD-DRI-7710586430",
+      "addr": "SNSD-Пятерочка-742",
+      "old_lat": "51.8545537",
+      "old_lon": "55.1509325",
+      "new_lat": "51.8545537",
+      "new_lon": "55.1509325",
+      "trip": null,
+      "gln": "4606038309441",
+      "runtime_address": "460961,Оренбургская обл,Оренбург г,Тихая ул,14",
+      "evidence": {
+        "url": "https://www.openstreetmap.org/way/232699698",
+        "gln_address_url": "https://redmine.kb99.pro/attachments/1750",
+        "kind": "orenburg_direct_blc_address",
+        "confirmation": "Direct BLC address Tikhaya 14 takes priority for these orders; GLN directory Tikhaya 30 conflicts; X5 facility affiliation and gate unconfirmed"
+      }
+    },
+    {
+      "st": "SNSD-DRI-7713596033",
+      "addr": "SNSD-Пятерочка-1120",
+      "old_lat": "51.8545537",
+      "old_lon": "55.1509325",
+      "new_lat": "51.8545537",
+      "new_lon": "55.1509325",
+      "trip": null,
+      "gln": "4606038309441",
+      "runtime_address": "460961,Оренбургская обл,Оренбург г,Тихая ул,14",
+      "evidence": {
+        "url": "https://www.openstreetmap.org/way/232699698",
+        "gln_address_url": "https://redmine.kb99.pro/attachments/1750",
+        "kind": "orenburg_direct_blc_address",
+        "confirmation": "Direct BLC address Tikhaya 14 takes priority for these orders; GLN directory Tikhaya 30 conflicts; X5 facility affiliation and gate unconfirmed"
+      }
+    },
+    {
+      "st": "SNSD-DRI-7715457999",
+      "addr": "SNSD-Пятерочка-1418",
+      "old_lat": "51.8545537",
+      "old_lon": "55.1509325",
+      "new_lat": "51.8545537",
+      "new_lon": "55.1509325",
+      "trip": null,
+      "gln": "4606038309441",
+      "runtime_address": "460961,Оренбургская обл,Оренбург г,Тихая ул,14",
+      "evidence": {
+        "url": "https://www.openstreetmap.org/way/232699698",
+        "gln_address_url": "https://redmine.kb99.pro/attachments/1750",
+        "kind": "orenburg_direct_blc_address",
+        "confirmation": "Direct BLC address Tikhaya 14 takes priority for these orders; GLN directory Tikhaya 30 conflicts; X5 facility affiliation and gate unconfirmed"
+      }
+    },
+    {
+      "st": "SNSD-DRI-7717324776",
+      "addr": "SNSD-Пятерочка-1711",
+      "old_lat": "51.8545537",
+      "old_lon": "55.1509325",
+      "new_lat": "51.8545537",
+      "new_lon": "55.1509325",
+      "trip": null,
+      "gln": "4606038309441",
+      "runtime_address": "460961,Оренбургская обл,Оренбург г,Тихая ул,14",
+      "evidence": {
+        "url": "https://www.openstreetmap.org/way/232699698",
+        "gln_address_url": "https://redmine.kb99.pro/attachments/1750",
+        "kind": "orenburg_direct_blc_address",
+        "confirmation": "Direct BLC address Tikhaya 14 takes priority for these orders; GLN directory Tikhaya 30 conflicts; X5 facility affiliation and gate unconfirmed"
+      }
+    },
+    {
+      "st": "SNSD-DRI-7719202237",
+      "addr": "SNSD-Пятерочка-1939",
+      "old_lat": "51.8545537",
+      "old_lon": "55.1509325",
+      "new_lat": "51.8545537",
+      "new_lon": "55.1509325",
+      "trip": null,
+      "gln": "4606038309441",
+      "runtime_address": "460961,Оренбургская обл,Оренбург г,Тихая ул,14",
+      "evidence": {
+        "url": "https://www.openstreetmap.org/way/232699698",
+        "gln_address_url": "https://redmine.kb99.pro/attachments/1750",
+        "kind": "orenburg_direct_blc_address",
+        "confirmation": "Direct BLC address Tikhaya 14 takes priority for these orders; GLN directory Tikhaya 30 conflicts; X5 facility affiliation and gate unconfirmed"
+      }
+    }
+  ],
+  "selected_runtime": {
+    "SNSD-DRI-7710586430": {
+      "city": "Оренбург",
+      "district": "Дзержинский район",
+      "address": "460961,Оренбургская обл,Оренбург г,Тихая ул,14",
+      "receiver": "Х5 RG",
+      "lat": "51.8545537",
+      "lon": "55.1509325",
+      "osm": "https://www.openstreetmap.org/way/232699698",
+      "district_source": "https://rubrikator.org/russia/orenburg/raspredelitelnyi-centr"
+    },
+    "SNSD-DRI-7713596033": {
+      "city": "Оренбург",
+      "district": "Дзержинский район",
+      "address": "460961,Оренбургская обл,Оренбург г,Тихая ул,14",
+      "receiver": "Х5 RG",
+      "lat": "51.8545537",
+      "lon": "55.1509325",
+      "osm": "https://www.openstreetmap.org/way/232699698",
+      "district_source": "https://rubrikator.org/russia/orenburg/raspredelitelnyi-centr"
+    },
+    "SNSD-DRI-7715457999": {
+      "city": "Оренбург",
+      "district": "Дзержинский район",
+      "address": "460961,Оренбургская обл,Оренбург г,Тихая ул,14",
+      "receiver": "Х5 RG",
+      "lat": "51.8545537",
+      "lon": "55.1509325",
+      "osm": "https://www.openstreetmap.org/way/232699698",
+      "district_source": "https://rubrikator.org/russia/orenburg/raspredelitelnyi-centr"
+    },
+    "SNSD-DRI-7717324776": {
+      "city": "Оренбург",
+      "district": "Дзержинский район",
+      "address": "460961,Оренбургская обл,Оренбург г,Тихая ул,14",
+      "receiver": "Х5 RG",
+      "lat": "51.8545537",
+      "lon": "55.1509325",
+      "osm": "https://www.openstreetmap.org/way/232699698",
+      "district_source": "https://rubrikator.org/russia/orenburg/raspredelitelnyi-centr"
+    },
+    "SNSD-DRI-7719202237": {
+      "city": "Оренбург",
+      "district": "Дзержинский район",
+      "address": "460961,Оренбургская обл,Оренбург г,Тихая ул,14",
+      "receiver": "Х5 RG",
+      "lat": "51.8545537",
+      "lon": "55.1509325",
+      "osm": "https://www.openstreetmap.org/way/232699698",
+      "district_source": "https://rubrikator.org/russia/orenburg/raspredelitelnyi-centr"
+    }
+  }
+}
