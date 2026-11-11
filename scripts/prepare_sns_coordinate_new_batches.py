@@ -27,6 +27,7 @@ CONFIG = {
     35: ('51.818572', '39.205586', 10, 'x5_aidarovo_5post_gln'),
     36: ('55.240695', '36.66259', 9, 'x5_vorsino_gln'),
     37: ('53.0849153', '50.1544309', 9, 'x5_lopatino_building_inferred'),
+    38: ('45.201693', '39.126521', 7, 'fixprice_dinskaya_inferred'),
 }
 
 def generate(n):
@@ -64,7 +65,7 @@ def generate(n):
         protected_map[r['st']] = r
     protected_rows = list(protected_map.values())""")
     src = src.replace('len(protected_st) != 838 or len(protected_addr) != 838', 'len(protected_st) != 924 or len(protected_addr) != 924')
-    if n == 37:
+    if n in (37, 38):
         src = src.replace('PRIOR_NEW = (15, 9, 10, 11, 12, 13, 14, 16)', 'PRIOR_NEW = (15, 9, 10, 11, 12, 13, 14, 16, 29, 30, 31, 32, 33, 34, 35, 36)')
         src = src.replace('len(protected_st) != 924 or len(protected_addr) != 924', 'len(protected_st) != 1026 or len(protected_addr) != 1026')
     start = src.index('        if (gln == \'4640014341094\'')
@@ -90,6 +91,8 @@ def generate(n):
     if n == 36:
         src = src.replace("and len(order['links']) == 1):", "and gln == '4606038127588' and len(order['links']) == 1):")
         src = src.replace("'building_source': candidate.get('building_source')}", "'building_source': candidate.get('building_source'), 'gln_registry_2018': 'https://redmine.kb99.pro/attachments/1750'}")
+    if n == 38:
+        src = src.replace("and len(order['links']) == 1):", "and gln == '4670104505464' and len(order['links']) == 1):")
     if n == 34:
         src = src.replace("    selected, excluded = {}, []", "    logistics_by_link = {}\n    for record in json.loads(LOGISTICS_SOURCE.read_text(encoding='utf8'))['records']:\n        logistics_by_link.setdefault((str(record.get('trip')), str(record.get('operation'))), []).append(record)\n    selected, excluded = {}, []")
         src = src.replace("and len(order['links']) == 1):", "and gln == '4630019193675' and order['links'] and (len(order['links']) == 1 or all(any(normalize(r.get('address')) == normalize(candidate['address']) and str(r.get('recipient_id')) == '1001451603' for r in logistics_by_link.get(link, [])) for link in order['links']))):")
@@ -104,7 +107,7 @@ def generate(n):
     check = check.replace("    runtime = source('sns_dispatch_addresses.json')", "    address_evidence = source('gln_geo_existing_address_coordinates.json')['addresses']\n    for key, expected in snapshot['selected_address_evidence'].items():\n        if address_evidence.get(key) != expected:\n            raise RuntimeError('Selected address evidence changed: ' + key)\n    runtime = source('sns_dispatch_addresses.json')")
     check = check.replace("        cur.execute(plsql('000_preflight.sql'))", "        for number in (15, 9, 10, 11, 12, 13, 14, 16):\n            prior = ROOT / f'db/migrations/2026-11-11_sns_coordinates_batch{number}/003_verify.sql'\n            text = prior.read_text(encoding='utf8')\n            cur.execute('DECLARE' + text.split('DECLARE', 1)[1].rsplit('/', 1)[0])\n        cur.execute(plsql('000_preflight.sql'))")
     check = check.replace("        cur.execute(plsql('000_preflight.sql'))", "        correction = ROOT / 'db/migrations/2026-11-11_sns_serov_gln_correction/003_verify.sql'\n        text = correction.read_text(encoding='utf8')\n        cur.execute('DECLARE' + text.split('DECLARE', 1)[1].rsplit('/', 1)[0])\n        cur.execute(plsql('000_preflight.sql'))")
-    if n == 37:
+    if n in (37, 38):
         check = check.replace('for number in (15, 9, 10, 11, 12, 13, 14, 16):', 'for number in (15, 9, 10, 11, 12, 13, 14, 16, 29, 30, 31, 32, 33, 34, 35, 36):')
     checker.write_text(check, encoding='utf8')
 
