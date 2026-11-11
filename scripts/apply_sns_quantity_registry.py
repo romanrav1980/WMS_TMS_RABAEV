@@ -77,15 +77,25 @@ def main():
             assert_source(cur,records)
             print('Preflight passed: 2016 source records match exactly')
         elif action == 'apply':
-            if exists: raise RuntimeError('Registry already exists; verify before any action')
             cur.execute('select status from RRL_SCHEMA_MIGRATIONS where MIGRATION_ID=:id',id=MIGRATION)
             status = cur.fetchone()
             if status and status[0] != 'ROLLED_BACK': raise RuntimeError('Unexpected migration ledger state')
+            if exists:
+                cur.execute("select column_name from user_tab_columns where table_name='RRL_SNS_QUANTITY_ORIGIN' order by column_id")
+                expected = 'ST_ID ST_NUMBER PALLET_UID BOXES_ORIGIN WEIGHT_ORIGIN VOLUME_ORIGIN SNAP_QUANTITY SNAP_WEIGHT SNAP_TARESIZE SNAP_PACK_COUNT SNAP_EI SOURCE_NOTE_SHA256 SOURCE_MIGRATION'.split()
+                if [r[0] for r in cur.fetchall()] != expected: raise RuntimeError('Unexpected existing registry structure')
+                cur.execute("select constraint_type,status from user_constraints where table_name='RRL_SNS_QUANTITY_ORIGIN' and constraint_type in ('P','U')")
+                if sorted(cur.fetchall()) != [('P','ENABLED'),('U','ENABLED'),('U','ENABLED')]: raise RuntimeError('Unexpected registry constraints')
+                cur.execute('select count(*) from RRL_SNS_QUANTITY_ORIGIN')
+                if cur.fetchone()[0] != 0: raise RuntimeError('Existing registry is not empty')
+                cur.execute("select count(*) from user_dependencies where referenced_name='RRL_SNS_QUANTITY_ORIGIN'")
+                if cur.fetchone()[0] != 0: raise RuntimeError('Existing registry has dependencies')
             assert_source(cur,records)
-            cur.execute((FOLDER / '001_schema.sql').read_text(encoding='utf8').strip().rstrip(';'))
+            if not exists:
+                cur.execute((FOLDER / '001_schema.sql').read_text(encoding='utf8').strip().rstrip(';'))
             try:
-                cur.execute('lock table RRL_SBORKA_PALLETS in share mode nowait')
-                cur.execute('lock table RRL_SBORKA_PALLET_ROWS in share mode nowait')
+                cur.execute('lock table RRL_SBORKA_PALLETS in share mode wait 10')
+                cur.execute('lock table RRL_SBORKA_PALLET_ROWS in share mode wait 10')
                 assert_source(cur,records)
                 cur.executemany('insert into RRL_SNS_QUANTITY_ORIGIN values (:1,:2,:3,:4,:5,:6,:7,:8,:9,:10,:11,:12,:13)',registry_rows(records))
                 if status:
