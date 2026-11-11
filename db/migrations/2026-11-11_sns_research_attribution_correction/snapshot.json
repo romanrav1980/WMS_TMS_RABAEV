@@ -1,0 +1,533 @@
+{
+  "migration_id": "2026-11-11-sns-research-attribution-correction",
+  "prepared_at_utc": "2026-11-11T02:43:57.758125+00:00",
+  "source_sha256": {
+    "api\\wms_api_server\\runtime\\sns_dispatch_addresses.json": "e46ca1b0a2f6a943df65b2115a7aad5661f8d27538b02b053c7c15f56ce52e5a",
+    "SNS График поставок\\data\\gln_geo_existing_address_coordinates.json": "01c555f036107869a179515187c49db87a2c4eef7129d5cbc395001863d062d4",
+    "db\\migrations\\2026-11-11_sns_coordinates_batch81\\snapshot.json": "211a3fc31fdc748b8b1b150e69e59f9b371fc9b951de923e801bd40f30d2ff2d",
+    "db\\migrations\\2026-11-11_sns_coordinates_batch81\\manifest.json": "da5b39949b003cea685789e6cc686ac441b4398500b44ffc351c1f56d964dc3e",
+    "db\\migrations\\2026-11-11_sns_coordinates_batch82\\snapshot.json": "7e22ddd6c5d6d5574cdc366129839bac59fb71bd5925655bc958d53172222f5a",
+    "db\\migrations\\2026-11-11_sns_coordinates_batch82\\manifest.json": "60dfad0e8f64248b8a2d39db4b436586cccf8066a243d0f89d02e0992ebecac6"
+  },
+  "count": 8,
+  "rows": [
+    {
+      "st": "SNSD-TOB-23000Y9004861",
+      "addr": "SNSD-860000 РЦ Сургут-195",
+      "old_lat": "61.285753",
+      "old_lon": "73.200716",
+      "new_lat": "61.285753",
+      "new_lon": "73.200716",
+      "trip": null,
+      "evidence": {
+        "kind": "research_attribution_correction",
+        "url": "https://surgut.jsprav.ru/optovyie-magazinyi/magnit-raspredelitelnyi-tsentr/",
+        "verification": "Directory marker is for Magnit distribution center at structure 2. Orders and separate directory name structure 4. Research selected the other Magnit center as an approximate area reference; common site, physical distance, building 4 and receiving gate are not verified. Do not treat this as coordinates of structure 4.",
+        "precision": "approximate other or named facility site marker; target gate unverified",
+        "location_quality": "other_facility_structure2_approximation_structure4_unverified",
+        "additional_sources": [
+          "https://static-maps.yandex.ru/1.x/?l=map&pt=73.200716%2C61.285753%2Cpm2blm&size=400%2C250&z=13",
+          "https://surgut.spravker.ru/arenda-skladov/",
+          "https://lokosovo.ru/wp-content/uploads/2023/06/ep_prilozhenie_1_iam_hmao_surgutskij.pdf"
+        ],
+        "alternative_coordinates": [
+          61.288221,
+          73.223323
+        ]
+      },
+      "previous_evidence": {
+        "kind": "runtime_geodata_inferred",
+        "url": "https://surgut.jsprav.ru/optovyie-magazinyi/magnit-raspredelitelnyi-tsentr/",
+        "gln": "",
+        "address": "628452, Ханты-Мансийский Автономный округ - Югра АО, Сургутский р-н, с4, территория Первая Солнечная Промзона, посёлок Солнечный",
+        "location_quality": "other_facility_structure2_approximation_structure4_unverified",
+        "verification": "Directory marker is for Magnit distribution center at structure 2. Orders and separate directory name structure 4. User requested using the other Magnit center as an approximate area reference; common site, physical distance, building 4 and receiving gate are not verified. Do not treat this as coordinates of structure 4.",
+        "precision": "approximate other or named facility site marker; target gate unverified",
+        "address_equivalence": null,
+        "additional_sources": [
+          "https://static-maps.yandex.ru/1.x/?l=map&pt=73.200716%2C61.285753%2Cpm2blm&size=400%2C250&z=13",
+          "https://surgut.spravker.ru/arenda-skladov/",
+          "https://lokosovo.ru/wp-content/uploads/2023/06/ep_prilozhenie_1_iam_hmao_surgutskij.pdf"
+        ],
+        "address_source": null,
+        "building_source": null,
+        "alternative_coordinates": [
+          61.288221,
+          73.223323
+        ],
+        "alternative_addresses": null,
+        "alternatives": null,
+        "fivepost_comparison": null
+      }
+    },
+    {
+      "st": "SNSD-TOB-23000Y9051044",
+      "addr": "SNSD-РЦ Адыгея-656",
+      "old_lat": "44.872323",
+      "old_lon": "39.180804",
+      "new_lat": "44.872323",
+      "new_lon": "39.180804",
+      "trip": null,
+      "evidence": {
+        "kind": "research_attribution_correction",
+        "url": "https://adyigejsk.jsprav.ru/skladyi-skladskie-uslugi-i-uslugi-hraneniya/industrialnyi-park-romeks-teuchezhskii/",
+        "verification": "Research-identified coordinate is an estimated Romex industrial park reference. ALTLOG associates GLN 4680328733673 and this address with Tander / RC Adygeya. The coordinate is not verified as the Magnit building, receiving point or gate; do not associate these orders with X5 or modify other Kochkin facilities.",
+        "precision": "industrial park estimate; target building and gate unverified",
+        "location_quality": "industrial_park_estimate_indirect_recipient_link",
+        "additional_sources": [
+          "https://altlog.ru/spravochnik-adresov-gln/magnit"
+        ],
+        "alternative_coordinates": null
+      },
+      "previous_evidence": {
+        "kind": "runtime_geodata_inferred",
+        "url": "https://adyigejsk.jsprav.ru/skladyi-skladskie-uslugi-i-uslugi-hraneniya/industrialnyi-park-romeks-teuchezhskii/",
+        "gln": "",
+        "address": "Россия, Республика Адыгея, м. район Теучежский, сельское поселение Пчегатлукайское, хутор Коч-кин, улица Логистическая, строение 1",
+        "location_quality": "industrial_park_estimate_indirect_recipient_link",
+        "verification": "User-supplied coordinate is an estimated Romex industrial park reference. ALTLOG associates GLN 4680328733673 and this address with Tander / RC Adygeya. The coordinate is not verified as the Magnit building, receiving point or gate; do not associate these orders with X5 or modify other Kochkin facilities.",
+        "precision": "industrial park estimate; target building and gate unverified",
+        "address_equivalence": null,
+        "additional_sources": [
+          "https://altlog.ru/spravochnik-adresov-gln/magnit"
+        ],
+        "address_source": null,
+        "building_source": null,
+        "alternative_coordinates": null,
+        "alternative_addresses": null,
+        "alternatives": null,
+        "fivepost_comparison": null
+      }
+    },
+    {
+      "st": "SNSD-TOB-23000Y9055599",
+      "addr": "SNSD-РЦ Адыгея-679",
+      "old_lat": "44.872323",
+      "old_lon": "39.180804",
+      "new_lat": "44.872323",
+      "new_lon": "39.180804",
+      "trip": null,
+      "evidence": {
+        "kind": "research_attribution_correction",
+        "url": "https://adyigejsk.jsprav.ru/skladyi-skladskie-uslugi-i-uslugi-hraneniya/industrialnyi-park-romeks-teuchezhskii/",
+        "verification": "Research-identified coordinate is an estimated Romex industrial park reference. ALTLOG associates GLN 4680328733673 and this address with Tander / RC Adygeya. The coordinate is not verified as the Magnit building, receiving point or gate; do not associate these orders with X5 or modify other Kochkin facilities.",
+        "precision": "industrial park estimate; target building and gate unverified",
+        "location_quality": "industrial_park_estimate_indirect_recipient_link",
+        "additional_sources": [
+          "https://altlog.ru/spravochnik-adresov-gln/magnit"
+        ],
+        "alternative_coordinates": null
+      },
+      "previous_evidence": {
+        "kind": "runtime_geodata_inferred",
+        "url": "https://adyigejsk.jsprav.ru/skladyi-skladskie-uslugi-i-uslugi-hraneniya/industrialnyi-park-romeks-teuchezhskii/",
+        "gln": "",
+        "address": "Россия, Республика Адыгея, м. район Теучежский, сельское поселение Пчегатлукайское, хутор Коч-кин, улица Логистическая, строение 1",
+        "location_quality": "industrial_park_estimate_indirect_recipient_link",
+        "verification": "User-supplied coordinate is an estimated Romex industrial park reference. ALTLOG associates GLN 4680328733673 and this address with Tander / RC Adygeya. The coordinate is not verified as the Magnit building, receiving point or gate; do not associate these orders with X5 or modify other Kochkin facilities.",
+        "precision": "industrial park estimate; target building and gate unverified",
+        "address_equivalence": null,
+        "additional_sources": [
+          "https://altlog.ru/spravochnik-adresov-gln/magnit"
+        ],
+        "address_source": null,
+        "building_source": null,
+        "alternative_coordinates": null,
+        "alternative_addresses": null,
+        "alternatives": null,
+        "fivepost_comparison": null
+      }
+    },
+    {
+      "st": "SNSD-TOB-YB22020744",
+      "addr": "SNSD-860000 РЦ Сургут-22",
+      "old_lat": "61.285753",
+      "old_lon": "73.200716",
+      "new_lat": "61.285753",
+      "new_lon": "73.200716",
+      "trip": null,
+      "evidence": {
+        "kind": "research_attribution_correction",
+        "url": "https://surgut.jsprav.ru/optovyie-magazinyi/magnit-raspredelitelnyi-tsentr/",
+        "verification": "Directory marker is for Magnit distribution center at structure 2. Orders and separate directory name structure 4. Research selected the other Magnit center as an approximate area reference; common site, physical distance, building 4 and receiving gate are not verified. Do not treat this as coordinates of structure 4.",
+        "precision": "approximate other or named facility site marker; target gate unverified",
+        "location_quality": "other_facility_structure2_approximation_structure4_unverified",
+        "additional_sources": [
+          "https://static-maps.yandex.ru/1.x/?l=map&pt=73.200716%2C61.285753%2Cpm2blm&size=400%2C250&z=13",
+          "https://surgut.spravker.ru/arenda-skladov/",
+          "https://lokosovo.ru/wp-content/uploads/2023/06/ep_prilozhenie_1_iam_hmao_surgutskij.pdf"
+        ],
+        "alternative_coordinates": [
+          61.288221,
+          73.223323
+        ]
+      },
+      "previous_evidence": {
+        "kind": "runtime_geodata_inferred",
+        "url": "https://surgut.jsprav.ru/optovyie-magazinyi/magnit-raspredelitelnyi-tsentr/",
+        "gln": "",
+        "address": "628452, Ханты-Мансийский Автономный округ - Югра АО, Сургутский р-н, с4, территория Первая Солнечная Промзона, посёлок Солнечный",
+        "location_quality": "other_facility_structure2_approximation_structure4_unverified",
+        "verification": "Directory marker is for Magnit distribution center at structure 2. Orders and separate directory name structure 4. User requested using the other Magnit center as an approximate area reference; common site, physical distance, building 4 and receiving gate are not verified. Do not treat this as coordinates of structure 4.",
+        "precision": "approximate other or named facility site marker; target gate unverified",
+        "address_equivalence": null,
+        "additional_sources": [
+          "https://static-maps.yandex.ru/1.x/?l=map&pt=73.200716%2C61.285753%2Cpm2blm&size=400%2C250&z=13",
+          "https://surgut.spravker.ru/arenda-skladov/",
+          "https://lokosovo.ru/wp-content/uploads/2023/06/ep_prilozhenie_1_iam_hmao_surgutskij.pdf"
+        ],
+        "address_source": null,
+        "building_source": null,
+        "alternative_coordinates": [
+          61.288221,
+          73.223323
+        ],
+        "alternative_addresses": null,
+        "alternatives": null,
+        "fivepost_comparison": null
+      }
+    },
+    {
+      "st": "SNSD-TOB-YB22140772",
+      "addr": "SNSD-860000 РЦ Сургут-354",
+      "old_lat": "61.285753",
+      "old_lon": "73.200716",
+      "new_lat": "61.285753",
+      "new_lon": "73.200716",
+      "trip": null,
+      "evidence": {
+        "kind": "research_attribution_correction",
+        "url": "https://surgut.jsprav.ru/optovyie-magazinyi/magnit-raspredelitelnyi-tsentr/",
+        "verification": "Directory marker is for Magnit distribution center at structure 2. Orders and separate directory name structure 4. Research selected the other Magnit center as an approximate area reference; common site, physical distance, building 4 and receiving gate are not verified. Do not treat this as coordinates of structure 4.",
+        "precision": "approximate other or named facility site marker; target gate unverified",
+        "location_quality": "other_facility_structure2_approximation_structure4_unverified",
+        "additional_sources": [
+          "https://static-maps.yandex.ru/1.x/?l=map&pt=73.200716%2C61.285753%2Cpm2blm&size=400%2C250&z=13",
+          "https://surgut.spravker.ru/arenda-skladov/",
+          "https://lokosovo.ru/wp-content/uploads/2023/06/ep_prilozhenie_1_iam_hmao_surgutskij.pdf"
+        ],
+        "alternative_coordinates": [
+          61.288221,
+          73.223323
+        ]
+      },
+      "previous_evidence": {
+        "kind": "runtime_geodata_inferred",
+        "url": "https://surgut.jsprav.ru/optovyie-magazinyi/magnit-raspredelitelnyi-tsentr/",
+        "gln": "",
+        "address": "628452, Ханты-Мансийский Автономный округ - Югра АО, Сургутский р-н, с4, территория Первая Солнечная Промзона, посёлок Солнечный",
+        "location_quality": "other_facility_structure2_approximation_structure4_unverified",
+        "verification": "Directory marker is for Magnit distribution center at structure 2. Orders and separate directory name structure 4. User requested using the other Magnit center as an approximate area reference; common site, physical distance, building 4 and receiving gate are not verified. Do not treat this as coordinates of structure 4.",
+        "precision": "approximate other or named facility site marker; target gate unverified",
+        "address_equivalence": null,
+        "additional_sources": [
+          "https://static-maps.yandex.ru/1.x/?l=map&pt=73.200716%2C61.285753%2Cpm2blm&size=400%2C250&z=13",
+          "https://surgut.spravker.ru/arenda-skladov/",
+          "https://lokosovo.ru/wp-content/uploads/2023/06/ep_prilozhenie_1_iam_hmao_surgutskij.pdf"
+        ],
+        "address_source": null,
+        "building_source": null,
+        "alternative_coordinates": [
+          61.288221,
+          73.223323
+        ],
+        "alternative_addresses": null,
+        "alternatives": null,
+        "fivepost_comparison": null
+      }
+    },
+    {
+      "st": "SNSD-TOB-YB22202962",
+      "addr": "SNSD-860000 РЦ Сургут-523",
+      "old_lat": "61.285753",
+      "old_lon": "73.200716",
+      "new_lat": "61.285753",
+      "new_lon": "73.200716",
+      "trip": null,
+      "evidence": {
+        "kind": "research_attribution_correction",
+        "url": "https://surgut.jsprav.ru/optovyie-magazinyi/magnit-raspredelitelnyi-tsentr/",
+        "verification": "Directory marker is for Magnit distribution center at structure 2. Orders and separate directory name structure 4. Research selected the other Magnit center as an approximate area reference; common site, physical distance, building 4 and receiving gate are not verified. Do not treat this as coordinates of structure 4.",
+        "precision": "approximate other or named facility site marker; target gate unverified",
+        "location_quality": "other_facility_structure2_approximation_structure4_unverified",
+        "additional_sources": [
+          "https://static-maps.yandex.ru/1.x/?l=map&pt=73.200716%2C61.285753%2Cpm2blm&size=400%2C250&z=13",
+          "https://surgut.spravker.ru/arenda-skladov/",
+          "https://lokosovo.ru/wp-content/uploads/2023/06/ep_prilozhenie_1_iam_hmao_surgutskij.pdf"
+        ],
+        "alternative_coordinates": [
+          61.288221,
+          73.223323
+        ]
+      },
+      "previous_evidence": {
+        "kind": "runtime_geodata_inferred",
+        "url": "https://surgut.jsprav.ru/optovyie-magazinyi/magnit-raspredelitelnyi-tsentr/",
+        "gln": "",
+        "address": "628452, Ханты-Мансийский Автономный округ - Югра АО, Сургутский р-н, с4, территория Первая Солнечная Промзона, посёлок Солнечный",
+        "location_quality": "other_facility_structure2_approximation_structure4_unverified",
+        "verification": "Directory marker is for Magnit distribution center at structure 2. Orders and separate directory name structure 4. User requested using the other Magnit center as an approximate area reference; common site, physical distance, building 4 and receiving gate are not verified. Do not treat this as coordinates of structure 4.",
+        "precision": "approximate other or named facility site marker; target gate unverified",
+        "address_equivalence": null,
+        "additional_sources": [
+          "https://static-maps.yandex.ru/1.x/?l=map&pt=73.200716%2C61.285753%2Cpm2blm&size=400%2C250&z=13",
+          "https://surgut.spravker.ru/arenda-skladov/",
+          "https://lokosovo.ru/wp-content/uploads/2023/06/ep_prilozhenie_1_iam_hmao_surgutskij.pdf"
+        ],
+        "address_source": null,
+        "building_source": null,
+        "alternative_coordinates": [
+          61.288221,
+          73.223323
+        ],
+        "alternative_addresses": null,
+        "alternatives": null,
+        "fivepost_comparison": null
+      }
+    },
+    {
+      "st": "SNSD-TOB-YB22203672",
+      "addr": "SNSD-РЦ Адыгея-527",
+      "old_lat": "44.872323",
+      "old_lon": "39.180804",
+      "new_lat": "44.872323",
+      "new_lon": "39.180804",
+      "trip": null,
+      "evidence": {
+        "kind": "research_attribution_correction",
+        "url": "https://adyigejsk.jsprav.ru/skladyi-skladskie-uslugi-i-uslugi-hraneniya/industrialnyi-park-romeks-teuchezhskii/",
+        "verification": "Research-identified coordinate is an estimated Romex industrial park reference. ALTLOG associates GLN 4680328733673 and this address with Tander / RC Adygeya. The coordinate is not verified as the Magnit building, receiving point or gate; do not associate these orders with X5 or modify other Kochkin facilities.",
+        "precision": "industrial park estimate; target building and gate unverified",
+        "location_quality": "industrial_park_estimate_indirect_recipient_link",
+        "additional_sources": [
+          "https://altlog.ru/spravochnik-adresov-gln/magnit"
+        ],
+        "alternative_coordinates": null
+      },
+      "previous_evidence": {
+        "kind": "runtime_geodata_inferred",
+        "url": "https://adyigejsk.jsprav.ru/skladyi-skladskie-uslugi-i-uslugi-hraneniya/industrialnyi-park-romeks-teuchezhskii/",
+        "gln": "",
+        "address": "Россия, Республика Адыгея, м. район Теучежский, сельское поселение Пчегатлукайское, хутор Коч-кин, улица Логистическая, строение 1",
+        "location_quality": "industrial_park_estimate_indirect_recipient_link",
+        "verification": "User-supplied coordinate is an estimated Romex industrial park reference. ALTLOG associates GLN 4680328733673 and this address with Tander / RC Adygeya. The coordinate is not verified as the Magnit building, receiving point or gate; do not associate these orders with X5 or modify other Kochkin facilities.",
+        "precision": "industrial park estimate; target building and gate unverified",
+        "address_equivalence": null,
+        "additional_sources": [
+          "https://altlog.ru/spravochnik-adresov-gln/magnit"
+        ],
+        "address_source": null,
+        "building_source": null,
+        "alternative_coordinates": null,
+        "alternative_addresses": null,
+        "alternatives": null,
+        "fivepost_comparison": null
+      }
+    },
+    {
+      "st": "SNSD-TOB-YB22260056",
+      "addr": "SNSD-860000 РЦ Сургут-664",
+      "old_lat": "61.285753",
+      "old_lon": "73.200716",
+      "new_lat": "61.285753",
+      "new_lon": "73.200716",
+      "trip": null,
+      "evidence": {
+        "kind": "research_attribution_correction",
+        "url": "https://surgut.jsprav.ru/optovyie-magazinyi/magnit-raspredelitelnyi-tsentr/",
+        "verification": "Directory marker is for Magnit distribution center at structure 2. Orders and separate directory name structure 4. Research selected the other Magnit center as an approximate area reference; common site, physical distance, building 4 and receiving gate are not verified. Do not treat this as coordinates of structure 4.",
+        "precision": "approximate other or named facility site marker; target gate unverified",
+        "location_quality": "other_facility_structure2_approximation_structure4_unverified",
+        "additional_sources": [
+          "https://static-maps.yandex.ru/1.x/?l=map&pt=73.200716%2C61.285753%2Cpm2blm&size=400%2C250&z=13",
+          "https://surgut.spravker.ru/arenda-skladov/",
+          "https://lokosovo.ru/wp-content/uploads/2023/06/ep_prilozhenie_1_iam_hmao_surgutskij.pdf"
+        ],
+        "alternative_coordinates": [
+          61.288221,
+          73.223323
+        ]
+      },
+      "previous_evidence": {
+        "kind": "runtime_geodata_inferred",
+        "url": "https://surgut.jsprav.ru/optovyie-magazinyi/magnit-raspredelitelnyi-tsentr/",
+        "gln": "",
+        "address": "628452, Ханты-Мансийский Автономный округ - Югра АО, Сургутский р-н, с4, территория Первая Солнечная Промзона, посёлок Солнечный",
+        "location_quality": "other_facility_structure2_approximation_structure4_unverified",
+        "verification": "Directory marker is for Magnit distribution center at structure 2. Orders and separate directory name structure 4. User requested using the other Magnit center as an approximate area reference; common site, physical distance, building 4 and receiving gate are not verified. Do not treat this as coordinates of structure 4.",
+        "precision": "approximate other or named facility site marker; target gate unverified",
+        "address_equivalence": null,
+        "additional_sources": [
+          "https://static-maps.yandex.ru/1.x/?l=map&pt=73.200716%2C61.285753%2Cpm2blm&size=400%2C250&z=13",
+          "https://surgut.spravker.ru/arenda-skladov/",
+          "https://lokosovo.ru/wp-content/uploads/2023/06/ep_prilozhenie_1_iam_hmao_surgutskij.pdf"
+        ],
+        "address_source": null,
+        "building_source": null,
+        "alternative_coordinates": [
+          61.288221,
+          73.223323
+        ],
+        "alternative_addresses": null,
+        "alternatives": null,
+        "fivepost_comparison": null
+      }
+    }
+  ],
+  "selected_runtime": {
+    "SNSD-TOB-23000Y9004861": {
+      "city": "Солнечный",
+      "district": "Сургутский район",
+      "address": "628452, Ханты-Мансийский Автономный округ - Югра АО, Сургутский р-н, с4, территория Первая Солнечная Промзона, посёлок Солнечный",
+      "receiver": "860000 РЦ Сургут",
+      "lat": "61.285753",
+      "lon": "73.200716",
+      "osm": "https://surgut.jsprav.ru/optovyie-magazinyi/magnit-raspredelitelnyi-tsentr/",
+      "source": "https://altlog.ru/spravochnik-adresov-gln",
+      "gln": "4680328314261",
+      "coordinate_source": "Directory marker is for Magnit distribution center at structure 2. Orders and separate directory name structure 4. Research selected the other Magnit center as an approximate area reference; common site, physical distance, building 4 and receiving gate are not verified. Do not treat this as coordinates of structure 4.",
+      "district_source": "https://1001pochta.ru/pochtovyi-indeks/tyumenskaya-oblast/surgutskiy-rayon/628452/"
+    },
+    "SNSD-TOB-23000Y9051044": {
+      "city": "Кочкин",
+      "district": "Теучежский район",
+      "address": "Россия, Республика Адыгея, м. район Теучежский, сельское поселение Пчегатлукайское, хутор Коч-кин, улица Логистическая, строение 1",
+      "receiver": "РЦ Адыгея",
+      "lat": "44.872323",
+      "lon": "39.180804",
+      "osm": "https://adyigejsk.jsprav.ru/skladyi-skladskie-uslugi-i-uslugi-hraneniya/industrialnyi-park-romeks-teuchezhskii/",
+      "source": "https://altlog.ru/spravochnik-adresov-gln",
+      "gln": "4680328733673",
+      "coordinate_source": "Research-identified coordinate is an estimated Romex industrial park reference. ALTLOG associates GLN 4680328733673 and this address with Tander / RC Adygeya. The coordinate is not verified as the Magnit building, receiving point or gate; do not associate these orders with X5 or modify other Kochkin facilities.",
+      "district_source": "https://altlog.ru/spravochnik-adresov-gln/magnit"
+    },
+    "SNSD-TOB-23000Y9055599": {
+      "city": "Кочкин",
+      "district": "Теучежский район",
+      "address": "Россия, Республика Адыгея, м. район Теучежский, сельское поселение Пчегатлукайское, хутор Коч-кин, улица Логистическая, строение 1",
+      "receiver": "РЦ Адыгея",
+      "lat": "44.872323",
+      "lon": "39.180804",
+      "osm": "https://adyigejsk.jsprav.ru/skladyi-skladskie-uslugi-i-uslugi-hraneniya/industrialnyi-park-romeks-teuchezhskii/",
+      "source": "https://altlog.ru/spravochnik-adresov-gln",
+      "gln": "4680328733673",
+      "coordinate_source": "Research-identified coordinate is an estimated Romex industrial park reference. ALTLOG associates GLN 4680328733673 and this address with Tander / RC Adygeya. The coordinate is not verified as the Magnit building, receiving point or gate; do not associate these orders with X5 or modify other Kochkin facilities.",
+      "district_source": "https://altlog.ru/spravochnik-adresov-gln/magnit"
+    },
+    "SNSD-TOB-YB22020744": {
+      "city": "Солнечный",
+      "district": "Сургутский район",
+      "address": "628452, Ханты-Мансийский Автономный округ - Югра АО, Сургутский р-н, с4, территория Первая Солнечная Промзона, посёлок Солнечный",
+      "receiver": "860000 РЦ Сургут",
+      "lat": "61.285753",
+      "lon": "73.200716",
+      "osm": "https://surgut.jsprav.ru/optovyie-magazinyi/magnit-raspredelitelnyi-tsentr/",
+      "source": "https://altlog.ru/spravochnik-adresov-gln",
+      "gln": "4680328314261",
+      "coordinate_source": "Directory marker is for Magnit distribution center at structure 2. Orders and separate directory name structure 4. Research selected the other Magnit center as an approximate area reference; common site, physical distance, building 4 and receiving gate are not verified. Do not treat this as coordinates of structure 4.",
+      "district_source": "https://1001pochta.ru/pochtovyi-indeks/tyumenskaya-oblast/surgutskiy-rayon/628452/"
+    },
+    "SNSD-TOB-YB22140772": {
+      "city": "Солнечный",
+      "district": "Сургутский район",
+      "address": "628452, Ханты-Мансийский Автономный округ - Югра АО, Сургутский р-н, с4, территория Первая Солнечная Промзона, посёлок Солнечный",
+      "receiver": "860000 РЦ Сургут",
+      "lat": "61.285753",
+      "lon": "73.200716",
+      "osm": "https://surgut.jsprav.ru/optovyie-magazinyi/magnit-raspredelitelnyi-tsentr/",
+      "source": "https://altlog.ru/spravochnik-adresov-gln",
+      "gln": "4680328314261",
+      "coordinate_source": "Directory marker is for Magnit distribution center at structure 2. Orders and separate directory name structure 4. Research selected the other Magnit center as an approximate area reference; common site, physical distance, building 4 and receiving gate are not verified. Do not treat this as coordinates of structure 4.",
+      "district_source": "https://1001pochta.ru/pochtovyi-indeks/tyumenskaya-oblast/surgutskiy-rayon/628452/"
+    },
+    "SNSD-TOB-YB22202962": {
+      "city": "Солнечный",
+      "district": "Сургутский район",
+      "address": "628452, Ханты-Мансийский Автономный округ - Югра АО, Сургутский р-н, с4, территория Первая Солнечная Промзона, посёлок Солнечный",
+      "receiver": "860000 РЦ Сургут",
+      "lat": "61.285753",
+      "lon": "73.200716",
+      "osm": "https://surgut.jsprav.ru/optovyie-magazinyi/magnit-raspredelitelnyi-tsentr/",
+      "source": "https://altlog.ru/spravochnik-adresov-gln",
+      "gln": "4680328314261",
+      "coordinate_source": "Directory marker is for Magnit distribution center at structure 2. Orders and separate directory name structure 4. Research selected the other Magnit center as an approximate area reference; common site, physical distance, building 4 and receiving gate are not verified. Do not treat this as coordinates of structure 4.",
+      "district_source": "https://1001pochta.ru/pochtovyi-indeks/tyumenskaya-oblast/surgutskiy-rayon/628452/"
+    },
+    "SNSD-TOB-YB22203672": {
+      "city": "Кочкин",
+      "district": "Теучежский район",
+      "address": "Россия, Республика Адыгея, м. район Теучежский, сельское поселение Пчегатлукайское, хутор Коч-кин, улица Логистическая, строение 1",
+      "receiver": "РЦ Адыгея",
+      "lat": "44.872323",
+      "lon": "39.180804",
+      "osm": "https://adyigejsk.jsprav.ru/skladyi-skladskie-uslugi-i-uslugi-hraneniya/industrialnyi-park-romeks-teuchezhskii/",
+      "source": "https://altlog.ru/spravochnik-adresov-gln",
+      "gln": "4680328733673",
+      "coordinate_source": "Research-identified coordinate is an estimated Romex industrial park reference. ALTLOG associates GLN 4680328733673 and this address with Tander / RC Adygeya. The coordinate is not verified as the Magnit building, receiving point or gate; do not associate these orders with X5 or modify other Kochkin facilities.",
+      "district_source": "https://altlog.ru/spravochnik-adresov-gln/magnit"
+    },
+    "SNSD-TOB-YB22260056": {
+      "city": "Солнечный",
+      "district": "Сургутский район",
+      "address": "628452, Ханты-Мансийский Автономный округ - Югра АО, Сургутский р-н, с4, территория Первая Солнечная Промзона, посёлок Солнечный",
+      "receiver": "860000 РЦ Сургут",
+      "lat": "61.285753",
+      "lon": "73.200716",
+      "osm": "https://surgut.jsprav.ru/optovyie-magazinyi/magnit-raspredelitelnyi-tsentr/",
+      "source": "https://altlog.ru/spravochnik-adresov-gln",
+      "gln": "4680328314261",
+      "coordinate_source": "Directory marker is for Magnit distribution center at structure 2. Orders and separate directory name structure 4. Research selected the other Magnit center as an approximate area reference; common site, physical distance, building 4 and receiving gate are not verified. Do not treat this as coordinates of structure 4.",
+      "district_source": "https://1001pochta.ru/pochtovyi-indeks/tyumenskaya-oblast/surgutskiy-rayon/628452/"
+    }
+  },
+  "selected_geo": {
+    "628452хантымансийскийавтономныйокругюграаосургутскийрнс4территорияперваясолнечнаяпромзонапоселоксолнечный": {
+      "normalized_address": "628452хантымансийскийавтономныйокругюграаосургутскийрнс4территорияперваясолнечнаяпромзонапоселоксолнечный",
+      "address": "628452, Ханты-Мансийский Автономный округ - Югра АО, Сургутский р-н, с4, территория Первая Солнечная Промзона, посёлок Солнечный",
+      "order_ids": [
+        "SNSD-TOB-YB22020744",
+        "SNSD-TOB-23000Y9004861",
+        "SNSD-TOB-YB22140772",
+        "SNSD-TOB-YB22202962",
+        "SNSD-TOB-YB22260056"
+      ],
+      "latitude": 61.285753,
+      "longitude": 73.200716,
+      "gln": "4680328314261",
+      "source": "https://surgut.jsprav.ru/optovyie-magazinyi/magnit-raspredelitelnyi-tsentr/",
+      "additional_sources": [
+        "https://static-maps.yandex.ru/1.x/?l=map&pt=73.200716%2C61.285753%2Cpm2blm&size=400%2C250&z=13",
+        "https://surgut.spravker.ru/arenda-skladov/",
+        "https://lokosovo.ru/wp-content/uploads/2023/06/ep_prilozhenie_1_iam_hmao_surgutskij.pdf"
+      ],
+      "verification": "Directory marker is for Magnit distribution center at structure 2. Orders and separate directory name structure 4. Research selected the other Magnit center as an approximate area reference; common site, physical distance, building 4 and receiving gate are not verified. Do not treat this as coordinates of structure 4.",
+      "precision": "approximate other or named facility site marker; target gate unverified",
+      "location_quality": "other_facility_structure2_approximation_structure4_unverified",
+      "alternative_coordinates": [
+        61.288221,
+        73.223323
+      ],
+      "alternative_source": "https://www.b2b-center.ru/market/okazanie-uslug-po-predostavleniiu-kanala-sviazi-s-zashchitoi-ot-ddos-dlia/tender-3697822/",
+      "alternative_note": "Tander procurement separately lists first Solnechnaya industrial zone plot 5 structure 1 with coordinate 61.288221,73.223323, but the same source inconsistently calls it Khabarovsk Krai/Solnechny district. It is about 1.3 km from the chosen structure 2 marker. Neither candidate is established as structure 4; no automatic substitution."
+    },
+    "россияреспубликаадыгеямрайонтеучежскийсельскоепоселениепчегатлукайскоехуторкочкинулицалогистическаястроение1": {
+      "normalized_address": "россияреспубликаадыгеямрайонтеучежскийсельскоепоселениепчегатлукайскоехуторкочкинулицалогистическаястроение1",
+      "address": "Россия, Республика Адыгея, м. район Теучежский, сельское поселение Пчегатлукайское, хутор Коч-кин, улица Логистическая, строение 1",
+      "order_ids": [
+        "SNSD-TOB-23000Y9051044",
+        "SNSD-TOB-23000Y9055599",
+        "SNSD-TOB-YB22203672"
+      ],
+      "latitude": 44.872323,
+      "longitude": 39.180804,
+      "gln": "4680328733673",
+      "source": "https://adyigejsk.jsprav.ru/skladyi-skladskie-uslugi-i-uslugi-hraneniya/industrialnyi-park-romeks-teuchezhskii/",
+      "additional_sources": [
+        "https://altlog.ru/spravochnik-adresov-gln/magnit"
+      ],
+      "verification": "Research-identified coordinate is an estimated Romex industrial park reference. ALTLOG associates GLN 4680328733673 and this address with Tander / RC Adygeya. The coordinate is not verified as the Magnit building, receiving point or gate; do not associate these orders with X5 or modify other Kochkin facilities.",
+      "precision": "industrial park estimate; target building and gate unverified",
+      "location_quality": "industrial_park_estimate_indirect_recipient_link"
+    }
+  }
+}
