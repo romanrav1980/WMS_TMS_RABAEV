@@ -36,6 +36,28 @@ CONFIG = {
     44: ('68.847473', '33.135349', 7, 'magnit_kildinstroy_neighbor_site_inferred'),
     45: ('55.856143', '36.801177', 8, 'azbuka_davydovskoe_neighbor_site_inferred'),
     46: ('55.484291', '37.561122', 14, 'x5_elochka_shared_complex_inferred'),
+    47: ('56.173201', '43.754997', 4, 'samokat_doskino_other_occupant_inferred'),
+    48: ('55.577922', '37.168906', 6, 'fixprice_sharapovo_neighbor_site_inferred'),
+    49: ('56.742051', '60.993111', 4, 'auchan_beloyarsky_neighbor_site_inferred'),
+    50: ('51.640596', '45.813675', 4, 'x5_saratov_recipient_site_inferred'),
+    51: ('53.374648', '50.31896', 5, 'magnit_novosemeikino_site_inferred'),
+    52: ('44.098884', '42.953116', 4, 'magnit_lermontov_site_inferred'),
+    53: ('55.337636', '37.66763', 4, 'lenta_valishchevo_directions'),
+    54: ('51.808132', '39.20176', 5, 'leto_aidarovo_site_inferred'),
+    55: ('56.828769', '53.162474', 5, 'samokat_izhevsk_site_inferred'),
+    56: ('56.821262', '60.707042', 4, 'samokat_ekaterinburg_building'),
+    57: ('55.620108', '37.387488', 5, 'metro_kartmazovo_site_inferred'),
+    58: ('54.8844', '73.378309', 5, 'magnit_omsk_btr_inferred'),
+    59: ('57.1007271', '65.317681', 5, 'magnit_tyumen_tobacco_inferred'),
+    60: ('57.1007271', '65.317681', 5, 'magnit_tyumen_drinks_inferred'),
+    61: ('57.893458', '55.960417', 5, 'x5_perm_kultaevo_site_inferred'),
+    62: ('58.7674802636077', '49.569928331514916', 5, 'magnit_zagarie_indexed_source_inferred'),
+    63: ('55.775596', '37.232276', 5, 'x5_novaya_riga_truncated_inferred'),
+    64: ('53.091357', '50.12943', 7, 'fixprice_preobrazhenka_plot_inferred'),
+    65: ('53.566814', '49.544064', 5, 'magnit_vasilyevka_tobacco_inferred'),
+    66: ('61.285753', '73.200716', 5, 'magnit_surgut_truncated_inferred'),
+    67: ('59.785029', '30.446947', 6, 'magnit_shushary_other_occupant_inferred'),
+    68: ('60.002883', '30.267799', 4, 'metro_komendantsky_confirmed_gln'),
 }
 
 def generate(n):
@@ -73,16 +95,16 @@ def generate(n):
         protected_map[r['st']] = r
     protected_rows = list(protected_map.values())""")
     src = src.replace('len(protected_st) != 838 or len(protected_addr) != 838', 'len(protected_st) != 924 or len(protected_addr) != 924')
-    if n in (37, 38, 39, 40, 41, 42, 43, 44, 45, 46):
+    if n in (37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48) or 49 <= n <= 68:
         src = src.replace('PRIOR_NEW = (15, 9, 10, 11, 12, 13, 14, 16)', 'PRIOR_NEW = (15, 9, 10, 11, 12, 13, 14, 16, 29, 30, 31, 32, 33, 34, 35, 36)')
         src = src.replace('len(protected_st) != 924 or len(protected_addr) != 924', 'len(protected_st) != 1026 or len(protected_addr) != 1026')
-    if n in (39, 40, 41, 42, 43, 44, 45, 46):
+    if n in (39, 40, 41, 42, 43, 44, 45, 46, 47, 48) or 49 <= n <= 68:
         src = src.replace('PRIOR_NEW = (15, 9, 10, 11, 12, 13, 14, 16, 29, 30, 31, 32, 33, 34, 35, 36)', 'PRIOR_NEW = (15, 9, 10, 11, 12, 13, 14, 16, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38)')
         src = src.replace('len(protected_st) != 1026 or len(protected_addr) != 1026', 'len(protected_st) != 1042 or len(protected_addr) != 1042')
-    if n in (43, 44, 45, 46):
+    if n in (43, 44, 45, 46, 47, 48) or 49 <= n <= 68:
         src = src.replace('34, 35, 36, 37, 38)', '34, 35, 36, 37, 38, 42)')
         src = src.replace('len(protected_st) != 1042 or len(protected_addr) != 1042', 'len(protected_st) != 1052 or len(protected_addr) != 1052')
-    if n in (44, 45, 46):
+    if n in (44, 45, 46, 47, 48) or 49 <= n <= 68:
         src = src.replace('34, 35, 36, 37, 38, 42)', '34, 35, 36, 37, 38, 42, 39, 40, 41, 43)')
         src = src.replace('len(protected_st) != 1052 or len(protected_addr) != 1052', 'len(protected_st) != 1088 or len(protected_addr) != 1088')
     start = src.index('        if (gln == \'4640014341094\'')
@@ -114,6 +136,22 @@ def generate(n):
         src = src.replace("and len(order['links']) == 1):", "and gln == '4606038418495' and len(order['links']) == 1):")
     if n == 44:
         src = src.replace("and len(order['links']) == 1):", "and gln == '4680328256158' and len(order['links']) == 1):")
+    if n == 47:
+        src = src.replace("and len(order['links']) == 1):", "and gln == '4630178874736' and len(order['links']) == 1):")
+    if n == 48:
+        src = src.replace("and len(order['links']) == 1):", "and gln == '4650274191933' and len(order['links']) == 1):")
+    if n == 68:
+        src = src.replace("and len(order['links']) == 1):", "and gln == '4607070199946' and len(order['links']) == 1):")
+    if 49 <= n <= 68:
+        needle = f"candidates = [v for v in address_evidence.values() if str(v.get('latitude')) == '{lat}' and str(v.get('longitude')) == '{lon}']"
+        src = src.replace(needle, needle[:-1] + " and st in v.get('order_ids', [])]\n        if not candidates:\n            continue")
+        src = src.replace("and len(order['links']) == 1):", "and bool(order['links'])):")
+        if n in (50, 60, 63, 64, 66, 67):
+            src = src.replace("'kind': '" + kind + "', 'gln': gln,", "'kind': '" + kind + "', 'gln': '',")
+        if n in (64, 65, 66, 67):
+            handoff_key = {64: 'preobrazhenka_fixprice_plot10', 65: 'vasilievka_tander_tobacco', 66: 'surgut_magnit_truncated_drinks', 67: 'shushary_magnit_153_drinks'}[n]
+            src = src.replace('    for st, item in runtime.items():', "    allowed_ids = set(json.loads(sources[str(ADDRESS_EVIDENCE.relative_to(ROOT))])['handoff_oracle']['" + handoff_key + "']['order_ids'])\n    for st, item in runtime.items():\n        if st not in allowed_ids:\n            continue")
+            src = src.replace("        if lat is None or lon is None:\n            continue", "        if lat is None and lon is None:\n            matching = [v for v in address_evidence.values() if st in v.get('order_ids', []) and str(v.get('latitude')) == '" + lat + "' and str(v.get('longitude')) == '" + lon + "']\n            if len(matching) == 1:\n                lat, lon = base.number(matching[0]['latitude']), base.number(matching[0]['longitude'])\n        if lat is None or lon is None:\n            continue")
     if n == 45:
         src = src.replace("candidates = [v for v in address_evidence.values() if str(v.get('latitude')) == '55.856143' and str(v.get('longitude')) == '36.801177']", "candidates = [v for v in address_evidence.values() if str(v.get('latitude')) == '55.856143' and str(v.get('longitude')) == '36.801177' and st in v.get('order_ids', [])]\n        if not candidates:\n            continue")
         src = src.replace("and len(order['links']) == 1):", "and gln == '4607160300009' and len(order['links']) == 1):")
@@ -136,14 +174,16 @@ def generate(n):
     check = check.replace("    runtime = source('sns_dispatch_addresses.json')", "    address_evidence = source('gln_geo_existing_address_coordinates.json')['addresses']\n    for key, expected in snapshot['selected_address_evidence'].items():\n        if address_evidence.get(key) != expected:\n            raise RuntimeError('Selected address evidence changed: ' + key)\n    runtime = source('sns_dispatch_addresses.json')")
     check = check.replace("        cur.execute(plsql('000_preflight.sql'))", "        for number in (15, 9, 10, 11, 12, 13, 14, 16):\n            prior = ROOT / f'db/migrations/2026-11-11_sns_coordinates_batch{number}/003_verify.sql'\n            text = prior.read_text(encoding='utf8')\n            cur.execute('DECLARE' + text.split('DECLARE', 1)[1].rsplit('/', 1)[0])\n        cur.execute(plsql('000_preflight.sql'))")
     check = check.replace("        cur.execute(plsql('000_preflight.sql'))", "        correction = ROOT / 'db/migrations/2026-11-11_sns_serov_gln_correction/003_verify.sql'\n        text = correction.read_text(encoding='utf8')\n        cur.execute('DECLARE' + text.split('DECLARE', 1)[1].rsplit('/', 1)[0])\n        cur.execute(plsql('000_preflight.sql'))")
-    if n in (37, 38, 39, 40, 41, 42, 43, 44, 45, 46):
+    if n in (37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48) or 49 <= n <= 68:
         check = check.replace('for number in (15, 9, 10, 11, 12, 13, 14, 16):', 'for number in (15, 9, 10, 11, 12, 13, 14, 16, 29, 30, 31, 32, 33, 34, 35, 36):')
-    if n in (39, 40, 41, 42, 43, 44, 45, 46):
+    if n in (39, 40, 41, 42, 43, 44, 45, 46, 47, 48) or 49 <= n <= 68:
         check = check.replace('for number in (15, 9, 10, 11, 12, 13, 14, 16, 29, 30, 31, 32, 33, 34, 35, 36):', 'for number in (15, 9, 10, 11, 12, 13, 14, 16, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38):')
-    if n in (43, 44, 45, 46):
+    if n in (43, 44, 45, 46, 47, 48) or 49 <= n <= 68:
         check = check.replace('34, 35, 36, 37, 38):', '34, 35, 36, 37, 38, 42):')
-    if n in (44, 45, 46):
+    if n in (44, 45, 46, 47, 48) or 49 <= n <= 68:
         check = check.replace('34, 35, 36, 37, 38, 42):', '34, 35, 36, 37, 38, 42, 39, 40, 41, 43):')
+    if n in (64, 65, 66, 67):
+        check = check.replace('    snapshot = verify_sources()', "    snapshot = verify_sources()\n    if args.apply and any(not item.get('lat') or not item.get('lon') for item in snapshot['selected_runtime'].values()):\n        raise RuntimeError('Runtime coordinates absent in snapshot; rebuild and prepare a fresh batch before applying')")
     checker.write_text(check, encoding='utf8')
 
 if __name__ == '__main__':
