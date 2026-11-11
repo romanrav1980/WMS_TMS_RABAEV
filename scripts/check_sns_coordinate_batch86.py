@@ -78,6 +78,8 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument('--apply', action='store_true', help='Apply only after separate user authorization')
     args = parser.parse_args()
+    if args.apply:
+        raise RuntimeError('Batch86 is superseded by batch89 after source attribution correction')
     snapshot = verify_sources()
     if args.apply and any(not item.get('lat') or not item.get('lon') for item in snapshot['selected_runtime'].values()):
         raise RuntimeError('Runtime coordinates absent in snapshot; rebuild and prepare a fresh batch before applying')
