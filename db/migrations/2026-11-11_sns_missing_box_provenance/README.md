@@ -1,0 +1,1 @@
+Provenance-only correction for 69 SNS tobacco orders. No box, weight, volume, date, address or assignment changes. Snapshot captures before/after notes and values. Insufficient METRO comparisons: no numeric estimation is applied. Preflight/apply/verify/rollback require exact unchanged, unassigned and unprocessed state; use the checker in one transaction and never reseed.
