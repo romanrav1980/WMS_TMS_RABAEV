@@ -1,0 +1,3 @@
+# SNS batch 86: inferred site references
+
+15 orders: Aidarovo alcohol 8, Lopatino TK Leto 5, Nefteyugansk 2. All coordinates are research-selected estimates under the general user instruction and carry `runtime_geodata_inferred`. Aidarovo GLN and building differ from 5Post; Lopatino uses a neighboring X5 facility, not verified Leto building; Nefteyugansk is a filling station with conflicting GLN address, not a confirmed warehouse or gate. Full sources, alternatives, assignments and before/after coordinates are frozen in snapshot.json. Repeat preflight under a coordinated pause; no automatic rollback.
