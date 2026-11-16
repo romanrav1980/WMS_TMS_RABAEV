@@ -28,6 +28,8 @@ if not defined WMS_API_AUDIT_ENABLED set "WMS_API_AUDIT_ENABLED=1"
 if not defined WMS_API_AUDIT_LOCAL_DIR set "WMS_API_AUDIT_LOCAL_DIR=runtime\api_audit"
 if not defined WMS_API_REPLAY_BASE_URL set "WMS_API_REPLAY_BASE_URL=http://%LOCAL_HOST%:%API_PORT%"
 if not defined WMS_ADMIN_AUTH_ENABLED set "WMS_ADMIN_AUTH_ENABLED=1"
+rem Optional national road graph; used only when the primary OSRM cannot cover the points.
+if not defined OSRM_FALLBACK_URL set "OSRM_FALLBACK_URL=http://127.0.0.1:5017"
 
 if not exist "%API_DIR%\app\main.py" (
   color 4F
@@ -37,6 +39,7 @@ if not exist "%API_DIR%\app\main.py" (
 )
 
 echo Checking port %API_PORT%...
+if "%TMS_SKIP_PORT_CLEANUP%"=="1" goto api_port_checked
 powershell -NoProfile -ExecutionPolicy Bypass -File "%~dp0scripts\kill-port.ps1" -Port %API_PORT% -CommandLineLike "*uvicorn app.main:app*--port %API_PORT%*" -WaitSeconds 2 -FailIfBusy
 if errorlevel 1 (
   color 4F
@@ -44,6 +47,7 @@ if errorlevel 1 (
   pause
   exit /b 1
 )
+:api_port_checked
 
 cd /d "%API_DIR%"
 

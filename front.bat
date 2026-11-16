@@ -26,6 +26,7 @@ set "RAW_FRONT_DIR=%~dp0wiki-raw\wms_admin_ui_reference"
 if defined TMS_ADMIN_FRONTEND_DIR set "REACT_FRONT_DIR=%TMS_ADMIN_FRONTEND_DIR%"
 
 echo Checking port %FRONT_PORT%...
+if "%TMS_SKIP_PORT_CLEANUP%"=="1" goto front_port_checked
 powershell -NoProfile -ExecutionPolicy Bypass -File "%~dp0scripts\kill-port.ps1" -Port %FRONT_PORT% -CommandLineLike "*http.server %FRONT_PORT%*","*--port %FRONT_PORT%*" -WaitSeconds 2 -FailIfBusy
 if errorlevel 1 (
   color 4F
@@ -33,6 +34,7 @@ if errorlevel 1 (
   pause
   exit /b 1
 )
+:front_port_checked
 
 if exist "%REACT_FRONT_DIR%\package.json" (
   cd /d "%REACT_FRONT_DIR%"
