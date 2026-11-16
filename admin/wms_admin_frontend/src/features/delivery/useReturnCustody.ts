@@ -36,7 +36,7 @@ export function useReturnCustody(tripId:number,address:string,mode:"store"|"driv
   try{
    const result=await custodyRequest<{operation_id:string;custody:string}>(intent.path,credentials,intent.body);
    localStorage.removeItem(scope);
-   if(current.current===scope){pendingRef.current=null;setPending(null);setStoreRows([]);setDriverRows([]);setMessage(result.custody==="VEHICLE"?"Возврат принят водителем. Ответственность остаётся у машины до приёмки складом.":"Передача магазина подтверждена. Водитель должен отдельно принять возврат.");}
+   if(current.current===scope){pendingRef.current=null;setPending(null);setStoreRows([]);setDriverRows([]);setMessage(result.custody==="VEHICLE"?"Возврат принят водителем. Ответственность остаётся у машины до приёмки складом.":"Передача клиента подтверждена. Водитель должен отдельно принять возврат.");}
   }catch(error){
    if(current.current===scope){const saved={...intent,confirmedRejection:error instanceof ReceiptApiError&&error.confirmed};pendingRef.current=saved;setPending(saved);
     try{localStorage.setItem(scope,JSON.stringify(saved));}catch{setMessage("Операция сохранена в памяти. Не закрывайте страницу.");}

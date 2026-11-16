@@ -1,4 +1,5 @@
 import { API_BASE, ApiRequestError, adminAuthorization, apiFetch, currentSessionCredentials } from "../../api";
+import { readProposalPending } from "./proposalApply";
 
 // D002: VRP solve/apply через прямые синхронные контракты транспорта.
 // POST /planner/solve без async_response возвращает полный VrpPlan (routes включены) —
@@ -8,6 +9,8 @@ import { API_BASE, ApiRequestError, adminAuthorization, apiFetch, currentSession
 
 export type PlannerSolveRequest = {
   plan_date: string;
+  st_numbers?: string[];
+  ware_ids?: number[];
   transport_type: string | null;
   time_limit_s: number;
   source: string;
@@ -64,7 +67,12 @@ export async function runSolve<T extends { routes?: unknown }>(
 }
 
 export async function applyPlan<T>(planId: number, shipmentDate: string): Promise<T> {
+  if (readProposalPending()) throw new Error("Сначала сверьте исход предыдущего применения предложения.");
   const intent: ApplyPending = { plan_id: planId, shipment_date: shipmentDate };
+  const pending = readApplyPending();
+  if (pending && (pending.plan_id !== planId || pending.shipment_date !== shipmentDate)) {
+    throw new Error("Исход предыдущего применения не подтверждён. Сначала сверьте список рейсов или повторите исходный план.");
+  }
   const raw = JSON.stringify(intent);
   try {
     localStorage.setItem(applyKey(), raw);
@@ -106,6 +114,20 @@ export async function cancelSolve(jobId: string): Promise<void> {
 
 export async function getJobResult<T>(jobId: string): Promise<SolveJobResult<T>> {
   return apiFetch<SolveJobResult<T>>(`/api/admin/transport/planner/solve/${jobId}`);
+}
+
+export async function waitJobResult<T>(jobId: string, signal: AbortSignal): Promise<SolveJobResult<T>> {
+  for (;;) {
+    if (signal.aborted) throw new DOMException("Отменено", "AbortError");
+    const result = await getJobResult<T>(jobId);
+    if (result.done) return result;
+    await new Promise<void>((resolve, reject) => {
+      const timer = setTimeout(() => { signal.removeEventListener("abort", cancel); resolve(); }, 500);
+      const cancel = () => { clearTimeout(timer); reject(new DOMException("Отменено", "AbortError")); };
+      signal.addEventListener("abort", cancel, { once: true });
+      if (signal.aborted) cancel();
+    });
+  }
 }
 
 /** Fetch-нативный SSE-поток с Basic-авторизацией (EventSource не передаёт заголовки). */

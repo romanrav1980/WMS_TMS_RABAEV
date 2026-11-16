@@ -13,8 +13,37 @@ body:has(.gantt-page) { min-width: 0; }
 .gantt-card { box-sizing: border-box; max-width: min(960px, 100%); max-height: 100%; overflow: auto; position: relative; padding-bottom: 0; }
 .gantt-card-body { margin-top: 14px; min-width: 0; }
 .gantt-card .gantt-card-actions { position: sticky; bottom: 0; background: #fff; padding: 10px 0 14px; border-top: 1px solid #f1f5f9; }
+.driver-occupancy { margin: 8px 16px; border: 1px solid #b7c8dc; border-radius: 6px; background: #f8fbff; }
+.driver-occupancy summary { cursor: pointer; padding: 9px 12px; font-weight: 700; color: #152f50; }
+.driver-occupancy > p, .driver-occupancy > div:not(.driver-occupancy-scroll) { margin: 0 12px 9px; font-size: 12px; color: #42566e; }
+.driver-occupancy-scroll { overflow-x: auto; border-top: 1px solid #d6e0eb; border-bottom: 1px solid #d6e0eb; background: #fff; }
+.driver-occupancy-conflict { color: #991b1b !important; font-weight: 700; }
+.driver-duty-editor { margin: 0 12px 10px; border-top: 1px solid #d6e0eb; padding-top: 7px; font-size: 12px; }
+.driver-duty-editor summary { cursor: pointer; font-weight: 700; color: #254d78; }
+.driver-duty-row { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; padding: 6px 0; border-bottom: 1px solid #edf2f7; }
+.driver-duty-row button, .driver-duty-row input { font: inherit; }
+.driver-duty-row button { cursor: pointer; }
+.driver-duty-templates { margin: 0 12px 12px; border-top: 1px solid #d6e0eb; padding-top: 8px; font-size: 12px; }
+.driver-duty-templates summary { cursor: pointer; color: #254d78; font-weight: 700; }
+.driver-duty-templates > p, .driver-duty-templates > div { color: #42566e; }
+.driver-duty-section { margin-top: 10px; padding: 8px; border: 1px solid #d6e0eb; background: #fff; }
+.driver-duty-section h4 { margin: 0 0 7px; color: #152f50; font-size: 12px; }
+.driver-duty-template-list, .driver-duty-create, .driver-duty-card { display: flex; flex-wrap: wrap; align-items: center; gap: 7px; }
+.driver-duty-template-list button { cursor: pointer; border: 1px solid #9cb6d1; border-radius: 4px; padding: 5px 7px; background: #f8fbff; color: #163b64; }
+.driver-duty-template-list button.selected { background: #1e5ea8; color: #fff; border-color: #174f91; }
+.driver-duty-create { margin-top: 8px; }
+.driver-duty-create input, .driver-duty-card input, .driver-duty-card select { font: inherit; }
+.driver-duty-roster { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 4px 10px; max-height: 145px; overflow: auto; margin: 0 0 8px; padding: 6px; border: 1px solid #e1e8f1; }
+.driver-duty-roster label { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.driver-duty-card { margin-top: 8px; padding: 8px; border-left: 4px solid #1e5ea8; background: #f4f8fc; }
+.driver-duty-card label { display: flex; align-items: center; gap: 4px; min-width: 0; max-width: 100%; }
+.driver-duty-card select, .driver-duty-card input { min-width: 0; max-width: 100%; }
+.driver-duty-sleep-place { display: flex; flex-wrap: wrap; gap: 7px; min-width: 0; max-width: 100%; }
 @media (max-width: 640px) {
   .gantt-card { padding: 14px; }
+  .gantt-next-trip { flex-wrap: wrap; align-items: flex-start; }
+  .gantt-next-trip > span { flex: 1 1 160px; }
+  .gantt-next-trip > strong, .gantt-next-trip > div { flex: 1 0 100%; min-width: 0; }
   .gantt-left-col { width: 120px; }
   .gantt-veh-avatar, .gantt-status-badge { display: none; }
 }

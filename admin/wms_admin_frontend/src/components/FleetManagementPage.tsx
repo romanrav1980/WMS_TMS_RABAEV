@@ -7,6 +7,7 @@
 import { useEffect, useState } from "react";
 import { apiFetch } from "../api";
 import {VehiclePhysicalProfile,VehicleFleetActions} from "../features/finance";
+import {DriverFleetTable, vehicleFormPayload, VolumeSource} from "../features/transport";
 
 // ---------------------------------------------------------------------------
 // Types
@@ -17,8 +18,10 @@ interface Vehicle {
   NUM_PLAT: string;
   TRANSTYPE_ID: string | null;
   TRANSTYPE_NAME: string | null;
-  MAX_WEIGHT_KG: number;
-  MAX_PALLETS: number;
+  MAX_WEIGHT_KG: number | null;
+  MAX_PALLETS: number | null;
+  MAX_VOLUME_M3: number | string | null;
+  VOLUME_SOURCE: string | null;
   SOBSTVENNYY: number;
   DOVERENNOST_OT: string | null;
 }
@@ -28,7 +31,7 @@ interface Driver {
   FULL_NAME: string;
   PHONE: string | null;
   LICENSE_NUMBER: string | null;
-  COMPANY: string | null;
+  COMPANY: string | null; COMPANY_LEGACY: string | null;
 }
 
 interface TransportType {
@@ -41,6 +44,8 @@ interface VehicleForm {
   transtype_id: string;
   max_weight_kg: string;
   max_pallets: string;
+  max_volume_m3: string;
+  volume_source: string | null;
   sobstvennyy: boolean;
   doverennost_ot: string;
 }
@@ -55,8 +60,10 @@ interface DriverForm {
 const emptyVehicleForm = (): VehicleForm => ({
   num_plat: "",
   transtype_id: "",
-  max_weight_kg: "10000",
-  max_pallets: "20",
+  max_weight_kg: "",
+  max_pallets: "",
+  max_volume_m3: "",
+  volume_source: null,
   sobstvennyy: true,
   doverennost_ot: "",
 });
@@ -143,8 +150,9 @@ function VehiclesTab({onPhysicalProfile}:{onPhysicalProfile:(vehicle:number)=>vo
     setForm({
       num_plat: v.NUM_PLAT,
       transtype_id: v.TRANSTYPE_ID ?? "",
-      max_weight_kg: String(v.MAX_WEIGHT_KG),
-      max_pallets: String(v.MAX_PALLETS),
+      max_weight_kg: v.MAX_WEIGHT_KG == null ? "" : String(v.MAX_WEIGHT_KG),
+      max_pallets: v.MAX_PALLETS == null ? "" : String(v.MAX_PALLETS),
+      max_volume_m3: v.MAX_VOLUME_M3 == null ? "" : String(v.MAX_VOLUME_M3), volume_source: v.VOLUME_SOURCE,
       sobstvennyy: v.SOBSTVENNYY === 1,
       doverennost_ot: v.DOVERENNOST_OT ?? "",
     });
@@ -163,14 +171,7 @@ function VehiclesTab({onPhysicalProfile}:{onPhysicalProfile:(vehicle:number)=>vo
   const handleSave = async () => {
     setSaving(true);
     try {
-      const body = {
-        num_plat: form.num_plat.trim(),
-        transtype_id: form.transtype_id || null,
-        max_weight_kg: parseInt(form.max_weight_kg) || 10000,
-        max_pallets: parseInt(form.max_pallets) || 20,
-        sobstvennyy: form.sobstvennyy,
-        doverennost_ot: form.doverennost_ot.trim() || null,
-      };
+      const body = vehicleFormPayload(form);
       if (dialog === "add") {
         await apiFetch("/api/admin/transport/vehicles", { method: "POST", body: JSON.stringify(body) });
       } else if (editId !== null) {
@@ -197,6 +198,7 @@ function VehiclesTab({onPhysicalProfile}:{onPhysicalProfile:(vehicle:number)=>vo
             <th>Гос. номер</th>
             <th>Тип ТС</th>
             <th>Гр/под., кг</th>
+            <th>Объём, м³</th>
             <th>Паллет</th>
             <th>Компания</th>
             <th>Владелец</th>
@@ -209,8 +211,9 @@ function VehiclesTab({onPhysicalProfile}:{onPhysicalProfile:(vehicle:number)=>vo
               <td className="fleet-id">{v.ID}</td>
               <td className="fleet-numplat">{v.NUM_PLAT}</td>
               <td>{v.TRANSTYPE_NAME ?? v.TRANSTYPE_ID ?? "—"}</td>
-              <td className="fleet-num">{v.MAX_WEIGHT_KG.toLocaleString()}</td>
-              <td className="fleet-num">{v.MAX_PALLETS}</td>
+              <td className="fleet-num">{v.MAX_WEIGHT_KG?.toLocaleString() ?? "—"}</td>
+              <td className="fleet-num">{v.MAX_VOLUME_M3 ?? "—"}<VolumeSource source={v.VOLUME_SOURCE} value={v.MAX_VOLUME_M3} /></td>
+              <td className="fleet-num">{v.MAX_PALLETS ?? "—"}</td>
               <td>{v.DOVERENNOST_OT ?? "—"}</td>
               <td>
                 <span className={`fleet-owner-badge ${v.SOBSTVENNYY === 1 ? "fleet-own" : "fleet-hired"}`}>
@@ -221,7 +224,7 @@ function VehiclesTab({onPhysicalProfile}:{onPhysicalProfile:(vehicle:number)=>vo
             </tr>
           ))}
           {!loading && vehicles.length === 0 && (
-            <tr><td colSpan={8} className="fleet-empty">Нет транспортных средств</td></tr>
+            <tr><td colSpan={9} className="fleet-empty">Нет транспортных средств</td></tr>
           )}
         </tbody>
       </table>
@@ -242,6 +245,8 @@ function VehiclesTab({onPhysicalProfile}:{onPhysicalProfile:(vehicle:number)=>vo
               </select>
               <label>Грузоподъёмность, кг</label>
               <input type="number" min={0} value={form.max_weight_kg} onChange={e => setForm(f => ({ ...f, max_weight_kg: e.target.value }))} />
+              <label htmlFor="vehicle-volume">Полезный объём, м³</label>
+              <div><input id="vehicle-volume" type="number" min="0.001" step="0.001" value={form.max_volume_m3} onChange={e => setForm(f => ({ ...f, max_volume_m3: e.target.value, volume_source: null }))} placeholder="Не указан" /><VolumeSource source={form.volume_source} value={form.max_volume_m3} /></div>
               <label>Вместимость, паллет</label>
               <input type="number" min={0} value={form.max_pallets} onChange={e => setForm(f => ({ ...f, max_pallets: e.target.value }))} />
               <label>Владелец</label>
@@ -278,7 +283,7 @@ function DriversTab() {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [dialog, setDialog] = useState<"add" | "edit" | null>(null);
-  const [editId, setEditId] = useState<number | null>(null);
+  const [editId, setEditId] = useState<number | null>(null), [expectedCompany, setExpectedCompany] = useState<string | null>(null);
   const [form, setForm] = useState<DriverForm>(emptyDriverForm());
   const [saving, setSaving] = useState(false);
 
@@ -293,9 +298,9 @@ function DriversTab() {
 
   useEffect(() => { load(); }, []);
 
-  const openAdd = () => { setForm(emptyDriverForm()); setEditId(null); setDialog("add"); };
+  const openAdd = () => { setError(null); setForm(emptyDriverForm()); setEditId(null); setDialog("add"); };
   const openEdit = (d: Driver) => {
-    setForm({
+    setError(null); setExpectedCompany(d.COMPANY); setForm({
       name: d.FULL_NAME,
       phone: d.PHONE ?? "",
       license_number: d.LICENSE_NUMBER ?? "",
@@ -314,18 +319,18 @@ function DriversTab() {
   };
 
   const handleSave = async () => {
-    setSaving(true);
+    setSaving(true); setError(null);
     try {
       const body = {
         name: form.name.trim(),
         phone: form.phone.trim() || null,
         license_number: form.license_number.trim() || null,
-        company: form.company.trim() || null,
-      };
+        company: form.company.trim() ? form.company : null,
+      }; if (dialog === "edit" && body.company !== expectedCompany && !confirm(`Изменить перевозчика с «${expectedCompany || "не указан"}» на «${body.company || "не указан"}»?`)) return;
       if (dialog === "add") {
         await apiFetch("/api/admin/transport/drivers", { method: "POST", body: JSON.stringify(body) });
       } else if (editId !== null) {
-        await apiFetch(`/api/admin/transport/drivers/${editId}`, { method: "PATCH", body: JSON.stringify(body) });
+        await apiFetch(`/api/admin/transport/drivers/${editId}`, { method: "PATCH", body: JSON.stringify({ ...body, expected_company: expectedCompany }) });
       }
       setDialog(null);
       await load();
@@ -341,36 +346,7 @@ function DriversTab() {
         {error && <span className="fleet-error" onClick={() => setError(null)}>⚠ {error}</span>}
       </div>
 
-      <table className="fleet-table">
-        <thead>
-          <tr>
-            <th>ID</th>
-            <th>ФИО</th>
-            <th>Телефон</th>
-            <th>Удостоверение</th>
-            <th>ТК (наёмный)</th>
-            <th></th>
-          </tr>
-        </thead>
-        <tbody>
-          {drivers.map(d => (
-            <tr key={d.ID}>
-              <td className="fleet-id">{d.ID}</td>
-              <td>{d.FULL_NAME}</td>
-              <td>{d.PHONE ?? "—"}</td>
-              <td>{d.LICENSE_NUMBER ?? "—"}</td>
-              <td>{d.COMPANY ?? "—"}</td>
-              <td className="fleet-actions">
-                <button className="fleet-edit-btn" onClick={() => openEdit(d)}>✏</button>
-                <button className="fleet-del-btn" onClick={() => handleDelete(d.ID, d.FULL_NAME)}>✕</button>
-              </td>
-            </tr>
-          ))}
-          {!loading && drivers.length === 0 && (
-            <tr><td colSpan={6} className="fleet-empty">Нет водителей</td></tr>
-          )}
-        </tbody>
-      </table>
+      <DriverFleetTable drivers={drivers} loading={loading} onEdit={openEdit} onDelete={(id, name) => void handleDelete(id, name)} />
 
       {dialog && (
         <div className="fleet-modal-overlay" onClick={() => setDialog(null)}>
@@ -378,7 +354,7 @@ function DriversTab() {
             <div className="fleet-modal-title">
               {dialog === "add" ? "Добавить водителя" : "Редактировать водителя"}
             </div>
-            <div className="fleet-form-grid">
+            {error && <p role="alert" className="fleet-error">{error}</p>}<div className="fleet-form-grid">
               <label>ФИО *</label>
               <input value={form.name} onChange={e => setForm(f => ({ ...f, name: e.target.value }))} />
               <label>Телефон</label>

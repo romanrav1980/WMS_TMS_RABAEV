@@ -42,7 +42,7 @@ const notify = () => window.dispatchEvent(new Event(INTENT_EVENT));
 export const fieldsOf = (t: TripRow): TripFields => ({ transport: t.TRANSPORT, voditel_id: t.VODITEL_ID, dock: t.DOCK, transtype: t.TRANSTYPE,
   shipment_date: t.SHIPMENT_DATE, shipment_time: t.SHIPMENT_TIME, primechanie: t.PRIMECHANIE });
 
-const norm = (k: keyof TripFields, v: unknown) => v === null || v === undefined ? null
+const norm = (k: keyof TripFields, v: unknown) => v === null || v === undefined || (k === "voditel_id" && Number(v) === 0) || (k === "transport" && v === "") ? null
   : k === "shipment_date" ? String(v).slice(0, 10) : k === "shipment_time" ? (String(v).match(/(\d{2}:\d{2})/) ?? [""])[0]
   : k === "transtype" ? String(v).trim().toUpperCase() : String(v);
 

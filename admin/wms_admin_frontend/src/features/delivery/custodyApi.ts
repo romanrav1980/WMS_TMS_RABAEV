@@ -15,9 +15,9 @@ const reasons:Record<string,string>={
  STORE_RETURN_PHYSICAL_PLACE_OR_PLAN_MISMATCH:"Масса или число мест не соответствуют плану вывоза.",
  STORE_RETURN_BOUND_DRIVER_AND_HANDOVER_REQUIRED:"Учётная запись не привязана к водителю этого рейса.",
  STORE_RETURN_ALREADY_PICKED_UP:"Возврат уже принят водителем.",
- STORE_RETURN_ALREADY_HANDED_OVER:"Передача магазина уже подтверждена.",
+ STORE_RETURN_ALREADY_HANDED_OVER:"Передача клиента уже подтверждена.",
  STORE_RETURN_MULTI_PLACE_MANIFEST_REQUIRED:"Для нескольких мест требуется отдельный подробный состав.",
- STORE_RETURN_SEPARATE_HANDOVER_AND_DRIVER_REQUIRED:"Магазин и водитель должны подтвердить передачу разными учётными записями."
+ STORE_RETURN_SEPARATE_HANDOVER_AND_DRIVER_REQUIRED:"Клиент и водитель должны подтвердить передачу разными учётными записями."
 };
 
 export async function custodyRequest<T>(path:string,credentials:ReceiptCredentials,body?:CustodyBody):Promise<T>{

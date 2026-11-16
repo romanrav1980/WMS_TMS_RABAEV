@@ -32,7 +32,7 @@ export function useStoreReceipt(tripId: number, address: string, credentials: Re
   const scope=key;setBusy(true);setPreview(null);setStalePreview(false);
   try {
    const data=await receiptRequest<StorePreview>("/preview?load_operation_id="+encodeURIComponent(loadOperation)+"&store_address="+encodeURIComponent(address),credentials);
-   if(current.current===scope){if(data.load_operation_id!==loadOperation||data.store_address!==address)throw Error("Ответ состава относится к другому месту или магазину.");setPreview(data);setMessage("");}
+   if(current.current===scope){if(data.load_operation_id!==loadOperation||data.store_address!==address)throw Error("Ответ состава относится к другому месту или клиенту.");setPreview(data);setMessage("");}
   }catch(error){if(current.current===scope)setMessage(String(error));}
   finally {setBusy(false);}
  }

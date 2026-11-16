@@ -6,7 +6,7 @@ export type ScheduleStop={address:string;st_numbers:string[];window_from:string|
   // Настроенная неделя магазина из того же snapshot (C-0038). Не разрешение работать вне window_from/to; в старом ответе полей нет.
   profile_version?:number|null;store_window_mode?:string|null;store_time_zone?:string|null;
   configured_weekly_windows?:{weekday:number;from_minute:number;to_minute:number}[]};
-export type ScheduleSegment={code:string;start_at:string;finish_at:string;duration_min?:string;address?:string};
+export type ScheduleSegment={code:string;start_at:string;finish_at:string;duration_min?:string;address?:string;rest_kind?:"SLEEP"|"BREAK"};
 export type ScheduleReport={status:string;time_zone:string;stops:ScheduleStop[];segments?:ScheduleSegment[];
   issues:{code:string;address?:string}[];warnings?:{code:string;address?:string}[];return_at:string|null;departure_at?:string|null;
   drive_min?:string|null;policy_id?:string;estimate_basis?:string;legal_compliance_verified?:boolean;operational_admission?:boolean;
@@ -28,6 +28,8 @@ export const ISSUE_LABELS:Record<string,string>={
   STORE_TIMEZONE_REQUIRED:"У магазина не задан часовой пояс",STORE_TIMEZONE_OR_WINDOW_INVALID:"Часовой пояс или окно магазина некорректны",
   STORE_WINDOW_DST_AMBIGUOUS_OR_NONEXISTENT:"Окно попадает на перевод часов",STORE_WEEKLY_INTERVAL_INVALID:"Интервал недельного расписания некорректен",
   DELIVERY_MEMBERS_MISSING:"Нет СТ остановки",ROUTE_ARRIVAL_UNKNOWN:"Время прибытия неизвестно",
+  DRIVER_ROTATION_REST_CONFLICT:"Рейс пересекается с межвахтовым отдыхом водителя",DRIVER_SLEEP_CONFLICT:"Операция пересекается со сном водителя",
+  DRIVER_ROUTE_BOUND_31_DAYS:"Расчёт превышает 31 день",
 };
 export const issueText=(code:string)=>ISSUE_LABELS[code]||"Требуется уточнение";
 

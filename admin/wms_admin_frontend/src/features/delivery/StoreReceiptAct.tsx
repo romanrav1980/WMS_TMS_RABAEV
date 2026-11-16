@@ -8,7 +8,7 @@ export function StoreReceiptAct({result}:{result:ReceiptResult}) {
  const next=[['missing','Передайте недостачу диспетчеру для расследования.'],['refused','Согласуйте дальнейшую судьбу отказанного товара с диспетчером.'],['damaged','Сохраните подтверждающие фотографии повреждений и согласуйте возврат.'],['extra','Передайте излишек на разбирательство; он не становится доступным запасом автоматически.']] as const;
  return <section className="driver-st-card store-receipt-act" aria-label="Подтверждённый акт приёмки">
   <h3>{result.status==='DISCREPANCY'?'Акт расхождения при приёмке':'Приёмка подтверждена'}</h3>
-  <p>Магазин: {result.store_address}. Грузовое место: {result.root}.</p><p>Операция: <code>{result.operation_id}</code></p>
+  <p>Клиент: {result.store_address}. Грузовое место: {result.root}.</p><p>Операция: <code>{result.operation_id}</code></p>
   <div style={{overflowX:'auto'}}><table><thead><tr><th>Товар / партия</th><th>ЕИ</th>{columns.map(([key,label])=><th key={key}>{label}</th>)}</tr></thead>
    <tbody>{result.accepted_lines.map(row=><tr key={row.line_no}><td>{row.article} / {row.lot_uid}</td><td>{row.base_uom}</td>{columns.map(([key])=><td key={key}>{row[key]??'Не передано'}</td>)}</tr>)}</tbody></table></div>
   {result.discrepancy_case_id&&<p>Разбирательство: <code>{result.discrepancy_case_id}</code>{rawBase&&<> · <a href={rawBase+'/store-investigations.html?case_id='+encodeURIComponent(result.discrepancy_case_id)} target="_blank" rel="noreferrer" title="Досье разбирательства: потребуется отдельный вход с правами диспетчера">Открыть досье диспетчера</a></>}</p>}

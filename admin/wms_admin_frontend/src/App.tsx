@@ -19,6 +19,8 @@ import { WarehouseScene } from "./components/WarehouseScene";
 import { activeCollisions, currentMetrics, dockPalletsAt, pickFaceFillAt, replenishmentTasksAt, resourceStateAt, visibleEvents } from "./replay/reducer";
 import type { DetailSelection, ReplayData } from "./types";
 
+const initialModelSettings = { pickerSpeedPct: 100, reachtruckOpsPct: 100, caseReplenishmentPerHour: 5, palletDropMinutes: 3, palletExchangeMinutes: 3, dockPalletsPerHour: 15, trailTtlMinutes: 20 };
+
 export default function App() {
   const [data, setData] = useState<ReplayData | null>(null);
   const [minute, setMinute] = useState(initialMinute());
@@ -31,15 +33,9 @@ export default function App() {
     return pg === "topology" ? "topology" : pg === "transport" ? "transport" : pg === "warehouse-map" ? "warehouse-map" : pg === "planner" ? "planner" : pg === "gantt" ? "gantt" : pg === "fleet" ? "fleet" : pg === "users" ? "users" : pg === "driver" ? "driver" : pg === "kpi" ? "kpi" : "twin";
   });
   const [selection, setSelection] = useState<DetailSelection>(null);
-  const [modelSettings, setModelSettings] = useState({
-    pickerSpeedPct: 100,
-    reachtruckOpsPct: 100,
-    caseReplenishmentPerHour: 5,
-    palletDropMinutes: 3,
-    palletExchangeMinutes: 3,
-    dockPalletsPerHour: 15,
-    trailTtlMinutes: 20
-  });
+  const [transportDate, setTransportDate] = useState("");
+  const [transportTrip, setTransportTrip] = useState<number>();
+  const [modelSettings, setModelSettings] = useState(initialModelSettings);
 
   useEffect(() => {
     loadReplayData().then(setData);
@@ -88,7 +84,7 @@ export default function App() {
   if (page === "transport") {
     return (
       <AppErrorBoundary resetKey={page}>
-        <TransportDispatchPage onBack={() => setPage("twin")} />
+        <TransportDispatchPage onBack={() => setPage("twin")} initialDate={transportDate} initialTrip={transportTrip} onOpenGantt={(date) => { setTransportDate(date); setTransportTrip(undefined); setPage("gantt"); }} />
       </AppErrorBoundary>
     );
   }
@@ -104,7 +100,7 @@ export default function App() {
   if (page === "gantt") {
     return (
       <AppErrorBoundary resetKey={page}>
-        <TransportGanttPage onBack={() => setPage("twin")} />
+        <TransportGanttPage onBack={() => setPage("twin")} initialDate={transportDate} onOpenDispatch={(date, trip) => { setTransportDate(date); setTransportTrip(trip); setPage("transport"); }} />
       </AppErrorBoundary>
     );
   }
@@ -166,9 +162,9 @@ export default function App() {
         <button className={page === "twin" ? "active" : ""}>⌁</button>
         <button title="Управление топологией склада" onClick={() => setPage("topology")}>⌗</button>
         <button title="Рисование карты больших складов" onClick={() => setPage("warehouse-map")}>▦</button>
-        <button title="Диспетчер отгрузки" onClick={() => setPage("transport")}>⇧</button>
+        <button title="АРМ транспортного логиста" onClick={() => setPage("transport")}>⇧</button>
         <button title="Планировщик маршрутов (карта)" onClick={() => setPage("planner")}>⊕</button>
-        <button title="Диаграмма Ганта (ARM)" onClick={() => setPage("gantt")}>▬</button>
+        <button title="АРМ транспортного диспетчера — Гант водителей" onClick={() => setPage("gantt")}>▬</button>
         <button title="Управление флотом (ТС + Водители)" onClick={() => setPage("fleet")}>🚛</button>
         <button title="Пользователи и права доступа" onClick={() => setPage("users")}>👥</button>
         <button title="KPI Дашборд" onClick={() => setPage("kpi")}>📊</button>

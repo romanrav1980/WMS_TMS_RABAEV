@@ -15,11 +15,11 @@ export function StoreReceiptPanel({tripId,addresses}:{tripId:number;addresses:st
  const [unloading,setUnloading]=useState<UnloadingDetails|undefined>(),[unloadPending,setUnloadPending]=useState(false);
  useEffect(()=>{setScan('');setCameras(false);setUnloading(undefined);setUnloadPending(false);},[tripId,address,username,preview?.load_operation_id]);
  return <section className="driver-st-card">
-  <h2>Приёмка магазина</h2><p>Подтверждение фактического состава получателем магазина.</p>
-  <p><a href={receiptBase()+"/store/"} target="_blank" rel="noopener noreferrer" title="Открыть отдельное приложение приёмщика магазина со своим входом, поставками и стратегией приёмки" data-help-id="store.app.open" data-help-article="store-receiving-app">Открыть приложение магазина</a></p>
+  <h2>Приёмка клиента</h2><p>Подтверждение фактического состава представителем клиента.</p>
+  <p><a href={receiptBase()+"/store/"} target="_blank" rel="noopener noreferrer" title="Открыть отдельное приложение приёмщика клиента со своим входом, поставками и стратегией приёмки" data-help-id="store.app.open" data-help-article="store-receiving-app">Открыть приложение клиента</a></p>
   <fieldset disabled={flow.busy}>
    {flow.corrupt&&<button onClick={()=>void flow.recover()}>Сохранить повреждённую операцию в архив и перечитать места</button>}
-   <label>Адрес магазина<select value={address} onChange={event=>{setAddress(event.target.value);setScan("");setCameras(false);}}>
+   <label>Адрес клиента<select value={address} onChange={event=>{setAddress(event.target.value);setScan("");setCameras(false);}}>
     <option value="">Выберите адрес</option>{addresses.map(item=><option key={item}>{item}</option>)}
    </select></label>
    <label>Пользователь получателя<input autoComplete="username" value={username} onChange={event=>setUsername(event.target.value)}/></label>
@@ -34,7 +34,7 @@ export function StoreReceiptPanel({tripId,addresses}:{tripId:number;addresses:st
     {preview.already_received&&<p>Это место уже принято.</p>}
     {preview.mode==="WEIGHT_PHOTO"&&<p>Для этого адреса обязательны весовой контроль и фотографии. Приёмка только по скану не разрешена.</p>}
     {preview.requires_marked_recipient_flow&&<p>Сверьте уникальные коды по обязательным профилям товара. Государственное подтверждение учитывается отдельно.</p>}
-    {preview.mode==="PAPER_COUNT"?<p>Для пересчёта по бумаге откройте приложение магазина: оно сохраняет реквизит документа и фактическое количество каждой строки.</p>:<>
+    {preview.mode==="PAPER_COUNT"?<p>Для пересчёта по бумаге откройте приложение клиента: оно сохраняет реквизит документа и фактическое количество каждой строки.</p>:<>
     <label>Идентификатор грузового места<input autoComplete="off" value={scan} onChange={event=>setScan(event.target.value)}/></label>
     <label><input type="checkbox" checked={cameras} onChange={event=>setCameras(event.target.checked)}/>Грузовое место установлено перед камерами</label>
     <StoreUnloadingPanel key={username+":"+preview.load_operation_id+":"+preview.store_address} preview={preview} credentials={{username,password}} scan={scan} cameras={cameras} disabled={flow.busy||!!flow.pending}

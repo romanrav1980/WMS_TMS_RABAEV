@@ -5,6 +5,7 @@ import { TransportCoordination } from "./TransportCoordination";
 import { TransportRouteInput } from "./TransportRouteInput";
 import { TransportDriverRest, type DriverRestResult } from "./TransportDriverRest";
 import { TransportDriverDay, type DriverDayResult } from "./TransportDriverDay";
+import { SegmentFacts } from "../features/transport";
 type Zone = "" | "UTC" | "Europe/Moscow" | "Asia/Tbilisi";
 type Result = {
   driver_rest: DriverRestResult; driver_days: DriverDayResult;
@@ -95,8 +96,9 @@ export function TransportTimePreflight({tripId, apiBase, headers, actor}: {
         и готовности склада. Эта проверка не изменяет рейс.</p>
     </div>}
     <TransportRouteSchedule tripId={tripId} zone={zone} apiBase={apiBase} headers={headers}/>
-    <TransportRouteInput tripId={tripId} apiBase={apiBase} headers={headers} actor={actor}/>
+    <TransportRouteInput tripId={tripId} apiBase={apiBase} headers={headers} actor={actor} zone={zone}/>
     <TransportTimeApproval tripId={tripId} zone={zone} apiBase={apiBase} headers={headers} actor={actor}/>
+    <SegmentFacts tripId={tripId} apiBase={apiBase} headers={headers} actor={actor}/>
     <TransportCoordination tripId={tripId} apiBase={apiBase} headers={headers} actor={actor}/>
   </section>;
 }

@@ -87,13 +87,14 @@ export function useWarehouseCatalog(){
 }
 
 // Параметры запроса доступных СТ из текущих фильтров диспетчера (всё уходит на сервер, включая склад).
-export type StFilters={stDate:string;dateTo:string;wareId:string;unassignedOnly:boolean;addrMask:string;stMask:string;stMaskExclude:boolean;trType:string;assembledOnly:boolean;notAssembledOnly:boolean;maxWeight:number|null;maxVol:number|null;articul:string};
+export type StFilters={stDate:string;dateTo:string;wareId:string;unassignedOnly:boolean;addrMask:string;raion?:string;stMask:string;stMaskExclude:boolean;trType:string;assembledOnly:boolean;notAssembledOnly:boolean;maxWeight:number|null;maxVol:number|null;articul:string};
 export function availableStQuery(f:StFilters):string{
  const p=new URLSearchParams({stdate:f.stDate});
  if(f.wareId)p.set("ware_id",f.wareId);
  if(!f.unassignedOnly)p.set("unassigned_only","false");
  if(f.dateTo)p.set("date_to",f.dateTo);
  if(f.addrMask)p.set("addr_mask",f.addrMask);
+ if(f.raion)p.set("raion",f.raion);
  if(f.stMask){p.set("st_mask",f.stMask);if(f.stMaskExclude)p.set("st_mask_exclude","true");}
  if(f.trType)p.set("transport_type",f.trType);
  if(f.assembledOnly)p.set("assembled_only","true");

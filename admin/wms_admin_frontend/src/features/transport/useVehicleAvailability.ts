@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { apiFetch } from "../../api";
+import { capacityMessage } from "./capacityMessage";
 
 export type VehicleAvail = {
   vehicle_id: number;
@@ -15,7 +16,7 @@ export type VehicleAvail = {
 };
 
 /** Доступность машин на дату/время; игнорирует запоздалые ответы от прежних даты/времени. */
-export function useVehicleAvailability(shipDate: string | null, shipTime: string, pallets: number): {
+export function useVehicleAvailability(shipDate: string | null, shipTime: string, pallets: number | null): {
   avail: VehicleAvail[];
   availLoading: boolean;
   availError: string | null;
@@ -26,7 +27,7 @@ export function useVehicleAvailability(shipDate: string | null, shipTime: string
   const reqRef = useRef(0);
 
   useEffect(() => {
-    if (!shipDate || !shipTime) { setAvail([]); setAvailError(null); return; }
+    if (!shipDate || !shipTime || pallets === null) { setAvail([]); setAvailError(null); setAvailLoading(false); return; }
     const req = ++reqRef.current;
     setAvailLoading(true);
     setAvailError(null);
@@ -34,10 +35,10 @@ export function useVehicleAvailability(shipDate: string | null, shipTime: string
       `/api/admin/transport/vehicles/available?shipment_time=${shipDate}+${shipTime}&pallets=${pallets}`
     )
       .then(list => { if (req === reqRef.current) { setAvail(list); setAvailError(null); } })
-      .catch(() => { if (req === reqRef.current) { setAvail([]); setAvailError("Доступность машин не загружена. Проверьте соединение и повторите."); } })
+      .catch(error => { if (req === reqRef.current) { setAvail([]); setAvailError(String(error).includes("403") ? `Доступность машин не загружена. ${capacityMessage(error)}` : "Доступность машин не загружена. Проверьте соединение и повторите."); } })
       .finally(() => { if (req === reqRef.current) setAvailLoading(false); });
     return () => { if (req === reqRef.current) reqRef.current++; };
   }, [shipDate, shipTime, pallets]);
 
-  return { avail, availLoading, availError };
+  return pallets === null ? { avail: [], availLoading: false, availError: null } : { avail, availLoading, availError };
 }

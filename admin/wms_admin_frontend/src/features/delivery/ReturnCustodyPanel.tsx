@@ -13,7 +13,7 @@ function StoreHandover({row,confirm,disabled,username}:{username:string;row:Retu
   <label>Фактически переданное количество, {row.base_uom}<input inputMode="decimal" value={quantity} onChange={event=>setQuantity(event.target.value)}/></label>
   <label>Фактическая масса брутто, кг<input inputMode="decimal" value={mass} onChange={event=>setMass(event.target.value)}/></label>
   <ReturnMarkPanel username={username} disabled={disabled} control={control} scope={"HANDOVER:"+row.transport_operation_id} onChange={(value,ready)=>{setEvidence(value);setMarkReady(ready);}}/>
-  <button disabled={!markReady||!scan||!mass||!quantity} onClick={()=>void confirm({transport_operation_id:row.transport_operation_id,pallet_identifier:scan,quantity,base_uom:row.base_uom,gross_weight_kg:mass,physical_places:row.physical_places,...(control?evidence:{})})}>Магазин передал возврат</button>
+  <button disabled={!markReady||!scan||!mass||!quantity} onClick={()=>void confirm({transport_operation_id:row.transport_operation_id,pallet_identifier:scan,quantity,base_uom:row.base_uom,gross_weight_kg:mass,physical_places:row.physical_places,...(control?evidence:{})})}>Клиент передал возврат</button>
  </fieldset>;
 }
 
@@ -34,10 +34,10 @@ export function ReturnCustodyPanel({tripId,addresses}:{tripId:number;addresses:s
  const [username,setUsername]=useState(""),[password,setPassword]=useState("");
  const flow=useReturnCustody(tripId,address,mode,{username,password});
  const scope=mode+":"+address+":"+username;
- return <section className="driver-st-card"><h2>Возврат магазина</h2><p>Магазин и водитель отдельно подтверждают передачу согласованного возврата.</p>
+ return <section className="driver-st-card"><h2>Возврат клиента</h2><p>Клиент и водитель отдельно подтверждают передачу согласованного возврата.</p>
   <fieldset disabled={flow.busy}>
-   <label>Кто подтверждает<select value={mode} onChange={event=>setMode(event.target.value as "store"|"driver")}><option value="store">Получатель магазина</option><option value="driver">Водитель</option></select></label>
-   {mode==="store"&&<label>Магазин<select value={address} onChange={event=>setAddress(event.target.value)}>{addresses.map(item=><option key={item}>{item}</option>)}</select></label>}
+   <label>Кто подтверждает<select value={mode} onChange={event=>setMode(event.target.value as "store"|"driver")}><option value="store">Представитель клиента</option><option value="driver">Водитель</option></select></label>
+   {mode==="store"&&<label>Клиент<select value={address} onChange={event=>setAddress(event.target.value)}>{addresses.map(item=><option key={item}>{item}</option>)}</select></label>}
    <label>Учётная запись<input autoComplete="username" value={username} onChange={event=>setUsername(event.target.value)}/></label>
    <label>Пароль<input type="password" autoComplete="current-password" value={password} onChange={event=>setPassword(event.target.value)}/></label>
    <button disabled={!!flow.pending||flow.corrupt||!username||!password||(mode==="store"&&!address)} onClick={()=>void flow.load()}>Показать возвраты этого рейса</button>

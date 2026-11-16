@@ -1,6 +1,6 @@
 type ClusterBody = {
   stdate: string; transtype: string; vehicle: string | null;
-  driver_id: number | null; dock: string | null; ware_ids: number[] | null;
+  driver_id: number | null; dock: string | null; ware_ids: number[] | null; shipment_time: string;
 };
 type Saved = { district: string; body: ClusterBody; operation_id: string };
 type Result = { task_id: number; st_count: number; warnings: string[] };

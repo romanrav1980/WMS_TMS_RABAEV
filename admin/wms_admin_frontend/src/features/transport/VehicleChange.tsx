@@ -19,6 +19,7 @@ const NAMES: Record<keyof TripFields, string> = { transport: "машина", vod
 
 /** Plain words for a refused trip edit; the raw text stays visible when the reason is unknown. */
 export function vehicleChangeError(text: string): string {
+  if (text.includes("TT_RESOURCE_")) return "Назначение не подтверждено. Проверьте план ресурса или обратитесь к ответственному диспетчеру.";
   const hit = CODES.find(([code]) => text.includes(code));
   return hit ? hit[1] + " (" + text + ")" : text;
 }

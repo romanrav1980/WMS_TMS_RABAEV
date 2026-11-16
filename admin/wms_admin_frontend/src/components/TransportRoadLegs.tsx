@@ -21,9 +21,9 @@ export function TransportRoadLegs({tripId,apiBase,headers,actor,onChoose}:{tripI
   }catch(e){if(token===generation.current)setMessage(e instanceof Error?e.message:"Матрица недоступна");}
   finally{if(token===generation.current)setBusy(false);}
  }
- const usable=report?.status==="ROAD_PROFILE_ESTIMATE_AVAILABLE"&&report.drive_min!==null&&report.drive_back_min!==null&&report.drive_min>0&&report.drive_back_min>0&&report.drive_min<=1440&&report.drive_back_min<=1440;
+ const usable=report?.status==="ROAD_PROFILE_ESTIMATE_AVAILABLE"&&report.drive_min!==null&&report.drive_back_min!==null&&report.drive_min>0&&report.drive_back_min>0&&report.drive_min+report.drive_back_min<=44640;
  return <div><h4>Время по дорожной матрице</h4>
-  <label>Адрес отправления (пусто — база склада), код справочника <input maxLength={200} value={depot} onChange={e=>{generation.current++;setDepot(e.target.value);setReport(null);setBusy(false);}}/></label>
+  <label>Адрес отправления (если не указан — база склада) <input maxLength={200} value={depot} onChange={e=>{generation.current++;setDepot(e.target.value);setReport(null);setBusy(false);}}/></label>
   <button disabled={busy} onClick={()=>void read()}>Прочитать существующую матрицу</button>
   {report&&<><p>{report.status==="ROAD_PROFILE_ESTIMATE_AVAILABLE"?"Длительности дорожного профиля доступны":"Дорожное время не определено"}.
    Использованный адрес отправления: {report.depot_address||"не определён"}. Проверка ограничений автомобиля и окон доставки требуется отдельно.</p>

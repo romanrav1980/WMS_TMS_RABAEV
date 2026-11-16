@@ -15,6 +15,10 @@ const REASONS: Record<string, string> = {
   PLAN_CURRENT_VEHICLE_NOT_FOUND: "Машина отсутствует",
   PLAN_ACTIVE_VEHICLE_CAPACITY_REQUIRED: "Машина заблокирована либо её вместимость не задана",
   PLAN_PALLET_CAPACITY_EXCEEDED: "Превышена паллетная вместимость",
+  PLAN_VEHICLE_VOLUME_REQUIRED: "Укажите полезный объём машины",
+  PLAN_DECLARED_VOLUME_REQUIRED: "Объём части заявок отсутствует",
+  PLAN_VOLUME_CAPACITY_EXCEEDED: "Общий объём заявок превышает полезный объём машины",
+  PLAN_VEHICLE_PALLET_CAPACITY_REQUIRED: "Для обычных паллет укажите паллетную вместимость машины",
   PLAN_WEIGHT_CAPACITY_EXCEEDED: "Превышена грузоподъёмность",
   PLAN_DECLARED_WEIGHT_REQUIRED: "Плановая масса части товара отсутствует",
   PLAN_ADDRESS_VEHICLE_TYPE_OR_HYDRO_CONFLICT: "Тип машины или гидроборт не соответствует адресу",
@@ -63,7 +67,8 @@ export function PlannerPreflight({ planId, request }: {
           reason(route.capacity_and_type.code), reason(route.current_native_application.code),
           ...(route.capacity_and_type.result?.warnings || [])].filter(Boolean)
           .map((message, item) => <div key={item}>{message}</div>)}
-        {route.status !== "BLOCKED" && <div>Текущие правила вместимости и назначения проверены.</div>}
+        {route.status === "CURRENT_NATIVE_RULES_CHECKED" && <div>Текущие правила вместимости и назначения проверены.</div>}
+        {route.status === "TRAINING_CAPACITY" && <div>Расчёт использует учебный объём; вместимость реальной машины не подтверждена.</div>}
       </div>)}
       <p>Проверка только читает данные. Расписание, водитель и готовность склада требуют подтверждения; применение повторно проверяет текущие ограничения.</p>
     </>}

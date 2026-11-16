@@ -14,7 +14,8 @@ const pending = journal<Setting>("route-setting", "TC.ROUTE.UI", b => Number.isS
   && Number.isSafeInteger(b.warehouse_id) && b.warehouse_id > 0 && Number.isSafeInteger(b.expected_version)
   && typeof b.reason === "string" && (b.kind === "DEPOT" ? typeof b.depot_address === "string"
     : b.kind === "DURATION" && /^[a-f0-9]{64}$/.test(b.source_hash ?? "")
-      && [b.drive_min, b.drive_back_min].every(n => Number.isInteger(n) && Number(n) > 0 && Number(n) <= 1440)), "настройка маршрута");
+      && [b.drive_min, b.drive_back_min].every(n => Number.isInteger(n) && Number(n) > 0 && Number(n) <= 44640)
+      && Number(b.drive_min) + Number(b.drive_back_min) <= 44640), "настройка маршрута");
 const help = (id: string, text: string) => ({ id: "tradecase.route." + id, text, anchor: "route" });
 const reasons = { VERSION_CONFLICT: "Настройки изменились. Перечитайте данные перед новой командой.",
   TT_ROUTE_SOURCE_CHANGED: "Состав или условия рейса изменились. Перечитайте маршрут.",
@@ -62,13 +63,14 @@ export function RouteSettings({ wh, user, trip, version, sourceHash, refreshing,
       onClick={() => cmd.start({ ...base, kind: "DEPOT", expected_version: current.data!.version, depot_address: depot.trim() }, after)}>Сохранить адрес склада</Act>
     <h5>Оценка длительности рейса</h5>
     <RoadRefresh wh={wh} user={user} trip={trip} version={version} sourceHash={sourceHash} refreshing={refreshing} onSaved={after} />
-    <label>К точкам доставки, мин <input type="number" min={1} max={1440} step={1} value={drive} disabled={locked} onChange={e => setDrive(e.target.value)} /></label>
-    <label>Возврат на склад, мин <input type="number" min={1} max={1440} step={1} value={back} disabled={locked} onChange={e => setBack(e.target.value)} /></label>
+    <label>К точкам доставки, мин <input type="number" min={1} max={44640} step={1} value={drive} disabled={locked} onChange={e => setDrive(e.target.value)} /></label>
+    <label>Возврат на склад, мин <input type="number" min={1} max={44640} step={1} value={back} disabled={locked} onChange={e => setBack(e.target.value)} /></label>
     <label>Источник оценки <input value={reference} maxLength={500} disabled={locked} onChange={e => setReference(e.target.value)} /></label>
     <p className="tc-note">Оценка пересчитывает плановые операции рейса. Время каждого дорожного плеча и окна получателей проверяются отдельно. После начала погрузки или исполнения пересчёт запрещён.</p>
     <Act help={help("duration.save", "Сохранить оценку диспетчера и пересчитать операции рейса по текущему составу. После изменения проверьте окна и повторно утвердите время.")}
       disabled={locked || !Number.isInteger(version) || !sourceHash || reason.trim().length < 8 || reference.trim().length < 8
-        || ![drive, back].every(n => Number.isInteger(Number(n)) && Number(n) > 0 && Number(n) <= 1440)}
+        || ![drive, back].every(n => Number.isInteger(Number(n)) && Number(n) > 0 && Number(n) <= 44640)
+        || Number(drive) + Number(back) > 44640}
       onClick={() => cmd.start({ ...base, kind: "DURATION", expected_version: version, source_hash: sourceHash,
         drive_min: Number(drive), drive_back_min: Number(back), source_reference: reference.trim() }, after)}>Сохранить оценку и пересчитать операции</Act>
     <Act help={help("refresh", "Перечитать версии настроек и текущее основание рейса. Сохранённая команда остаётся неизменной.")} disabled={cmd.busy} onClick={after}>Перечитать данные</Act>

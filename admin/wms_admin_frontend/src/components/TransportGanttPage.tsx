@@ -1,13 +1,14 @@
-import { adminAuthorization, adminBasicAuth } from "../api";
+import { adminAuthorization, adminBasicAuth, apiFetch } from "../api";
+import { StoreCasesPanel } from "../features/delivery";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { TransportTimePreflight } from "./TransportTimePreflight";
 import { CHART_W, GanttOffAxis, GridLines, HEADER_H, minToPx, OpBlock, ROW_H, TimeAxisRow, useInitialGanttScroll } from "./TransportGanttAxis";
 import { localDayIso, planText, scrollTargetMin, spanOf, stampText, upcomingOps } from "./TransportGanttTime";
+import { DriverNextTrips, DriverOccupancyGantt, DriverWeekGantt, VehicleWeekGantt, DriverRoster, capacityMessage, ganttDeviations, ganttDeviationColor, useGanttData, usePlanFact } from "../features/transport";
 // ---------------------------------------------------------------------------
 // Constants
 // ---------------------------------------------------------------------------
 const API_BASE = import.meta.env.VITE_API_BASE || "http://127.0.0.1:8088";
-
 function apiHeaders(extra: HeadersInit = {}): HeadersInit {
   return { Authorization: adminAuthorization(), ...extra };
 }
@@ -57,7 +58,7 @@ const OP_STATUS: Record<string, string> = {
 
 const STATUS_COLOR: Record<string, string> = {
   "Погрузка": "#d97706", "В рейсе": "#16a34a",
-  "Возвраты": "#7c3aed", "Отдых": "#6b7280", "На базе": "#2563eb",
+  "Возвраты": "#7c3aed", "Отдых": "#6b7280", "Нет операции": "#2563eb", "План": "#2563eb",
 };
 
 // ---------------------------------------------------------------------------
@@ -128,7 +129,7 @@ function getVehicleStatus(ops: Operation[], nowMin: number): string {
       return OP_STATUS[op.operation_code] || "В рейсе";
     }
   }
-  return "На базе";
+  return "Нет операции";
 }
 
 function vehicleInitials(num: string): string {
@@ -145,16 +146,19 @@ function FactMarkModal({
   onClose: () => void;
   onSave: (op_id: number, fact_start: string, fact_end: string) => Promise<void>;
 }) {
-  const [factStart, setFactStart] = useState(op.plan_start?.slice(0, 16) ?? "");
-  const [factEnd,   setFactEnd]   = useState(op.plan_end?.slice(0, 16) ?? "");
+  const [factStart, setFactStart] = useState(op.fact_start?.slice(0, 16) ?? ""); // never pre-fill the plan: one click saved it as a fact
+  const [factEnd,   setFactEnd]   = useState(op.fact_end?.slice(0, 16) ?? "");
   const [saving, setSaving]       = useState(false);
+  const [error, setError]         = useState("");
 
   const label = OP_LABEL[op.operation_code] || op.operation_code;
 
   const handleSave = async () => {
     if (!factStart) return;
     setSaving(true);
+    setError("");
     try { await onSave(op.op_id, factStart.replace("T", " "), factEnd.replace("T", " ")); }
+    catch (e) { setError(`Не удалось сохранить факт: ${capacityMessage(e)}`); }
     finally { setSaving(false); }
   };
 
@@ -162,6 +166,7 @@ function FactMarkModal({
     <div className="gantt-card-overlay" onClick={onClose}>
       <div className="gantt-card" onClick={e => e.stopPropagation()}>
         <div className="gantt-card-title">Отметить факт · {label}</div>
+        {error && <div role="alert" className="gantt-error">{error}</div>}
         <div className="gantt-card-row">
           <span>План:</span>
           <span>{planText(op, op.plan_start?.slice(0, 10) ?? "")}</span>
@@ -184,7 +189,7 @@ function FactMarkModal({
           <button className="gantt-card-close-btn" onClick={onClose}>Отмена</button>
           <button
             style={{ padding: "6px 14px", border: 0, borderRadius: 6, background: "#2563eb", color: "#fff", fontSize: 12, cursor: "pointer" }}
-            onClick={handleSave} disabled={saving}
+            onClick={handleSave} disabled={saving || !factStart} title={factStart ? undefined : "Укажите фактическое начало"} className={!factStart ? "gantt-fact-save-disabled" : undefined}
           >
             {saving ? "Сохранение…" : "Сохранить"}
           </button>
@@ -197,11 +202,12 @@ function FactMarkModal({
 // ---------------------------------------------------------------------------
 // Main page component
 // ---------------------------------------------------------------------------
-export function TransportGanttPage({ onBack }: { onBack: () => void }) {
-  const [ganttDate, setGanttDate]         = useState(localDayIso());
-  const [vehicles, setVehicles]           = useState<VehicleGantt[]>([]);
-  const [loading, setLoading]             = useState(false), [loadedFor, setLoadedFor] = useState(""); // loadedFor — дата данных vehicles
-  const [error, setError]                 = useState<string | null>(null);
+export function TransportGanttPage({ onBack, initialDate, onOpenDispatch }: { onBack: () => void; initialDate?: string; onOpenDispatch?: (date: string, trip?: number) => void }) {
+  const [ganttDate, setGanttDate]         = useState(() => {
+    const date = initialDate || new URLSearchParams(window.location.search).get("date") || "";
+    return /^\d{4}-\d{2}-\d{2}$/.test(date) && !Number.isNaN(Date.parse(`${date}T00:00:00`)) ? date : localDayIso();
+  });
+  const { vehicles, driverNames, driverByTrip, loading, loadedFor, error, fetchGantt } = useGanttData<VehicleGantt>();
   const [nowMin, setNowMin]               = useState(() => {
     const n = new Date(); return n.getHours() * 60 + n.getMinutes();
   });
@@ -211,10 +217,8 @@ export function TransportGanttPage({ onBack }: { onBack: () => void }) {
   const [activeTab, setActiveTab]         = useState<"gantt" | "analytics">("gantt");
   const [ctxMenu, setCtxMenu]             = useState<{ x: number; y: number; op: Operation } | null>(null);
   const [factModal, setFactModal]         = useState<{ op: Operation } | null>(null);
-  const [planFact, setPlanFact]           = useState<PlanFactItem[]>([]);
-  const [pfLoading, setPfLoading]         = useState(false);
+  const { planFact, pfLoading, pfError, fetchPlanFact } = usePlanFact<PlanFactItem>();
   const scrollRef                         = useRef<HTMLDivElement>(null);
-
   // Tick current-time line every minute
   useEffect(() => {
     const id = setInterval(() => {
@@ -223,42 +227,7 @@ export function TransportGanttPage({ onBack }: { onBack: () => void }) {
     return () => clearInterval(id);
   }, []);
 
-  // Fetch gantt data
-  const fetchGantt = useCallback(async (date: string) => {
-    setLoading(true);
-    setError(null);
-    try {
-      const r = await fetch(
-        `${API_BASE}/api/admin/transport/vehicles/gantt?gantt_date=${date}`,
-        { headers: apiHeaders() }
-      );
-      if (!r.ok) throw new Error(`HTTP ${r.status}`);
-      setVehicles(await r.json()); setLoadedFor(date);
-    } catch (e: unknown) {
-      setError(e instanceof Error ? e.message : String(e));
-    } finally {
-      setLoading(false);
-    }
-  }, []);
-
   useEffect(() => { fetchGantt(ganttDate); }, [ganttDate, fetchGantt]);
-
-  // Fetch plan-fact for analytics tab
-  const fetchPlanFact = useCallback(async (date: string) => {
-    setPfLoading(true);
-    try {
-      const r = await fetch(
-        `${API_BASE}/api/admin/transport/plan-fact?date_from=${date}&date_to=${date}`,
-        { headers: apiHeaders() }
-      );
-      if (!r.ok) throw new Error(`HTTP ${r.status}`);
-      setPlanFact(await r.json());
-    } catch {
-      setPlanFact([]);
-    } finally {
-      setPfLoading(false);
-    }
-  }, []);
 
   useEffect(() => {
     if (activeTab === "analytics") fetchPlanFact(ganttDate);
@@ -293,7 +262,7 @@ export function TransportGanttPage({ onBack }: { onBack: () => void }) {
   // Summary counts
   const summary = filtered.reduce(
     (acc, v) => {
-      const st = getVehicleStatus(v.operations, nowMin);
+      const st = v.vehicle_num ? (ganttDate === localDayIso() ? getVehicleStatus(v.operations, nowMin) : "План") : "Не назначен";
       acc.total++;
       acc[st] = (acc[st] || 0) + 1;
       return acc;
@@ -312,7 +281,7 @@ export function TransportGanttPage({ onBack }: { onBack: () => void }) {
     // Find which vehicle this op belongs to
     const v = filtered.find(vv => vv.operations.some(o => o.op_id === op.op_id));
     if (!v) return;
-    setTaskCard({ tt_id: op.tt_id, vehicle_num: v.vehicle_num, operations: v.operations });
+    setTaskCard({ tt_id: op.tt_id, vehicle_num: v.vehicle_num, operations: v.operations.filter(item => item.tt_id === op.tt_id) });
   }, [filtered]);
 
   const handleOpContextMenu = useCallback((e: React.MouseEvent, op: Operation) => {
@@ -330,22 +299,16 @@ export function TransportGanttPage({ onBack }: { onBack: () => void }) {
   const upcoming = upcomingOps(filtered, nowMin);
 
   // Actual deviations (operations with delta)
-  const deviations: Array<{ vehicle_num: string; op: Operation }> = [];
-  for (const v of filtered) {
-    for (const op of v.operations) {
-      if (op.delta_min !== null && Math.abs(op.delta_min) > 0) {
-        deviations.push({ vehicle_num: v.vehicle_num, op });
-      }
-    }
-  }
-  deviations.sort((a, b) => Math.abs(b.op.delta_min ?? 0) - Math.abs(a.op.delta_min ?? 0));
+  const deviations = ganttDeviations(filtered, ganttDate, localDayIso(), new Date());
 
   return (
     <div className="gantt-page">
       {/* ---- Topbar ---- */}
       <header className="gantt-topbar">
         <button className="gantt-back-btn" onClick={onBack}>← Назад</button>
-        <h2 className="gantt-title">Диаграмма Ганта</h2>
+        <h2 className="gantt-title">АРМ транспортного диспетчера · Гант</h2>
+        <span title="Статусы основаны на плановых операциях, фактическая геопозиция не подтверждена">Статусы — по плану</span>
+        <button className="gantt-back-btn" onClick={() => onOpenDispatch?.(ganttDate)} disabled={!onOpenDispatch} title="Вернуться к заявкам и рейсам на выбранную дату">← АРМ логиста</button>
 
         {/* Date navigation */}
         <div className="gantt-date-nav">
@@ -390,6 +353,8 @@ export function TransportGanttPage({ onBack }: { onBack: () => void }) {
       </header>
 
       {error && <div className="gantt-error">{error}</div>}
+      {filtered.some(v => v.vehicle_num?.startsWith("SNS-DEMO-")) && <div role="status" className="gantt-error">Ресурсы и плановые интервалы SNS-DEMO учебные; склад погрузки и дорожные расстояния не подтверждены.</div>}
+      {filtered.some(v => v.operations.some(op => op.note?.includes("SNS DEMO - SYNTHETIC FACT"))) && <div role="status" className="gantt-error">Демонстрационные данные: отмеченные учебные факты и отклонения не отражают реальную доставку.</div>}
 
       {/* ---- Main body (hidden on analytics tab) ---- */}
       <div className="gantt-body" style={{ display: activeTab === "analytics" ? "none" : "flex" }}>
@@ -404,14 +369,15 @@ export function TransportGanttPage({ onBack }: { onBack: () => void }) {
           {loading && <div className="gantt-loading">Загрузка…</div>}
 
           {filtered.map((v) => {
-            const status = getVehicleStatus(v.operations, nowMin);
+            const status = v.vehicle_num ? (ganttDate === localDayIso() ? getVehicleStatus(v.operations, nowMin) : "План") : "Не назначен";
             const statusColor = STATUS_COLOR[status] || "#64748b";
             return (
               <div key={v.vehicle_id || v.vehicle_num} className="gantt-veh-row" style={{ height: ROW_H }}>
                 <div className="gantt-veh-avatar">{vehicleInitials(v.vehicle_num)}</div>
                 <div className="gantt-veh-info">
-                  <span className="gantt-veh-num">{v.vehicle_num}</span>
+                  <span className="gantt-veh-num">{v.vehicle_num || "Машина не назначена"}</span>
                   <span className="gantt-veh-type">{v.vehicle_type || "—"}</span>
+                  <span className="gantt-veh-type">{[...new Set(v.operations.map(op => driverNames[op.tt_id]).filter(Boolean))].join(", ") || "Водитель: нет данных на дату"}</span>
                 </div>
                 <span className="gantt-status-badge" style={{ background: statusColor }}>{status}</span>
               </div>
@@ -471,6 +437,8 @@ export function TransportGanttPage({ onBack }: { onBack: () => void }) {
       </div>
 
       {activeTab === "gantt" && <GanttOffAxis rows={filtered} day={ganttDate} labelOf={(c) => OP_LABEL[c] || c} onOpen={handleOpClick} />}
+      {activeTab === "gantt" && <><DriverWeekGantt day={ganttDate} onSelectDay={setGanttDate} onOpenTrip={onOpenDispatch} /><VehicleWeekGantt day={ganttDate} onOpenTrip={onOpenDispatch} /><DriverOccupancyGantt day={ganttDate} rows={filtered} driverByTrip={driverByTrip} ready={!loading && loadedFor === ganttDate} onOpenTrip={(tripId) => { const vehicle = filtered.find(item => item.operations.some(operation => operation.tt_id === tripId)); const operations = vehicle?.operations.filter(operation => operation.tt_id === tripId) || []; if (vehicle && operations.length) setTaskCard({ tt_id: tripId, vehicle_num: vehicle.vehicle_num, operations }); }} /></>}
+      {activeTab === "gantt" && <DriverRoster date={ganttDate} />}
       {/* ---- Legend (hidden on analytics) ---- */}
       <div className="gantt-legend" style={{ display: activeTab === "analytics" ? "none" : "flex" }}>
         {LEGEND_GROUPS.map((g) => (
@@ -485,9 +453,9 @@ export function TransportGanttPage({ onBack }: { onBack: () => void }) {
       <div className="gantt-summary" style={{ display: activeTab === "analytics" ? "none" : "flex" }}>
         <div className="gantt-sum-item">
           <span className="gantt-sum-count">{summary.total}</span>
-          <span className="gantt-sum-label">Всего машин</span>
+          <span className="gantt-sum-label">Строк графика</span>
         </div>
-        {(["В рейсе", "Погрузка", "Возвраты", "Отдых", "На базе"] as const).map((st) => {
+        {(["В рейсе", "Погрузка", "Возвраты", "Отдых", "Нет операции", "План", "Не назначен"] as const).map((st) => {
           const cnt = summary[st] || 0;
           const pct = summary.total ? Math.round((cnt / summary.total) * 100) : 0;
           return (
@@ -523,29 +491,29 @@ export function TransportGanttPage({ onBack }: { onBack: () => void }) {
 
         {/* Deviations */}
         <div className="gantt-panel">
-          <div className="gantt-panel-title">Фактические отклонения</div>
+          <div className="gantt-panel-title">Фактические отклонения · от 60 мин — внимание</div>
           {deviations.length === 0
             ? <div className="gantt-panel-empty">Нет зафиксированных отклонений</div>
             : deviations.slice(0, 5).map((d, i) => {
-              const delta = d.op.delta_min ?? 0;
-              const color = Math.abs(delta) <= 15 ? "#16a34a" : Math.abs(delta) <= 60 ? "#d97706" : "#dc2626";
+              const delta = d.delta;
+              const color = ganttDeviationColor(delta);
               return (
-                <div key={i} className="gantt-panel-row">
+                <button key={i} type="button" className="gantt-panel-row" style={{ width: "100%", textAlign: "left", background: "none", border: 0, cursor: "pointer" }} title="Открыть рейс и проверить следующие назначения" onClick={() => handleOpClick(d.op)}>
                   <span className="gantt-panel-veh">{d.vehicle_num}</span>
-                  <span className="gantt-panel-op">{OP_LABEL[d.op.operation_code] || d.op.operation_code}</span>
+                  <span className="gantt-panel-op">{OP_LABEL[d.op.operation_code] || d.op.operation_code}{d.ongoing ? " · ещё не завершена" : ""}</span>
                   <span className="gantt-panel-delta" style={{ color }}>
-                    {delta > 0 ? "+" : ""}{delta} мин
+                    {delta > 0 ? "+" : ""}{delta} мин{Math.abs(delta) >= 60 ? " ⚠" : ""}
                   </span>
-                </div>
+                </button>
               );
             })}
         </div>
       </div>
 
-      {/* ---- Tooltip ---- */}
       {/* ---- Analytics tab ---- */}
       {activeTab === "analytics" && (
         <div className="gantt-analytics">
+          <StoreCasesPanel request={apiFetch} />
           <div className="gantt-analytics-toolbar">
             <span className="gantt-analytics-title">План-факт анализ · {ganttDate}</span>
             <button className="gantt-csv-btn" onClick={exportCsv} disabled={planFact.length === 0}>
@@ -553,7 +521,8 @@ export function TransportGanttPage({ onBack }: { onBack: () => void }) {
             </button>
           </div>
           {pfLoading && <div className="gantt-loading">Загрузка…</div>}
-          {!pfLoading && planFact.length === 0 && (
+          {pfError && <div className="gantt-error" role="alert">{pfError}</div>}
+          {!pfLoading && !pfError && planFact.length === 0 && (
             <div className="gantt-empty">Нет рейсов с операциями за {ganttDate}</div>
           )}
           {planFact.map(item => (
@@ -583,9 +552,7 @@ export function TransportGanttPage({ onBack }: { onBack: () => void }) {
                 <tbody>
                   {item.operations.map(op => {
                     const delta = op.delta_min;
-                    const barColor = delta === null ? "#e2e8f0"
-                      : Math.abs(delta) <= 15 ? "#16a34a"
-                      : Math.abs(delta) <= 60 ? "#d97706" : "#dc2626";
+                    const barColor = ganttDeviationColor(delta);
                     const barWidth = delta === null ? 0 : Math.min(Math.abs(delta) / 120 * 100, 100);
                     return (
                       <tr key={op.op_id}>
@@ -623,7 +590,7 @@ export function TransportGanttPage({ onBack }: { onBack: () => void }) {
             onClick={e => e.stopPropagation()}>
             <div className="gantt-ctx-item" onClick={() => {
               const v = filtered.find(vv => vv.operations.some(o => o.op_id === ctxMenu.op.op_id));
-              if (v) setTaskCard({ tt_id: ctxMenu.op.tt_id, vehicle_num: v.vehicle_num, operations: v.operations });
+              if (v) setTaskCard({ tt_id: ctxMenu.op.tt_id, vehicle_num: v.vehicle_num, operations: v.operations.filter(item => item.tt_id === ctxMenu.op.tt_id) });
               setCtxMenu(null);
             }}>Открыть рейс</div>
             <div className="gantt-ctx-item" onClick={() => { setFactModal({ op: ctxMenu.op }); setCtxMenu(null); }}>
@@ -639,11 +606,12 @@ export function TransportGanttPage({ onBack }: { onBack: () => void }) {
           op={factModal.op}
           onClose={() => setFactModal(null)}
           onSave={async (op_id, fact_start, fact_end) => {
-            await fetch(`${API_BASE}/api/admin/transport/operations/${op_id}/fact`, {
+            const response = await fetch(`${API_BASE}/api/admin/transport/operations/${op_id}/fact`, {
               method: "PATCH",
               headers: apiHeaders({ "Content-Type": "application/json" }),
               body: JSON.stringify({ fact_start, fact_end }),
             });
+            if (!response.ok) throw new Error(`HTTP ${response.status}: ${await response.text()}`);
             setFactModal(null);
             fetchGantt(ganttDate);
           }}
@@ -673,7 +641,7 @@ export function TransportGanttPage({ onBack }: { onBack: () => void }) {
                   {op.delta_min !== null && (
                     <span style={{
                       fontSize: 10, marginLeft: 4,
-                      color: Math.abs(op.delta_min) <= 15 ? "#16a34a" : Math.abs(op.delta_min) <= 60 ? "#d97706" : "#dc2626"
+                      color: ganttDeviationColor(op.delta_min)
                     }}>
                       {op.delta_min > 0 ? "+" : ""}{op.delta_min}м
                     </span>
@@ -681,7 +649,9 @@ export function TransportGanttPage({ onBack }: { onBack: () => void }) {
                 </div>
               ))}
             </div>
+            <DriverNextTrips tripId={taskCard.tt_id} date={ganttDate} openTrip={onOpenDispatch} />
             <div className="gantt-card-body"><TransportTimePreflight key={taskCard.tt_id} tripId={taskCard.tt_id} apiBase={API_BASE} headers={apiHeaders()} actor={adminBasicAuth().split(":")[0]} /></div><div className="gantt-card-actions">
+              <button className="gantt-back-btn" disabled={!onOpenDispatch} onClick={() => onOpenDispatch?.(ganttDate, taskCard.tt_id)} title="Открыть рейс у транспортного логиста для проверки и изменения назначения">Открыть рейс у логиста</button>
               <button className="gantt-card-close-btn" onClick={() => setTaskCard(null)}>Закрыть</button>
             </div>
           </div>
@@ -706,7 +676,7 @@ export function TransportGanttPage({ onBack }: { onBack: () => void }) {
           )}
           {tooltip.op.delta_min !== null && (
             <div className="gantt-tt-row gantt-tt-delta"
-              style={{ color: Math.abs(tooltip.op.delta_min) <= 15 ? "#16a34a" : Math.abs(tooltip.op.delta_min) <= 60 ? "#d97706" : "#dc2626" }}>
+              style={{ color: ganttDeviationColor(tooltip.op.delta_min) }}>
               <span>Δ:</span>
               <span>{tooltip.op.delta_min > 0 ? "+" : ""}{tooltip.op.delta_min} мин</span>
             </div>

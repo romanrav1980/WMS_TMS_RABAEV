@@ -4,7 +4,7 @@ import "./TransportRouteSchedule.css";
 
 // C-0033: серверный маршрут рейса (native RRL_TT_ROUTE_SCHEDULE через /delivery-windows) — остановки, переезды,
 // ожидание, разгрузка, перерывы, источник окон и причины. Ничего не рассчитывает и не утверждает.
-const Issue=({code}:{code:string})=><span className="trs-issue">{issueText(code)}<details><summary>код</summary><code>{code}</code></details></span>;
+const Issue=({code}:{code:string})=><span className="trs-issue">{issueText(code)}</span>;
 
 // Окно, выбранное расчётом (уже в поясе отчёта); настроенная неделя магазина — отдельной справкой, интервалы не склеиваются.
 function windowsOf(s:ScheduleStop,zone:string,day:string){
@@ -34,9 +34,9 @@ export function TransportRouteSchedule({tripId,zone,apiBase,headers}:{tripId:num
   const tz=report?.time_zone||zone,day=report?.departure_at?clock(report.departure_at,tz).slice(0,5):undefined;
   const st=report?statusView(report.status):null;
   return <div className="trs">
-    <h4>Расчётный маршрут сервера</h4>
-    <button disabled={busy||!zone} title={zone?"Прочитать маршрут, рассчитанный сервером; рейс не меняется":"Сначала выберите часовой пояс выше"} onClick={()=>void read()}>
-      {busy?"Читаем маршрут…":"Показать расчётный маршрут"}</button>
+    <h4>Маршрут и остановки</h4>
+    <button disabled={busy||!zone} title={zone?"Показать маршрут и время остановок":"Сначала выберите часовой пояс выше"} onClick={()=>void read()}>
+      {busy?"Загружаем маршрут…":"Показать маршрут"}</button>
     {!zone&&<p className="trs-muted">Выберите часовой пояс плановых дат выше.</p>}
     {report&&st&&<>
       <p className={"trs-status trs-"+st.tone} role="status">{st.text}</p>
@@ -46,7 +46,6 @@ export function TransportRouteSchedule({tripId,zone,apiBase,headers}:{tripId:num
         <div><dt>Возврат на базу</dt><dd>{report.return_at?clock(report.return_at,tz,day):"не рассчитан"}</dd></div>
         <div><dt>Вождение, мин</dt><dd>{report.drive_min??"—"}</dd></div>
         <div><dt>База</dt><dd>{report.depot_address||"не настроена"}</dd></div>
-        <div><dt>Расчёт</dt><dd>{report.estimate_basis||"—"}{report.policy_id?" · "+report.policy_id:""}</dd></div>
       </dl>
       {report.issues.length>0&&<div className="trs-block trs-bad-block" role="alert"><strong>Препятствия</strong><ul>{report.issues.map((x,i)=><li key={i}>{x.address?x.address+": ":""}<Issue code={x.code}/></li>)}</ul></div>}
       {!!report.warnings?.length&&<div className="trs-block trs-warn-block"><strong>Предупреждения</strong><ul>{report.warnings.map((x,i)=><li key={i}>{x.address?x.address+": ":""}<Issue code={x.code}/></li>)}</ul></div>}
@@ -62,7 +61,7 @@ export function TransportRouteSchedule({tripId,zone,apiBase,headers}:{tripId:num
         </tr>)}</tbody></table></div>
       {!!report.segments?.length&&<details className="trs-block"><summary>Лента: дорога, перерывы, ожидание и работы</summary>
         <ol className="trs-timeline">{report.segments.map((s,i)=>{const m=minutesBetween(s.start_at,s.finish_at);return <li key={i} className={"trs-seg trs-seg-"+s.code.toLowerCase()}>
-          <span>{clock(s.start_at,tz,day)} — {clock(s.finish_at,tz,day)}</span><b>{SEGMENT_LABELS[s.code]||s.code}</b><small>{s.duration_min??(m!=null?String(m):"—")} мин{s.address?" · "+s.address:""}</small></li>;})}</ol></details>}
+          <span>{clock(s.start_at,tz,day)} — {clock(s.finish_at,tz,day)}</span><b>{s.rest_kind==="SLEEP"?"Сон водителя":SEGMENT_LABELS[s.code]||s.code}</b><small>{s.duration_min??(m!=null?String(m):"—")} мин{s.address?" · "+s.address:""}</small></li>;})}</ol></details>}
       <p className="trs-muted">Перерывы и пределы вождения — проектные нормы расчёта{report.legal_compliance_verified===false?", соответствие законодательству не проверено":""}. Расчёт не является допуском к выезду; утверждение маршрута — отдельным действием ниже.</p>
     </>}
     {message&&<p className="trs-status trs-bad" role="status">{message}</p>}

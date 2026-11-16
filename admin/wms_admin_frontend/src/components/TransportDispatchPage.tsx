@@ -1,10 +1,12 @@
-import { adminAuthorization, adminBasicAuth, currentSessionCredentials } from "../api";
-import { useTripDeepLink, useAvailableStPages, useWarehouseCatalog, useVisibleSelection, availableStQuery, stRowKey, StPagesBar, VehicleChange, vehicleChangeError, saveTripEdit, summarizeAvailableSts, submitCluster, settleClusterPending, createTrip, usePendingTripCreate, TripCreateUncertain, useVehicleAvailability, type VehicleAvail } from "../features/transport";
+import { adminAuthorization, adminBasicAuth, currentSessionCredentials, ApiRequestError } from "../api";
+import { useTripDeepLink, useAvailableStPages, useWarehouseCatalog, useVisibleSelection, availableStQuery, stRowKey, StPagesBar, VehicleChange, saveDispatchEdit, summarizeAvailableSts, submitCluster, settleClusterPending, createTrip, usePendingTripCreate, TripCreateUncertain, useVehicleAvailability, shiftDay, loadResourceDirectories, type VehicleAvail } from "../features/transport";
 import { TransportStPlaceRemoval } from "./TransportStPlaceRemoval";
-import { StoreCasesPanel } from "../features/delivery";
+import { localDayIso } from "./TransportGanttTime";
 import { Fragment, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useVirtualizer } from "@tanstack/react-virtual"; // Sprint 102
-import { BillingWarehouseCosts } from "../features/finance";
+import { BillingWarehouseCosts, BillingOrderDetailPanel, OpenBillingDialog, CarrierTripPrice, openCarrierInvoice, attachCarrierInvoice, detachCarrierInvoice, carrierInvoiceError, ensureCompatibleInvoiceIntent, changeCarrierInvoiceState, pendingCarrierLifecycle, CarrierInvoiceRefreshError } from "../features/finance";
+import { DispatchGeography, RetailNetworkBadge, geography, useSnsAddresses, useDispatchSort, type DispatchAddress } from "./DispatchGeography";
+import { dispatchQuantities, clusterCapacityPallets, taskPalletCount, taskPalletTotal, QuantityOrigin, DateOrigin, SnsOrderTime, DriverCoverage, DispatchCoverageWeek, DispatchOrderMap, DriverSelect, EditDriverSelect, selectedWarehouse, TripOperationButton, ResourceRefusal, type ResourceRefusalInfo } from "../features/transport";
 // ---------------------------------------------------------------------------
 // Types
 // ---------------------------------------------------------------------------
@@ -30,7 +32,7 @@ type TransportTask = {
   VOLUME_M3: number | null;
   LOGIST: string | null;
   PAY_ORDER_ID: number | null;
-  PALLET_COUNT: number;
+  PALLET_COUNT: number; PHYSICAL_PALLET_COUNT?: number; SNS_ST_COUNT?: number;
   ST_COUNT: number;
   DELETED: number | null;
   READY_PERC: number | null;
@@ -54,8 +56,9 @@ type TaskSt = {
   RAION: string | null;
   ORD: number | null;
   PALLETS_COUNT: number;
+  BOXES_COUNT?: number | null; BOXES_ORIGIN?: string | null; WEIGHT_ORIGIN?: string | null; VOLUME_ORIGIN?: string | null;
   WEIGHT_KG: number;
-  STDATE: string | null;
+  STDATE: string | null; DATE_ORIGIN?: string | null; ORDER_EXPECTED_TIME?: string | null; ORDER_EXPECTED_TIME_DATE?: string | null; ORDER_EXPECTED_TIME_SOURCE?: string | null; TIME_WINDOW_ORIGIN?: string | null; TIME_WINDOW_SOURCE_FROM?: string | null; TIME_WINDOW_SOURCE_TO?: string | null;
   ZONE: string | null;
   TIME_FROM: string | null;
   TIME_TO: string | null;
@@ -71,9 +74,10 @@ type AvailableSt = {
   REGION: string | null;
   RAION: string | null;
   PALLETS_COUNT: number;
+  BOXES_COUNT?: number | null; BOXES_ORIGIN?: string | null; WEIGHT_ORIGIN?: string | null; VOLUME_ORIGIN?: string | null;
   WEIGHT_KG: number;
   VOLUME_M3: number | null;
-  STDATE: string | null;
+  STDATE: string | null; DATE_ORIGIN?: string | null; ORDER_EXPECTED_TIME?: string | null; ORDER_EXPECTED_TIME_DATE?: string | null; ORDER_EXPECTED_TIME_SOURCE?: string | null; TIME_WINDOW_ORIGIN?: string | null; TIME_WINDOW_SOURCE_FROM?: string | null; TIME_WINDOW_SOURCE_TO?: string | null;
   DATE_LOAD: string | null;
   TRANSTASK_ID: number | null;
   TRANSPORT_TYPE: string | null;
@@ -101,6 +105,7 @@ type Driver = {
   TEL: string | null;
   SOBSTVENNYY: number | null;
   DOVERENNOST_OT: string | null;
+  TRANSPORT_NUM?: string | null;
 };
 
 type TransportType = {
@@ -123,7 +128,7 @@ type StPalletRow = {
   LOAD_TYPE: string | null;
   ORD: number | null;
   ARTICUL: string | null;
-  ORDER_WEIGHT: number;
+  ORDER_WEIGHT: number; WEIGHT_ORIGIN?: string | null; VOLUME_ORIGIN?: string | null; BOXES_ORIGIN?: string | null;
   PACK_COUNT: number;
   ROW_VOLUME_M3: number;
 };
@@ -138,7 +143,7 @@ type BillingOrder = {
   closed: number;
   payed: number;
   task_count?: number | null;
-  total_price?: number | null;
+  total_price?: number | null; total_exact?: string;
   num_plat?: string | null;
 };
 
@@ -155,10 +160,6 @@ type BillingOrderTask = {
 // ---------------------------------------------------------------------------
 
 const API_BASE = import.meta.env.VITE_API_BASE || "http://127.0.0.1:8088";
-const ST_PAGE_SIZE = 100;
-const ST_VIRTUAL_THRESHOLD = 60;
-const ST_VIRTUAL_OVERSCAN = 8;
-const ST_VIRTUAL_VIEWPORT_ROWS = 34;
 const ST_ROW_HEIGHT = 27;
 const ST_ROW_HEIGHT_DENSE = 22;
 function apiHeaders(): HeadersInit {
@@ -187,7 +188,10 @@ async function downloadBlob(path: string, filename: string): Promise<void> {
   URL.revokeObjectURL(url);
 }
 
-function todayIso(): string { return new Date().toISOString().slice(0, 10); }
+function todayIso(): string { return localDayIso(); }
+function shiftDate(iso: string, days: number): string {
+  return shiftDay(iso.slice(0, 10), days);
+}
 function fmtDate(s: string | null): string { return s ? s.slice(0, 10) : "—"; }
 function fmtTime(s: string | null): string {
   if (!s) return "";
@@ -209,7 +213,8 @@ function useDebounce<T>(value: T, delay: number): T {
 // Main page
 // ---------------------------------------------------------------------------
 
-export function TransportDispatchPage({ onBack }: { onBack: () => void }) {
+export function TransportDispatchPage({ onBack, initialDate, initialTrip, onOpenGantt }: { onBack: () => void; initialDate?: string; initialTrip?: number; onOpenGantt?: (date: string) => void }) {
+  const [resourceIssue, setResourceIssue] = useState<ResourceRefusalInfo | null>(null);
   const [tasks, setTasks] = useState<TransportTask[]>([]);
   const [selectedTask, setSelectedTask] = useState<TransportTask | null>(null);
   const [taskSts, setTaskSts] = useState<TaskSt[]>([]);
@@ -218,19 +223,10 @@ export function TransportDispatchPage({ onBack }: { onBack: () => void }) {
   const [drivers, setDrivers] = useState<Driver[]>([]);
   const [transportTypes, setTransportTypes] = useState<TransportType[]>([]);
 
-  // Sprint 49 — dense mode for STs table
   const [stDenseMode, setStDenseMode] = useState(false);
 
-  // Sprint 52 — sortable STs table
-  const [stSortField, setStSortField] = useState<string | null>(null);
-  const [stSortDir, setStSortDir]     = useState<"asc" | "desc">("asc");
-
-  // Sprint 60 — pagination for STs table
-
-  // Sprint 61 — warehouse quick-filter
   const [wareIdFilter, setWareIdFilter] = useState("");
 
-  // Sprint 53 — collapsible filter panel
   const [fpCollapsed, setFpCollapsed] = useState(() => lsGet("tms_fpCollapsed", "0") === "1");
 
   // Sprint 47 — localStorage persistence helpers
@@ -238,18 +234,21 @@ export function TransportDispatchPage({ onBack }: { onBack: () => void }) {
     try { return localStorage.getItem(key) || fallback; } catch { return fallback; }
   }
 
-  const [filterDate, setFilterDate] = useState(() => lsGet("tms_filterDate", todayIso()));
-  const [stDate, setStDate] = useState(() => lsGet("tms_stDate", todayIso()));
+  const linkedDate = initialDate || new URLSearchParams(window.location.search).get("date") || "";
+  const initialLinkedDate = /^\d{4}-\d{2}-\d{2}$/.test(linkedDate) && !Number.isNaN(Date.parse(`${linkedDate}T00:00:00`)) ? linkedDate : "";
+  const [filterDate, setFilterDate] = useState(() => initialLinkedDate || lsGet("tms_filterDate", todayIso()));
+  const [stDate, setStDate] = useState(() => initialLinkedDate || lsGet("tms_stDate", todayIso()));
   const [selectedStNums, setSelectedStNums] = useState<Set<string>>(new Set());
-
-  const [viewMode, setViewMode] = useState<"flat" | "clusters">(
-    () => (lsGet("tms_viewMode", "flat") as "flat" | "clusters")
+  const [showOrderMap, setShowOrderMap] = useState(false), [adjacentDays, setAdjacentDays] = useState(false);
+  const [viewMode, setViewMode] = useState<"flat" | "clusters" | "geography">(
+    () => (lsGet("tms_viewMode", "flat") as "flat" | "clusters" | "geography")
   );
   const [clusters, setClusters] = useState<TransportCluster[]>([]);
   const [expandedRaions, setExpandedRaions] = useState<Set<string>>(new Set());
 
   // Filters (Sprint 78: checkbox filters persisted in localStorage)
   const [addrMask, setAddrMask] = useState("");
+  const [raionFilter, setRaionFilter] = useState("");
   const [stMask, setStMask] = useState("");
   const [stMaskExclude, setStMaskExclude] = useState(false);
   const [assembledOnly, setAssembledOnly] = useState(() => lsGet("tms_assembledOnly", "0") === "1");
@@ -262,6 +261,7 @@ export function TransportDispatchPage({ onBack }: { onBack: () => void }) {
   const [articulFilter, setArticulFilter] = useState("");
 
   const debouncedAddrMask = useDebounce(addrMask, 300);
+  const debouncedRaion = useDebounce(raionFilter, 300);
   const debouncedStMask = useDebounce(stMask, 300);
   const debouncedMaxWeight = useDebounce(maxWeightKg, 500);
   const debouncedMaxVol = useDebounce(maxVolM3, 500);
@@ -364,10 +364,11 @@ export function TransportDispatchPage({ onBack }: { onBack: () => void }) {
   // Sprint 96 — WebSocket real-time sync
   // ------------------------------------------------------------------
   const wsRef = useRef<WebSocket | null>(null);
-  const wsReconnectDelay = useRef(1000);
+  const wsReconnectDelay = useRef(1000); const wsStopped = useRef(false);
   const [wsStatus, setWsStatus] = useState<"connected" | "connecting" | "disconnected">("disconnected");
 
   const connectWS = useCallback(() => {
+    if (wsStopped.current) return;
     setWsStatus("connecting");
     const apiUrl = new URL(API_BASE);
     const proto = apiUrl.protocol === "https:" ? "wss" : "ws";
@@ -414,7 +415,8 @@ export function TransportDispatchPage({ onBack }: { onBack: () => void }) {
       } catch { /* ignore */ }
     };
     ws.onclose = () => {
-      setWsStatus("disconnected");
+      clearInterval(ping); setWsStatus("disconnected");
+      if (wsStopped.current) return; // leaving the page closes the socket; no reconnect loop may outlive it
       const delay = wsReconnectDelay.current;
       wsReconnectDelay.current = Math.min(delay * 2, 30000);
       setTimeout(connectWS, delay);
@@ -422,7 +424,6 @@ export function TransportDispatchPage({ onBack }: { onBack: () => void }) {
     ws.onerror = () => { ws.close(); };
     // ping каждые 25 сек чтобы не закрылось
     const ping = setInterval(() => { if (ws.readyState === WebSocket.OPEN) ws.send("ping"); }, 25000);
-    return () => clearInterval(ping);
   }, []); // eslint-disable-line
 
   // Refs для стабильных ссылок на fetch-функции (устанавливаются ниже)
@@ -434,21 +435,13 @@ export function TransportDispatchPage({ onBack }: { onBack: () => void }) {
   const wsAffectedTaskId = useRef<number | null>(null);
   const wsReloadTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
 
-  useEffect(() => { connectWS(); return () => wsRef.current?.close(); }, [connectWS]);
+  useEffect(() => { wsStopped.current = false; connectWS(); return () => { wsStopped.current = true; wsRef.current?.close(); }; }, [connectWS]);
 
   // ------------------------------------------------------------------
   // Load reference data once
   // ------------------------------------------------------------------
   useEffect(() => {
-    Promise.all([
-      apiFetch<Vehicle[]>("/api/admin/transport/vehicles"),
-      apiFetch<Driver[]>("/api/admin/transport/drivers"),
-      apiFetch<TransportType[]>("/api/admin/transport/types"),
-    ]).then(([v, d, t]) => { setVehicles(v); setDrivers(d); setTransportTypes(t); })
-      .catch(reason => {
-        setVehicles([]); setDrivers([]); setTransportTypes([]);
-        setError(`Справочники ресурсов не загружены: ${String(reason)}`);
-      });
+    loadResourceDirectories<Vehicle, Driver, TransportType>().then(r => { setVehicles(r.vehicles); setDrivers([...r.drivers].sort((a, b) => Number(b.SOBSTVENNYY === 1) - Number(a.SOBSTVENNYY === 1))); setTransportTypes(r.types); if (r.error) setError(r.error); });
   }, []);
 
   // ------------------------------------------------------------------
@@ -563,12 +556,13 @@ export function TransportDispatchPage({ onBack }: { onBack: () => void }) {
   // ------------------------------------------------------------------
   // NI02.2 (C-0018): фильтры и склад уходят на сервер; страницы по 200 загружает useAvailableStPages.
   // При ошибке показывается ошибка и повтор — демоданные не подставляются.
-  const stQuery = useMemo(() => availableStQuery({ stDate, dateTo, wareId: wareIdFilter, unassignedOnly, addrMask: debouncedAddrMask, stMask: debouncedStMask, stMaskExclude,
+  const stQuery = useMemo(() => availableStQuery({ stDate: adjacentDays && showOrderMap ? shiftDay(stDate, -1) : stDate, dateTo: adjacentDays && showOrderMap ? shiftDay(stDate, 1) : dateTo, wareId: wareIdFilter, unassignedOnly: adjacentDays && showOrderMap ? true : unassignedOnly, addrMask: debouncedAddrMask, raion: debouncedRaion, stMask: debouncedStMask, stMaskExclude,
     trType: trTypeFilter, assembledOnly, notAssembledOnly, maxWeight: debouncedMaxWeight, maxVol: debouncedMaxVol, articul: debouncedArticul }),
-  [stDate, dateTo, wareIdFilter, debouncedAddrMask, debouncedStMask, stMaskExclude, trTypeFilter,
+  [stDate, dateTo, adjacentDays, showOrderMap, wareIdFilter, debouncedAddrMask, debouncedRaion, debouncedStMask, stMaskExclude, trTypeFilter,
       assembledOnly, notAssembledOnly, unassignedOnly, debouncedMaxWeight, debouncedMaxVol, debouncedArticul]);
   const stPages = useAvailableStPages<AvailableSt>(stQuery);
   const availableSts = stPages.rows;
+  const { addresses: snsAddresses, error: snsAddressError } = useSnsAddresses();
   const wareCatalog = useWarehouseCatalog();
   // Обновление после назначения/WS/автообновления перечитывает уже загруженные страницы того же запроса.
   const reloadStPages = stPages.reload;
@@ -681,6 +675,7 @@ export function TransportDispatchPage({ onBack }: { onBack: () => void }) {
   useEffect(() => { loadTaskStsRef.current = reloadSelectedTaskSts; }, [reloadSelectedTaskSts]);
 
   async function selectTask(task: TransportTask) {
+    setResourceIssue(null);
     setSelectedTask(task);
     setEditMode(false);
     setNoteText(task.PRIMECHANIE ?? "");
@@ -718,7 +713,7 @@ export function TransportDispatchPage({ onBack }: { onBack: () => void }) {
       );
       setSelectedTask(prev => prev ? { ...prev, PRICE: res.price } : prev);
       setTasks(prev => prev.map(t => t.ID === selectedTask.ID ? { ...t, PRICE: res.price } : t));
-    } catch (e) { setError(String(e)); } finally { setPriceRecalcLoading(false); }
+    } catch (e) { setError(carrierInvoiceError(e)); } finally { setPriceRecalcLoading(false); }
   }
 
   async function handleSetPrice(e: React.FormEvent) {
@@ -736,7 +731,7 @@ export function TransportDispatchPage({ onBack }: { onBack: () => void }) {
       setSelectedTask(prev => prev ? { ...prev, PRICE: price } : prev);
       setTasks(prev => prev.map(t => t.ID === selectedTask.ID ? { ...t, PRICE: price } : t));
       setManualPrice("");
-    } catch (e) { setError(String(e)); } finally { setPriceLoading(false); }
+    } catch (e) { setError(carrierInvoiceError(e)); } finally { setPriceLoading(false); }
   }
 
   async function handleShowPallets(stNum: string) {
@@ -771,7 +766,7 @@ export function TransportDispatchPage({ onBack }: { onBack: () => void }) {
       const reloads: Promise<void>[] = [selectTask(selectedTask), loadTasks(), loadAvailableSts()];
       if (viewMode === "clusters") reloads.push(loadClusters());
       await Promise.all(reloads);
-      showToast(`СТ ${num} добавлен в рейс #${selectedTask.ID}`);
+      showToast(`СТ ${num} добавлен в рейс #${selectedTask.ID}. Проверьте и пересчитайте операции.`);
     } catch (e) { setError(String(e)); } finally { setLoading(false); }
   }
 
@@ -788,7 +783,7 @@ export function TransportDispatchPage({ onBack }: { onBack: () => void }) {
       const reloads: Promise<void>[] = [selectTask(selectedTask), loadTasks(), loadAvailableSts()];
       if (viewMode === "clusters") reloads.push(loadClusters());
       await Promise.all(reloads);
-      showToast(`${result.assigned} СТ добавлено в рейс #${selectedTask.ID}`);
+      showToast(`${result.assigned} СТ добавлено в рейс #${selectedTask.ID}. Проверьте и пересчитайте операции.`);
     } catch (e) { setError(String(e)); } finally { setLoading(false); }
   }
 
@@ -806,6 +801,7 @@ export function TransportDispatchPage({ onBack }: { onBack: () => void }) {
       const reloads: Promise<void>[] = [selectTask(selectedTask), loadTasks(), loadAvailableSts()];
       if (viewMode === "clusters") reloads.push(loadClusters());
       await Promise.all(reloads);
+      showToast(`СТ снята с рейса #${selectedTask.ID}. Проверьте и пересчитайте операции.`);
     } catch (e) { setError(String(e)); } finally { setLoading(false); }
   }
 
@@ -827,7 +823,7 @@ export function TransportDispatchPage({ onBack }: { onBack: () => void }) {
       const reloads: Promise<void>[] = [selectTask(selectedTask), loadTasks(), loadAvailableSts()];
       if (viewMode === "clusters") reloads.push(loadClusters());
       await Promise.all(reloads);
-      showToast(`${unassignedCount} СТ снято с рейса #${selectedTask.ID}`);
+      showToast(`${unassignedCount} СТ снято с рейса #${selectedTask.ID}. Проверьте и пересчитайте операции.`);
     } catch (e) { setError(String(e)); } finally { setLoading(false); }
   }
 
@@ -850,6 +846,7 @@ export function TransportDispatchPage({ onBack }: { onBack: () => void }) {
         { method: "PATCH", body: JSON.stringify({ ord }) }
       );
       setTaskSts(prev => prev.map(s => s.ST_NUMBER === stNumber ? { ...s, ORD: ord } : s));
+      showToast("Порядок изменён. Проверьте и пересчитайте операции рейса.");
     } catch (e) { setError(String(e)); }
   }
 
@@ -886,7 +883,7 @@ export function TransportDispatchPage({ onBack }: { onBack: () => void }) {
     try {
       const res = await submitCluster(apiFetch, scope, params.raion, {
         stdate: stDate, transtype: params.transtype, vehicle: params.vehicle || null,
-        driver_id: params.driver_id, dock: params.dock || null, ware_ids: null,
+        driver_id: params.driver_id, dock: params.dock || null, ware_ids: null, shipment_time: params.shipment_time,
       });
       if (res.warnings.length > 0) setError(res.warnings.join("; "));
       try {
@@ -908,17 +905,10 @@ export function TransportDispatchPage({ onBack }: { onBack: () => void }) {
     } catch (e) { setError(String(e)); } finally { setClusterCreateLoading(false); }
   }
 
-  async function handleSaveEdit() {
-    if (!selectedTask) return;
-    setLoading(true);
-    try {
-      await saveTripEdit(selectedTask, editRef.current);  // stored first; an unknown outcome stays until read back
-      setEditMode(false);
-      const updated = await apiFetch<TransportTask>(`/api/admin/transport/tasks/${selectedTask.ID}`);
-      setSelectedTask(updated);
-      setTasks(prev => prev.map(t => t.ID === updated.ID ? updated : t));
-    } catch (e) { setError(vehicleChangeError(String(e))); } finally { setLoading(false); }  // the draft stays for a retry
-  }
+  const handleSaveEdit = () => saveDispatchEdit(selectedTask, editRef.current, {
+    loading: setLoading, issue: setResourceIssue, error: setError,
+    saved: updated => { setEditMode(false); setSelectedTask(updated); setTasks(prev => prev.map(t => t.ID === updated.ID ? updated : t)); },
+  });
 
   async function handleClose() {
     if (!selectedTask) return;
@@ -981,7 +971,7 @@ export function TransportDispatchPage({ onBack }: { onBack: () => void }) {
         <td>${s.ORD ?? "—"}</td>
         <td>${s.ADDR ?? ""}</td>
         <td>${s.RAION ?? ""}</td>
-        <td>${s.PALLETS_COUNT}</td>
+        <td>${dispatchQuantities([s]) || "—"}</td>
         <td>${s.WEIGHT_KG.toFixed(0)}</td>
         <td style="min-width:80px">&nbsp;</td>
       </tr>`).join("");
@@ -1009,12 +999,12 @@ export function TransportDispatchPage({ onBack }: { onBack: () => void }) {
       <table>
         <thead><tr>
           <th>#</th><th>Пор.</th><th>Адрес</th><th>Район</th>
-          <th>Пал.</th><th>Вес кг</th><th>Подпись</th>
+          <th>Короба / паллеты</th><th>Вес кг</th><th>Подпись</th>
         </tr></thead>
         <tbody>${rows}</tbody>
         <tfoot><tr>
           <td colspan="4">ИТОГО</td>
-          <td>${sts.reduce((s, x) => s + x.PALLETS_COUNT, 0)}</td>
+          <td>${dispatchQuantities(sts) || "—"}</td>
           <td>${sts.reduce((s, x) => s + x.WEIGHT_KG, 0).toFixed(0)}</td>
           <td></td>
         </tr></tfoot>
@@ -1081,49 +1071,46 @@ export function TransportDispatchPage({ onBack }: { onBack: () => void }) {
 
   async function handleOpenBilling(existingOrderId: number | null) {
     if (!selectedTask) return;
-    setOpeningBilling(true);
+    setOpeningBilling(true); setError("");
     try {
       let order: BillingOrder;
+      ensureCompatibleInvoiceIntent(selectedTask.ID, existingOrderId);
       if (existingOrderId) {
-        await apiFetch(`/api/admin/transport/billing/orders/${existingOrderId}/tasks`, {
-          method: "POST",
-          body: JSON.stringify({ tt_ids: [selectedTask.ID] }),
-        });
+        await attachCarrierInvoice(selectedTask.ID, existingOrderId);
         order = await apiFetch<BillingOrder>(
-          `/api/admin/transport/billing/orders/${existingOrderId}`
+          `/api/admin/transport/tasks/${selectedTask.ID}/billing`
         );
+        if (order.order_id !== existingOrderId) throw new Error("Состав счёта изменился после отправки. Обновите данные.");
       } else {
-        order = await apiFetch<BillingOrder>(
-          `/api/admin/transport/tasks/${selectedTask.ID}/billing/open`,
-          { method: "POST" }
-        );
+        const receipt = await openCarrierInvoice(selectedTask.ID);
+        order = await apiFetch<BillingOrder>(`/api/admin/transport/tasks/${selectedTask.ID}/billing`);
+        if (order.order_id !== receipt.order_id) throw new Error("Сохранённый результат не совпадает с текущим счётом рейса. Обновите данные.");
       }
       const updated = { ...selectedTask, PAY_ORDER_ID: order.order_id };
       setSelectedTask(updated);
       setTasks(prev => prev.map(t => t.ID === updated.ID ? updated : t));
       setBillingOrder(order);
       setBillingDialog(false);
-    } catch (e) { setError(String(e)); } finally { setOpeningBilling(false); }
+    } catch (e) { setError(carrierInvoiceError(e)); } finally { setOpeningBilling(false); }
   }
 
-  async function handleDetachFromBilling() {
-    if (!billingOrder || !selectedTask) return;
-    if (billingOrder.closed || billingOrder.payed) {
+  async function handleDetachFromBilling(retryInvoice?: number) {
+    if (!selectedTask || (!retryInvoice && !billingOrder)) return;
+    if (!retryInvoice && (billingOrder?.closed || billingOrder?.payed)) {
       setError("Нельзя снять рейс с закрытого или оплаченного счёта");
       return;
     }
-    if (!confirm(`Снять рейс #${selectedTask.ID} со счёта ${billingOrder.num ?? `#${billingOrder.order_id}`}?`)) return;
+    const invoiceId = retryInvoice || billingOrder!.order_id;
+    if (!retryInvoice && !confirm(`Снять рейс #${selectedTask.ID} со счёта ${billingOrder?.num ?? `#${invoiceId}`}?`)) return;
     setBillingActionLoading(true);
     try {
-      await apiFetch(
-        `/api/admin/transport/billing/orders/${billingOrder.order_id}/tasks/${selectedTask.ID}`,
-        { method: "DELETE" }
-      );
-      const updated = { ...selectedTask, PAY_ORDER_ID: null };
+      await detachCarrierInvoice(selectedTask.ID, invoiceId);
+      const updated = await apiFetch<TransportTask>(`/api/admin/transport/tasks/${selectedTask.ID}`);
       setSelectedTask(updated);
       setTasks(prev => prev.map(t => t.ID === updated.ID ? updated : t));
       setBillingOrder(null);
-    } catch (e) { setError(String(e)); } finally { setBillingActionLoading(false); }
+      if (updated.PAY_ORDER_ID) setError("Рейс снова включён в счёт. Обновите данные перед дальнейшими действиями.");
+    } catch (e) { setError(carrierInvoiceError(e)); } finally { setBillingActionLoading(false); }
   }
 
   async function handleRoutesXlsx() {
@@ -1143,37 +1130,20 @@ export function TransportDispatchPage({ onBack }: { onBack: () => void }) {
     } catch (e) { setError(String(e)); } finally { setRoutesXlsxLoading(false); }
   }
 
-  async function handleBillingClose() {
+  async function handleBillingState(action: "close" | "pay" | "reconcile") {
     if (!billingOrder) return;
-    if (!confirm(`Закрыть счёт ${billingOrder.num ?? `#${billingOrder.order_id}`}?`)) return;
-    setBillingActionLoading(true);
+    setError(""); setBillingActionLoading(true);
     try {
-      const updated = await apiFetch<BillingOrder>(
-        `/api/admin/transport/billing/orders/${billingOrder.order_id}/close`,
-        { method: "PATCH" }
-      );
-      setBillingOrder(updated);
-    } catch (e) { setError(String(e)); } finally { setBillingActionLoading(false); }
-  }
-
-  async function handleBillingPay() {
-    if (!billingOrder) return;
-    if (!confirm(`Отметить счёт ${billingOrder.num ?? `#${billingOrder.order_id}`} как оплаченный?`)) return;
-    setBillingActionLoading(true);
-    try {
-      const updated = await apiFetch<BillingOrder>(
-        `/api/admin/transport/billing/orders/${billingOrder.order_id}/pay`,
-        { method: "PATCH" }
-      );
-      setBillingOrder(updated);
-    } catch (e) { setError(String(e)); } finally { setBillingActionLoading(false); }
+      const updated = await changeCarrierInvoiceState(billingOrder.order_id, action);
+      if (updated) setBillingOrder({ ...billingOrder, closed: updated.closed, payed: updated.payed, total_exact: updated.total, task_count: updated.trips.length });
+    } catch (e) { if (e instanceof CarrierInvoiceRefreshError || (e instanceof ApiRequestError && [401, 403, 404].includes(e.status))) setBillingOrder(null); setError(carrierInvoiceError(e)); } finally { setBillingActionLoading(false); }
   }
 
   useTripDeepLink<TransportTask>(task => {
-    setActiveTab("routes"); setRouteTaskId(String(task.ID));
+    setActiveTab(initialTrip ? "tasks" : "routes"); setRouteTaskId(String(task.ID));
     if (task.SHIPMENT_DATE) setRouteShipDate(task.SHIPMENT_DATE.slice(0, 10));
     void selectTask(task);
-  }, reason => setError(reason));
+  }, reason => setError(reason), initialTrip);
 
   // Sprint 45 — jump from assigned ST to its trip in the routes tab
   async function handleGotoTrip(taskId: number) {
@@ -1199,30 +1169,9 @@ export function TransportDispatchPage({ onBack }: { onBack: () => void }) {
     });
   }
 
-  function toggleStSort(field: string) {
-    if (stSortField === field) {
-      setStSortDir(d => d === "asc" ? "desc" : "asc");
-    } else {
-      setStSortField(field);
-      setStSortDir("asc");
-    }
-  }
-
   // Sprint 61 → NI02.2: склад фильтруется на сервере, строки уже отфильтрованы запросом.
   const wareFilteredSts = availableSts;
-
-  const sortedSts = useMemo(() => {
-    if (!stSortField) return wareFilteredSts;
-    return [...wareFilteredSts].sort((a, b) => {
-      const va = (a as Record<string, unknown>)[stSortField];
-      const vb = (b as Record<string, unknown>)[stSortField];
-      if (va == null && vb == null) return 0;
-      if (va == null) return 1;
-      if (vb == null) return -1;
-      const cmp = va < vb ? -1 : va > vb ? 1 : 0;
-      return stSortDir === "asc" ? cmp : -cmp;
-    });
-  }, [wareFilteredSts, stSortField, stSortDir]);
+  const { field: stSortField, dir: stSortDir, toggle: toggleStSort, sorted: sortedSts } = useDispatchSort(wareFilteredSts, snsAddresses);
 
   // Sprint 102 — @tanstack/react-virtual: заменяет пагинацию и ручную виртуализацию
   // sortedSts = все видимые СТ (без пагинации); virtualizer рендерит только видимые строки
@@ -1235,9 +1184,6 @@ export function TransportDispatchPage({ onBack }: { onBack: () => void }) {
   });
   const virtualItems = stRowVirtualizer.getVirtualItems();
   const stTotalVirtualHeight = stRowVirtualizer.getTotalSize();
-  // Для совместимости со старым кодом — pagedSts теперь все строки
-  const pagedSts = sortedSts;
-  const stTotalPages = 1; // нет пагинации
   // visiblePagedSts: в flat-режиме только виртуализированные строки
   const visiblePagedSts = viewMode === "flat"
     ? virtualItems.map(vi => ({ ...sortedSts[vi.index], _vi: vi }))
@@ -1288,6 +1234,7 @@ export function TransportDispatchPage({ onBack }: { onBack: () => void }) {
   // ------------------------------------------------------------------
   const activeFilterCount = [
     addrMask,
+    raionFilter,
     stMask,
     stMaskExclude,
     assembledOnly,
@@ -1302,6 +1249,7 @@ export function TransportDispatchPage({ onBack }: { onBack: () => void }) {
 
   function handleResetFilters() {
     setAddrMask("");
+    setRaionFilter("");
     setStMask("");
     setStMaskExclude(false);
     setAssembledOnly(false);
@@ -1314,27 +1262,18 @@ export function TransportDispatchPage({ onBack }: { onBack: () => void }) {
     setArticulFilter("");
   }
 
-  // Sprint 46 — date step helpers (±1 day)
-  function shiftDate(iso: string, days: number): string {
-    const d = new Date(iso);
-    d.setDate(d.getDate() + days);
-    return d.toISOString().slice(0, 10);
-  }
-
   const selectedStSummary = useMemo(
     () => summarizeAvailableSts(availableSts, selectedStNums),
     [availableSts, selectedStNums],
   );
   const selSts = selectedStSummary.rows;
-  const selP = selectedStSummary.pallets;
   const selM = selectedStSummary.weight;
   const selV = selectedStSummary.volume;
 
   const visibleStSummary = useMemo(() => summarizeAvailableSts(wareFilteredSts), [wareFilteredSts]);
-  const allP = visibleStSummary.pallets;
   const allM = visibleStSummary.weight;
   const allV = visibleStSummary.volume;
-  const tripP = taskSts.reduce((s, x) => s + (x.PALLETS_COUNT || 0), 0);
+  const tripP = taskSts.filter(x => !x.ST_NUMBER.startsWith("SNSD-")).reduce((s, x) => s + (x.PALLETS_COUNT || 0), 0);
   const tripM = taskSts.reduce((s, x) => s + (x.WEIGHT_KG || 0), 0);
   const tripV = taskSts.reduce((s, x) => s + (x.VOLUME_M3 || 0), 0);
 
@@ -1368,12 +1307,12 @@ export function TransportDispatchPage({ onBack }: { onBack: () => void }) {
 
   // Sprint 40 — day summary (computed from already-loaded tasks list)
   const dayTotalTasks   = tasks.length;
-  const dayTotalPallets = tasks.reduce((s, t) => s + (t.PALLET_COUNT || 0), 0);
+  const dayTotalPallets = taskPalletTotal(tasks);
   const dayTotalWeight  = tasks.reduce((s, t) => s + (t.TEMP_WEIGHT  || 0), 0);
   const dayClosedTasks  = tasks.filter(t => t.CONDITION === "Отгружен").length;
   // Sprint 93 — empty trips warning (active trips with 0 STs/pallets)
   const dayEmptyTasks = tasks.filter(
-    t => t.CONDITION !== "Отгружен" && t.CONDITION !== "Отменён" && !(t.PALLET_COUNT > 0)
+    t => t.CONDITION !== "Отгружен" && t.CONDITION !== "Отменён" && !(t.ST_COUNT > 0)
   ).length;
 
   // Sprint 43 — sortable trips table (tasks tab)
@@ -1391,8 +1330,8 @@ export function TransportDispatchPage({ onBack }: { onBack: () => void }) {
 
   const sortedTasks = tasksSortField
     ? [...tasks].sort((a, b) => {
-        const vaRaw = (a as Record<string, unknown>)[tasksSortField];
-        const vbRaw = (b as Record<string, unknown>)[tasksSortField];
+        const vaRaw = tasksSortField === "PALLET_COUNT" ? taskPalletCount(a) : (a as Record<string, unknown>)[tasksSortField];
+        const vbRaw = tasksSortField === "PALLET_COUNT" ? taskPalletCount(b) : (b as Record<string, unknown>)[tasksSortField];
         const aEmpty = vaRaw == null || vaRaw === "";
         const bEmpty = vbRaw == null || vbRaw === "";
         if (aEmpty && bEmpty) return 0;
@@ -1433,7 +1372,7 @@ export function TransportDispatchPage({ onBack }: { onBack: () => void }) {
     : filteredRouteTasks;
 
   // Sprint 85 — routes tab summary (visible trips aggregate)
-  const routeTotalPallets = searchedRouteTasks.reduce((s, t) => s + (t.PALLET_COUNT || 0), 0);
+  const routeTotalPallets = taskPalletTotal(searchedRouteTasks);
   const routeTotalWeight  = searchedRouteTasks.reduce((s, t) => s + (t.TEMP_WEIGHT  || 0), 0);
   const routeClosedCount  = searchedRouteTasks.filter(t => t.CONDITION === "Отгружен").length;
 
@@ -1472,9 +1411,10 @@ export function TransportDispatchPage({ onBack }: { onBack: () => void }) {
       <header className="dispatch-topbar">
         <button className="dispatch-back" onClick={onBack}>◄</button>
         <div className="dispatch-title">
-          <h1>Диспетчер отгрузки</h1>
-          <span className="dispatch-subtitle">Ручное планирование рейсов</span>
+          <h1>АРМ транспортного логиста</h1>
+          <span className="dispatch-subtitle">Заявки, маршруты и назначение ресурсов</span>
         </div>
+        <button className="dispatch-back" onClick={() => onOpenGantt?.(filterDate)} disabled={!onOpenGantt} title="Открыть занятость водителей и машин на дату рейсов">АРМ диспетчера · Гант →</button>
         {loading && <span className="dispatch-spinner">●</span>}
         {/* Sprint 96 — WS connection status */}
         <span
@@ -1489,7 +1429,6 @@ export function TransportDispatchPage({ onBack }: { onBack: () => void }) {
           </span>
         )}
       </header>
-      <StoreCasesPanel request={apiFetch}/>
 
       {/* Sprint 42 — toast notification */}
       {toastMsg && (
@@ -1548,11 +1487,13 @@ export function TransportDispatchPage({ onBack }: { onBack: () => void }) {
               <input type="date" value={stDate}
                 onChange={e => { setStDate(e.target.value); setSelectedStNums(new Set()); }} />
             </label>
-            <div className="dispatch-vmtoggle">
+            <div className="dispatch-vmtoggle" role="group" aria-label="Представление заявок"><button type="button" className={!showOrderMap ? "active" : ""} aria-pressed={!showOrderMap} title="Показать заявки в таблице" onClick={() => setShowOrderMap(false)}>Список</button><button type="button" className={showOrderMap ? "active" : ""} aria-pressed={showOrderMap} title="Показать загруженные заявки на карте" onClick={() => setShowOrderMap(true)}>Карта</button></div>
+            <div className="dispatch-vmtoggle" style={{display: showOrderMap ? "none" : undefined}}>
               <button className={viewMode === "flat" ? "active" : ""} onClick={() => setViewMode("flat")}>По СТ</button>
-              <button className={viewMode === "clusters" ? "active" : ""} onClick={() => setViewMode("clusters")}>По районам</button>
+              <button className={viewMode === "geography" ? "active" : ""} onClick={() => setViewMode("geography")} title="Группировать загруженные заявки по городу и району">Город / район</button>
+              <button className={viewMode === "clusters" ? "active" : ""} onClick={() => setViewMode("clusters")} disabled={!!addrMask || !!raionFilter} title={addrMask || raionFilter ? "При географическом фильтре используйте список или группировку по городу и району" : "Открыть серверные кластеры для создания рейса"}>Кластеры</button>
             </div>
-            {viewMode === "clusters" && (
+            {!showOrderMap && viewMode === "clusters" && (
               <div className="dispatch-cluster-expand-btns">
                 <button className="dispatch-cluster-exp-btn" title="Развернуть все районы"
                   onClick={() => setExpandedRaions(new Set(clusters.map(c => c.RAION)))}>⊞ Все</button>
@@ -1561,8 +1502,10 @@ export function TransportDispatchPage({ onBack }: { onBack: () => void }) {
               </div>
             )}
             <span className="dispatch-pmv dispatch-pmv-all" title="Итоги по загруженным СТ (не по всем СТ периода)">
-              П={allP}&nbsp;·&nbsp;{allM.toFixed(0)}&nbsp;кг&nbsp;·&nbsp;{allV.toFixed(1)}&nbsp;м³
+              {dispatchQuantities(wareFilteredSts) && <>{dispatchQuantities(wareFilteredSts)}&nbsp;·&nbsp;</>}<QuantityOrigin value={allM.toFixed(0)} origin={wareFilteredSts.find(s => s.WEIGHT_ORIGIN?.startsWith("ESTIMATED"))?.WEIGHT_ORIGIN} />&nbsp;кг&nbsp;·&nbsp;<QuantityOrigin value={allV.toFixed(1)} origin={wareFilteredSts.find(s => s.VOLUME_ORIGIN?.startsWith("ESTIMATED"))?.VOLUME_ORIGIN} />&nbsp;м³ {wareFilteredSts.some(s => s.BOXES_ORIGIN === "ESTIMATED_GLOBAL_MEDIAN") && <span role="status"> · ≈ оценка по общей выборке, не подтверждено</span>}
             </span>
+            {snsAddressError && <span className="dispatch-address-secondary" role="status">Справочник адресов SNS недоступен</span>}
+            {viewMode === "geography" && <span className="dispatch-pmv-all" title="Загружайте следующие страницы, чтобы увидеть остальные заявки">Группировка по загруженным заявкам{stPages.hasMore ? " · есть ещё" : ""}</span>}
             {selectedStNums.size > 0 && selectedTask && (
               <button className="dispatch-add-btn" onClick={handleAssign} disabled={loading || stPages.switching}
                 title="Ctrl+Enter">
@@ -1598,7 +1541,7 @@ export function TransportDispatchPage({ onBack }: { onBack: () => void }) {
                   onKeyDown={e => { if (e.key === "Enter") { const v = e.currentTarget.value.trim(); if (v === "" || /^[1-9][0-9]{0,9}$/.test(v)) { setWareIdFilter(v); setSelectedStNums(new Set()); } } }}
                   onBlur={e => { const v = e.currentTarget.value.trim(); if ((v === "" || /^[1-9][0-9]{0,9}$/.test(v)) && v !== wareIdFilter) { setWareIdFilter(v); setSelectedStNums(new Set()); } }} />}
             <StPagesBar rows={availableSts.length} pages={stPages.pages} hasMore={stPages.hasMore} loading={stPages.loading} error={stPages.error}
-              period={dateTo && dateTo !== stDate ? stDate + " — " + dateTo : stDate}
+              period={adjacentDays && showOrderMap ? shiftDay(stDate, -1) + " — " + shiftDay(stDate, 1) : dateTo && dateTo !== stDate ? stDate + " — " + dateTo : stDate}
               onMore={() => { void stPages.loadMore(); }} onRetry={() => { void stPages.retry(); }} />
             {/* Sprint 63 — not-assembled badge; Sprint 64 — click to select */}
             {(() => {
@@ -1623,7 +1566,8 @@ export function TransportDispatchPage({ onBack }: { onBack: () => void }) {
           </div>
 
           {/* ---- Available STs table ---- */}
-          <div
+          {showOrderMap && <DispatchOrderMap date={stDate} warehouse={wareIdFilter} rows={sortedSts} selected={selectedStNums} onToggle={toggleSt} hasMore={stPages.hasMore} adjacentDays={adjacentDays} onAdjacentDays={setAdjacentDays} />}
+          {!showOrderMap && <div
             className="dispatch-st-section"
             ref={stSectionRef}
             data-virtualized={viewMode === "flat" ? "true" : "false"}
@@ -1649,16 +1593,16 @@ export function TransportDispatchPage({ onBack }: { onBack: () => void }) {
                     )}
                   </th>
                   <th className="dispatch-sortable-th" title="Склад" onClick={() => toggleStSort("WARE_ID")}>Скл{stSortField === "WARE_ID" ? (stSortDir === "asc" ? " ▲" : " ▼") : ""}</th>
-                  <th className="dispatch-sortable-th" onClick={() => toggleStSort("PALLETS_COUNT")}>Пал.{stSortField === "PALLETS_COUNT" ? (stSortDir === "asc" ? " ▲" : " ▼") : ""}</th>
-                  <th className="dispatch-sortable-th" onClick={() => toggleStSort("WEIGHT_KG")}>Вес{stSortField === "WEIGHT_KG" ? (stSortDir === "asc" ? " ▲" : " ▼") : ""}</th>
-                  <th className="dispatch-sortable-th" onClick={() => toggleStSort("VOLUME_M3")}>Объём{stSortField === "VOLUME_M3" ? (stSortDir === "asc" ? " ▲" : " ▼") : ""}</th>
-                  <th className="dispatch-sortable-th" onClick={() => toggleStSort("REGION")}>Регион{stSortField === "REGION" ? (stSortDir === "asc" ? " ▲" : " ▼") : ""}</th>
-                  <th className="dispatch-sortable-th" onClick={() => toggleStSort("ADDR")}>Адрес{stSortField === "ADDR" ? (stSortDir === "asc" ? " ▲" : " ▼") : ""}</th>
+                  <th title="Сигареты СНС: короба; напитки СНС: —; остальные заявки: паллеты">Кор. / пал.</th>
+                  <th className="dispatch-sortable-th" title="≈ означает расчётное значение; наведите на ячейку для источника" onClick={() => toggleStSort("WEIGHT_KG")}>Вес{stSortField === "WEIGHT_KG" ? (stSortDir === "asc" ? " ▲" : " ▼") : ""}</th>
+                  <th className="dispatch-sortable-th" title="≈ означает расчётное значение; наведите на ячейку для источника" onClick={() => toggleStSort("VOLUME_M3")}>Объём{stSortField === "VOLUME_M3" ? (stSortDir === "asc" ? " ▲" : " ▼") : ""}</th>
+                  <th className="dispatch-sortable-th" title="Город доставки" onClick={() => toggleStSort("REGION")}>Город{stSortField === "REGION" ? (stSortDir === "asc" ? " ▲" : " ▼") : ""}</th>
+                  <th className="dispatch-sortable-th" title="Район доставки" onClick={() => toggleStSort("RAION")}>Район{stSortField === "RAION" ? (stSortDir === "asc" ? " ▲" : " ▼") : ""}</th>
+                  <th className="dispatch-sortable-th" onClick={() => toggleStSort("ADDR")}>Адрес / клиент{stSortField === "ADDR" ? (stSortDir === "asc" ? " ▲" : " ▼") : ""}</th>
                   <th className="dispatch-sortable-th" onClick={() => toggleStSort("ST_NUMBER")}>СТ №{stSortField === "ST_NUMBER" ? (stSortDir === "asc" ? " ▲" : " ▼") : ""}</th>
                   <th className="dispatch-sortable-th" onClick={() => toggleStSort("TRANSTASK_ID")}>В рейсе{stSortField === "TRANSTASK_ID" ? (stSortDir === "asc" ? " ▲" : " ▼") : ""}</th>
                   <th className="dispatch-sortable-th" onClick={() => toggleStSort("STDATE")}>Дата СТ{stSortField === "STDATE" ? (stSortDir === "asc" ? " ▲" : " ▼") : ""}</th>
                   <th className="dispatch-sortable-th" onClick={() => toggleStSort("VERIFY_PERC")}>%{stSortField === "VERIFY_PERC" ? (stSortDir === "asc" ? " ▲" : " ▼") : ""}</th>
-                  <th className="dispatch-sortable-th" onClick={() => toggleStSort("RAION")}>Район{stSortField === "RAION" ? (stSortDir === "asc" ? " ▲" : " ▼") : ""}</th>
                   <th className="dispatch-sortable-th" onClick={() => toggleStSort("TRANSPORT_TYPE")}>Тип ТС{stSortField === "TRANSPORT_TYPE" ? (stSortDir === "asc" ? " ▲" : " ▼") : ""}</th>
                   <th className="dispatch-sortable-th" title="Направление" onClick={() => toggleStSort("NAPR")}>Напр.{stSortField === "NAPR" ? (stSortDir === "asc" ? " ▲" : " ▼") : ""}</th>
                   <th title="Стол-лифт">Стол</th>
@@ -1683,6 +1627,7 @@ export function TransportDispatchPage({ onBack }: { onBack: () => void }) {
                             const idx = vi ? vi.index : 0;
                             return (
                               <AvailableStRow key={stRowKey(st)} st={st} idx={idx}
+                                location={geography(st, snsAddresses)}
                                 checked={selectedStNums.has(st.ST_NUMBER)}
                                 onToggle={() => handleStToggle(st.ST_NUMBER, idx)}
                                 onShiftClick={handleShiftClick}
@@ -1698,6 +1643,11 @@ export function TransportDispatchPage({ onBack }: { onBack: () => void }) {
                         </>
                       )
                 )}
+                {viewMode === "geography" && (sortedSts.length === 0
+                  ? <tr><td colSpan={17} className="dispatch-grid-empty">{stPages.error || "Нет загруженных заявок по текущим фильтрам"}</td></tr>
+                  : <DispatchGeography rows={sortedSts} addresses={snsAddresses} selected={selectedStNums}
+                      onSelect={nums => setSelectedStNums(prev => { const next = new Set(prev); const remove = nums.every(n => next.has(n)); nums.forEach(n => remove ? next.delete(n) : next.add(n)); return next; })}
+                      renderRow={st => <AvailableStRow key={stRowKey(st)} st={st} location={geography(st, snsAddresses)} checked={selectedStNums.has(st.ST_NUMBER)} onToggle={() => toggleSt(st.ST_NUMBER)} onGotoTrip={handleGotoTrip} />} />)}
                 {viewMode === "clusters" && (
                   clusters.length === 0
                     ? <tr><td colSpan={16} className="dispatch-grid-empty">Нет свободных СТ</td></tr>
@@ -1715,11 +1665,11 @@ export function TransportDispatchPage({ onBack }: { onBack: () => void }) {
                 )}
               </tbody>
             </table>
-          </div>
+          </div>}
 
           {/* Sprint 60 — pagination bar */}
           {/* Sprint 102 — пагинация заменена виртуализацией; показываем итог */}
-          {viewMode === "flat" && sortedSts.length > 0 && (
+          {!showOrderMap && viewMode === "flat" && sortedSts.length > 0 && (
             <div className="dispatch-st-pagination dispatch-st-virtual-info">
               <span className="dispatch-page-info">Загружено СТ: {sortedSts.length}{stPages.hasMore ? " · есть ещё на сервере" : ""} · виртуализация активна</span>
             </div>
@@ -1729,12 +1679,11 @@ export function TransportDispatchPage({ onBack }: { onBack: () => void }) {
           {selectedStNums.size > 0 && (
             <div className="dispatch-sel-bar">
               <span className="dispatch-sel-bar-count">{selectedStNums.size} выбр.</span>
+              {dispatchQuantities(selSts) && <><span className="dispatch-sel-bar-sep">·</span><span className="dispatch-sel-bar-stat">{dispatchQuantities(selSts)}</span></>}
               <span className="dispatch-sel-bar-sep">·</span>
-              <span className="dispatch-sel-bar-stat">P={selP}</span>
+              <span className="dispatch-sel-bar-stat">M=<QuantityOrigin value={selM.toFixed(0)} origin={selSts.find(s => s.WEIGHT_ORIGIN?.startsWith("ESTIMATED"))?.WEIGHT_ORIGIN} /> кг</span>
               <span className="dispatch-sel-bar-sep">·</span>
-              <span className="dispatch-sel-bar-stat">M={selM.toFixed(0)} кг</span>
-              <span className="dispatch-sel-bar-sep">·</span>
-              <span className="dispatch-sel-bar-stat">V={selV.toFixed(2)} м³</span>
+              <span className="dispatch-sel-bar-stat">V=<QuantityOrigin value={selV.toFixed(2)} origin={selSts.find(s => s.VOLUME_ORIGIN?.startsWith("ESTIMATED"))?.VOLUME_ORIGIN} /> м³</span>
               <button className="dispatch-sel-bar-create" onClick={() => setCreateDialog(true)}>+ Создать маршрут</button>
               {selectedTask && (
                 <button className="dispatch-sel-bar-add" onClick={handleAssign} disabled={loading || stPages.switching}
@@ -1763,6 +1712,7 @@ export function TransportDispatchPage({ onBack }: { onBack: () => void }) {
               <button className="dispatch-refresh-btn" onClick={loadTasks} title="Обновить рейсы">⟳</button>
               <span className="dispatch-tcount">{tasks.length} рейс(ов)</span>
             </div>
+            <DispatchCoverageWeek date={filterDate} onSelectDate={day => { setFilterDate(day); setStDate(day); setSelectedStNums(new Set()); }} />
             {/* Sprint 40 — day summary strip */}
             {dayTotalTasks > 0 && (
               <div className="dispatch-day-summary">
@@ -1770,10 +1720,11 @@ export function TransportDispatchPage({ onBack }: { onBack: () => void }) {
                   <span className="dispatch-ds-label">Рейсов</span>
                   <span className="dispatch-ds-value">{dayTotalTasks}</span>
                 </span>
+                <DriverCoverage tasks={tasks} />
                 <span className="dispatch-ds-sep">·</span>
                 <span className="dispatch-ds-item">
-                  <span className="dispatch-ds-label">Паллет</span>
-                  <span className="dispatch-ds-value">{dayTotalPallets}</span>
+                  <span className="dispatch-ds-label" title="Без условных паллет СНС">Паллет без демо СНС</span>
+                  <span className="dispatch-ds-value">{dayTotalPallets ?? "—"}</span>
                 </span>
                 <span className="dispatch-ds-sep">·</span>
                 <span className="dispatch-ds-item">
@@ -1838,7 +1789,7 @@ export function TransportDispatchPage({ onBack }: { onBack: () => void }) {
                           <td>{fmtTime(task.SHIPMENT_TIME) || "—"}</td>
                           <td><b>#{task.ID}</b></td>
                           <td className="num-r">{task.ST_COUNT}</td>
-                          <td className="num-r">{task.PALLET_COUNT}</td>
+                          <td className="num-r">{taskPalletCount(task) ?? "—"}</td>
                           <td>{task.TRANSTYPE ?? "—"}</td>
                           <td>{task.TRANSPORT ?? "—"}</td>
                           <td>{fmtDate(task.SHIPMENT_DATE)}</td>
@@ -1875,6 +1826,7 @@ export function TransportDispatchPage({ onBack }: { onBack: () => void }) {
                     {tripDetailCollapsed ? "▼" : "▲"}
                   </button>
                   <b>Рейс #{selectedTask.ID}</b>
+                  {selectedTask.TRANSPORT?.startsWith("SNS-DEMO-") && <span className="billing-badge">Демо: ресурсы и стоимость тестовые</span>}
                   <span className={`dispatch-cond-big ${condClass(selectedTask.CONDITION)}`}>
                     {selectedTask.CONDITION ?? "Новый"}
                   </span>
@@ -1882,8 +1834,9 @@ export function TransportDispatchPage({ onBack }: { onBack: () => void }) {
                     <ReadinessBar perc={selectedTask.READY_PERC} unready={selectedTask.UNREADY_COUNT} />
                   )}
                   <span className="dispatch-pmv" style={{ marginLeft: "auto" }}>
-                    P={tripP}&nbsp; M={tripM.toFixed(0)}&nbsp; V={tripV.toFixed(2)}
+                    {dispatchQuantities(taskSts)}&nbsp; · &nbsp;<QuantityOrigin value={tripM.toFixed(0)} origin={taskSts.find(s => s.WEIGHT_ORIGIN?.startsWith("ESTIMATED"))?.WEIGHT_ORIGIN} /> кг&nbsp; · &nbsp;<QuantityOrigin value={tripV.toFixed(2)} origin={taskSts.find(s => s.VOLUME_ORIGIN?.startsWith("ESTIMATED"))?.VOLUME_ORIGIN} /> м³
                   </span>
+                  {selectedTask.CONDITION !== "Отгружен" && <TripOperationButton key={selectedTask.ID} taskId={selectedTask.ID} disabled={loading || editMode} hasResources={!!selectedTask.VODITEL_ID || !!selectedTask.TRANSPORT} />}
                   {!editMode
                     ? <button className="dispatch-edit-btn" onClick={() => { setEditMode(true); setEditDraft({}); }}>Редактировать</button>
                     : <>
@@ -1923,7 +1876,7 @@ export function TransportDispatchPage({ onBack }: { onBack: () => void }) {
                   {selectedTask.PAY_ORDER_ID
                     ? <span className="billing-badge">💰 Счёт #{selectedTask.PAY_ORDER_ID}</span>
                     : selectedTask.CONDITION === "Отгружен" && selectedTask.IS_OWN_DRIVER === 0 && (
-                        <button className="billing-open-btn" onClick={() => setBillingDialog(true)}>
+                        <button className="billing-open-btn" onClick={() => {setError(""); setBillingDialog(true);}}>
                           Выставить счёт
                         </button>
                       )
@@ -1933,12 +1886,13 @@ export function TransportDispatchPage({ onBack }: { onBack: () => void }) {
                   )}
                 </div>
 
+                {resourceIssue && <ResourceRefusal info={resourceIssue} onOpen={trip => void selectTask(trip as TransportTask)} onRetry={() => void handleSaveEdit()} busy={loading} />}
                 <div className="dispatch-trip-meta-row">
                   <span className="dispatch-trip-ml">Машина:</span>
                   {editMode
                     ? <select className="dispatch-trip-ms"
                         value={editDraft.transport ?? selectedTask.TRANSPORT ?? ""}
-                        onChange={e => setEditDraft(d => ({ ...d, transport: e.target.value || null }))}>
+                        onChange={e => setEditDraft(d => ({ ...d, transport: e.target.value }))}>
                         <option value="">— не выбрана —</option>
                         {vehicles.map(v => (
                           <option key={v.ID} value={v.NUM}>
@@ -1951,17 +1905,7 @@ export function TransportDispatchPage({ onBack }: { onBack: () => void }) {
 
                   <span className="dispatch-trip-ml">Водитель:</span>
                   {editMode
-                    ? <select className="dispatch-trip-ms"
-                        value={editDraft.voditel_id ?? selectedTask.VODITEL_ID ?? ""}
-                        onChange={e => setEditDraft(d => ({ ...d, voditel_id: e.target.value ? Number(e.target.value) : null }))}>
-                        <option value="">— не выбран —</option>
-                        {drivers.map(d => (
-                          <option key={d.ID} value={d.ID}>
-                            {d.FULL_NAME ?? `#${d.ID}`}
-                            {d.SOBSTVENNYY === 0 && d.DOVERENNOST_OT ? ` (${d.DOVERENNOST_OT})` : ""}
-                          </option>
-                        ))}
-                      </select>
+                    ? <EditDriverSelect drivers={drivers} value={editDraft.voditel_id === 0 ? null : editDraft.voditel_id ?? selectedTask.VODITEL_ID ?? null} onChange={id => setEditDraft(d => ({ ...d, voditel_id: id ?? 0 }))} date={(editDraft.shipment_date ?? selectedTask.SHIPMENT_DATE ?? "").slice(0, 10)} time={fmtTime(editDraft.shipment_time ?? selectedTask.SHIPMENT_TIME) || ""} tripId={selectedTask.ID} warehouseId={selectedWarehouse(taskSts, taskSts.length)} snsAddresses={snsAddresses} vehicle={editDraft.transport ?? selectedTask.TRANSPORT ?? ""} originalPair={drivers.find(d => d.ID === selectedTask.VODITEL_ID)?.TRANSPORT_NUM || null} vehicles={vehicles.map(v => v.NUM)} onVehicleChange={num => setEditDraft(d => ({ ...d, transport: num }))} />
                     : <span>
                         {selectedTask.VODITEL_NAME ?? "—"}
                         {selectedTask.VODITEL_TEL ? ` · ${selectedTask.VODITEL_TEL}` : ""}
@@ -2152,7 +2096,7 @@ export function TransportDispatchPage({ onBack }: { onBack: () => void }) {
                       <th style={{ width: 34 }}>#</th>
                       <th style={{ width: 80 }}>СТ №</th>
                       <th>Адрес</th>
-                      <th>Пал.</th>
+                      <th title="Сигареты СНС: короба; напитки СНС: —; остальные заявки: паллеты">Кор. / пал.</th>
                       <th>Вес</th>
                       <th title="Объём м³">Объём</th>
                       <th title="% сборки">%</th>
@@ -2307,7 +2251,7 @@ export function TransportDispatchPage({ onBack }: { onBack: () => void }) {
                         onClick={() => selectTask(task)}>
                         <td>{fmtDate(task.SHIPMENT_DATE)}</td>
                         <td><b>#{task.ID}</b></td>
-                        <td className="num-r">{task.PALLET_COUNT}</td>
+                        <td className="num-r">{taskPalletCount(task) ?? "—"}</td>
                         <td className="num-r">{task.TEMP_WEIGHT != null ? task.TEMP_WEIGHT.toFixed(0) : "—"}</td>
                         {!routeBriefMode && <td className="num-r">{task.VOLUME_M3 != null ? task.VOLUME_M3.toFixed(2) : "—"}</td>}
                         {!routeBriefMode && (
@@ -2352,7 +2296,7 @@ export function TransportDispatchPage({ onBack }: { onBack: () => void }) {
           {searchedRouteTasks.length > 0 && (
             <div className="dispatch-routes-summary">
               <span>Рейсов: <b>{searchedRouteTasks.length}</b></span>
-              <span>Пал.: <b>{routeTotalPallets}</b></span>
+              <span title="Без условных единиц СНС">Паллеты: <b>{routeTotalPallets ?? "—"}</b></span>
               <span>Вес: <b>{routeTotalWeight.toFixed(0)} кг</b></span>
               <span>Отгружено: <b>{routeClosedCount}</b></span>
             </div>
@@ -2364,6 +2308,7 @@ export function TransportDispatchPage({ onBack }: { onBack: () => void }) {
               <div className="dispatch-trip-detail-hdr">
                 <div className="dispatch-trip-title-row">
                   <b>Рейс #{selectedTask.ID}</b>
+                  {selectedTask.TRANSPORT?.startsWith("SNS-DEMO-") && <span className="billing-badge">Демо: ресурсы и стоимость тестовые</span>}
                   <span className={`dispatch-cond-big ${condClass(selectedTask.CONDITION)}`}>
                     {selectedTask.CONDITION ?? "Новый"}
                   </span>
@@ -2371,7 +2316,7 @@ export function TransportDispatchPage({ onBack }: { onBack: () => void }) {
                     <ReadinessBar perc={selectedTask.READY_PERC} unready={selectedTask.UNREADY_COUNT} />
                   )}
                   <span className="dispatch-pmv" style={{ marginLeft: "auto" }}>
-                    P={tripP}&nbsp; M={tripM.toFixed(0)}&nbsp; V={tripV.toFixed(2)}
+                    {dispatchQuantities(taskSts)}&nbsp; · &nbsp;<QuantityOrigin value={tripM.toFixed(0)} origin={taskSts.find(s => s.WEIGHT_ORIGIN?.startsWith("ESTIMATED"))?.WEIGHT_ORIGIN} /> кг&nbsp; · &nbsp;<QuantityOrigin value={tripV.toFixed(2)} origin={taskSts.find(s => s.VOLUME_ORIGIN?.startsWith("ESTIMATED"))?.VOLUME_ORIGIN} /> м³
                   </span>
                   <button className="dispatch-copy-task-btn" onClick={handleCopyTask}
                     disabled={loading} title="Создать новый рейс с теми же реквизитами (без СТ)">
@@ -2405,7 +2350,7 @@ export function TransportDispatchPage({ onBack }: { onBack: () => void }) {
                   {selectedTask.PAY_ORDER_ID
                     ? <span className="billing-badge">💰 Счёт #{selectedTask.PAY_ORDER_ID}</span>
                     : selectedTask.CONDITION === "Отгружен" && selectedTask.IS_OWN_DRIVER === 0 && (
-                        <button className="billing-open-btn" onClick={() => setBillingDialog(true)}>
+                        <button className="billing-open-btn" onClick={() => {setError(""); setBillingDialog(true);}}>
                           Выставить счёт
                         </button>
                       )
@@ -2424,32 +2369,14 @@ export function TransportDispatchPage({ onBack }: { onBack: () => void }) {
                   <BillingOrderCard
                     order={billingOrder}
                     loading={billingActionLoading}
-                    onClose={handleBillingClose}
-                    onPay={handleBillingPay}
-                    onDetach={handleDetachFromBilling}
+                    onClose={() => void handleBillingState("close")}
+                    onPay={() => void handleBillingState("pay")}
+                    onReconcile={() => void handleBillingState("reconcile")}
+                    onDetach={() => void handleDetachFromBilling()}
                   />
                 )}
-                <div className="price-section">
-                  <span className="price-label">Цена рейса:</span>
-                  <span className="price-value">
-                    {(selectedTask.PRICE ?? 0) > 0
-                      ? (selectedTask.PRICE ?? 0).toLocaleString("ru-RU") + " ₽"
-                      : "—"}
-                  </span>
-                  <button className="price-recalc-btn" onClick={handleRecalculatePrice}
-                    disabled={priceRecalcLoading} title="Пересчитать цену через Oracle stoim_tt">
-                    {priceRecalcLoading ? "…" : "⟳ Пересчитать"}
-                  </button>
-                  <form className="price-manual-form" onSubmit={handleSetPrice}>
-                    <input type="number" className="price-input" value={manualPrice}
-                      onChange={e => setManualPrice(e.target.value)}
-                      min={0} step={0.01} placeholder="Сумма ₽" />
-                    <button type="submit" className="price-save-btn"
-                      disabled={priceLoading || !manualPrice}>
-                      Сохранить
-                    </button>
-                  </form>
-                </div>
+                {billingOrder && pendingCarrierLifecycle(billingOrder.order_id) && <button disabled={billingActionLoading} onClick={() => { const pending = pendingCarrierLifecycle(billingOrder.order_id); if (pending && pending !== "invalid") void handleBillingState(pending); }}>Повторить незавершённую команду счёта</button>}
+                <CarrierTripPrice task={selectedTask} opening={openingBilling || billingActionLoading} recalcLoading={priceRecalcLoading} priceLoading={priceLoading} manualPrice={manualPrice} onOpen={id => void handleOpenBilling(id)} onRetryDetach={id => void handleDetachFromBilling(id)} onRecalculate={() => void handleRecalculatePrice()} onSubmit={handleSetPrice} onPriceChange={setManualPrice}/>
               </div>
               {/* Sprint 32 — load bar in routes tab */}
               {selectedVehicle?.PALLETS && tripP > 0 && (
@@ -2468,7 +2395,7 @@ export function TransportDispatchPage({ onBack }: { onBack: () => void }) {
                   <thead>
                     <tr>
                       <th title="Склад">Скл</th>
-                      <th>Пал.</th>
+                      <th title="Сигареты СНС: короба; напитки СНС: —; остальные заявки: паллеты">Кор. / пал.</th>
                       <th style={{ width: 40 }}>ПОР</th>
                       <th>Адрес</th>
                       <th style={{ width: 80 }}>СТ №</th>
@@ -2578,9 +2505,13 @@ export function TransportDispatchPage({ onBack }: { onBack: () => void }) {
             ))}
           </select>
 
-          <div className="dispatch-fp-label">АДР</div>
+          <div className="dispatch-fp-label">Город / адрес</div>
           <input className="dispatch-fp-input" type="text" value={addrMask}
-            onChange={e => setAddrMask(e.target.value)} placeholder="Адрес / регион" />
+            onChange={e => { setAddrMask(e.target.value); if (e.target.value && viewMode === "clusters") setViewMode("geography"); }} placeholder="Город / адрес" aria-label="Город или адрес" />
+
+          <div className="dispatch-fp-label">Район</div>
+          <input className="dispatch-fp-input" type="text" value={raionFilter}
+            onChange={e => { setRaionFilter(e.target.value); if (e.target.value && viewMode === "clusters") setViewMode("geography"); }} placeholder="Точное название района" aria-label="Район" />
 
           <div className="dispatch-fp-label">СТ</div>
           <textarea className="dispatch-fp-textarea" value={stMask} rows={3}
@@ -2642,22 +2573,20 @@ export function TransportDispatchPage({ onBack }: { onBack: () => void }) {
         ) : activeTab === "billing" && selectedBillingOrder ? (
         <div className="dispatch-right-panel billing-detail-panel">
           <BillingOrderDetailPanel
+            key={selectedBillingOrder.order_id}
             order={selectedBillingOrder}
+            status={billingStatusLabel(selectedBillingOrder)}
+            download={downloadBlob}
             tasks={billingOrderTasks}
             loading={billingOrderTasksLoading}
             onClose={() => { setSelectedBillingOrder(null); setBillingOrderTasks([]); }}
             onDetachTask={async (tt_id: number) => {
               if (!selectedBillingOrder) return;
-              await apiFetch(
-                `/api/admin/transport/billing/orders/${selectedBillingOrder.order_id}/tasks/${tt_id}`,
-                { method: "DELETE" }
-              );
-              setBillingOrderTasks(prev => prev.filter(t => t.tt_id !== tt_id));
-              setBillingOrders(prev => prev.map(o =>
-                o.order_id === selectedBillingOrder.order_id
-                  ? { ...o, task_count: (o.task_count ?? 1) - 1 }
-                  : o
-              ));
+              await detachCarrierInvoice(tt_id, selectedBillingOrder.order_id);
+              const current = await apiFetch<BillingOrderTask[]>(`/api/admin/transport/billing/orders/${selectedBillingOrder.order_id}/tasks`);
+              setBillingOrderTasks(current);
+              if (current.some(t => t.tt_id === tt_id)) throw new Error("Рейс снова включён в счёт. Обновите данные.");
+              setBillingOrders(prev => prev.map(o => o.order_id === selectedBillingOrder.order_id ? { ...o, task_count: current.length } : o));
             }}
           />
         </div>
@@ -2698,7 +2627,9 @@ export function TransportDispatchPage({ onBack }: { onBack: () => void }) {
           transportTypes={transportTypes}
           vehicles={vehicles}
           drivers={drivers}
+          snsAddresses={snsAddresses}
           selectedCount={selectedStNums.size}
+          warehouseId={selectedWarehouse(selSts, selectedStNums.size)}
           loading={createLoading}
           unresolvedCreate={pendingCreate.kind !== null}
           onResolveCreate={pendingCreate.resolve}
@@ -2711,6 +2642,7 @@ export function TransportDispatchPage({ onBack }: { onBack: () => void }) {
         <OpenBillingDialog
           task={selectedTask}
           loading={openingBilling}
+          error={error ?? ""}
           onConfirm={handleOpenBilling}
           onClose={() => setBillingDialog(false)}
         />
@@ -2726,6 +2658,7 @@ export function TransportDispatchPage({ onBack }: { onBack: () => void }) {
             transportTypes={transportTypes}
             vehicles={vehicles}
             drivers={drivers}
+            snsAddresses={snsAddresses}
             loading={clusterCreateLoading}
             onConfirm={handleCreateFromCluster}
             onClose={closeClusterDialog}
@@ -2758,9 +2691,10 @@ function wareColorClass(wareId: number): string {
 // ---------------------------------------------------------------------------
 
 function AvailableStRow({
-  st, checked, onToggle, isChild = false, idx = 0, onShiftClick, onSelectByField, onGotoTrip,
+  st, checked, onToggle, location, isChild = false, idx = 0, onShiftClick, onSelectByField, onGotoTrip,
 }: {
   st: AvailableSt;
+  location?: DispatchAddress;
   checked: boolean;
   onToggle: () => void;
   isChild?: boolean;
@@ -2769,6 +2703,7 @@ function AvailableStRow({
   onSelectByField?: (field: "RAION" | "REGION", value: string | null) => void;
   onGotoTrip?: (taskId: number) => void;
 }) {
+  const place = location ?? geography(st, {});
   // Sprint 50 — green left-border for fully-assembled STs
   // Sprint 83 — amber left-border for unready STs (VERIFY_PERC < 100 and not null)
   const rowClass = [
@@ -2796,13 +2731,19 @@ function AvailableStRow({
         <input type="checkbox" checked={checked} onChange={onToggle} />
       </td>
       <td className="num-c dispatch-ware-cell" title={`Склад ${st.WARE_ID}`}>{st.WARE_ID}</td>
-      <td className="num-r">{st.PALLETS_COUNT}</td>
-      <td className="num-r">{st.WEIGHT_KG.toFixed(0)}</td>
-      <td className="num-r">{st.VOLUME_M3 != null ? st.VOLUME_M3.toFixed(2) : "—"}</td>
+      <td className="num-r" title={st.ST_NUMBER.startsWith("SNSD-TOB-") ? "Короба сигарет" : st.ST_NUMBER.startsWith("SNSD-") ? "Паллеты СНС в демо условные" : "Паллеты"}><QuantityOrigin value={st.ST_NUMBER.startsWith("SNSD-TOB-") ? (st.BOXES_COUNT ?? "—") : st.ST_NUMBER.startsWith("SNSD-") ? "—" : st.PALLETS_COUNT} origin={st.BOXES_ORIGIN} /></td>
+      <td className="num-r"><QuantityOrigin value={st.WEIGHT_KG.toFixed(0)} origin={st.WEIGHT_ORIGIN} /></td>
+      <td className="num-r"><QuantityOrigin value={st.VOLUME_M3 != null ? st.VOLUME_M3.toFixed(2) : "—"} origin={st.VOLUME_ORIGIN} /></td>
+      <td className={onSelectByField && !st.ST_NUMBER.startsWith("SNSD-") ? "dispatch-region-cell" : ""}
+          onClick={e => { if (st.ST_NUMBER.startsWith("SNSD-")) e.stopPropagation(); else handleFieldClick(e, "REGION", st.REGION); }}
+          title={st.ST_NUMBER.startsWith("SNSD-") ? "Город по связанным данным SNS" : onSelectByField ? "Выделить все СТ города" : ""}>{place.city || "Не определён"}</td>
       <td className={onSelectByField ? "dispatch-region-cell" : ""}
-          onClick={e => handleFieldClick(e, "REGION", st.REGION)}
-          title={onSelectByField ? "Выделить все СТ региона" : ""}>{st.REGION ?? "—"}</td>
-      <td className="col-flex">{st.ADDR ?? "—"}</td>
+          onClick={e => handleFieldClick(e, "RAION", st.RAION)}
+          title={onSelectByField ? "Выделить все СТ района" : ""}>{place.district || "Не определён"}</td>
+      <td className="dispatch-address-cell" title={[place.receiver, place.address].filter(Boolean).join(" · ") || "Адрес не указан"}>
+        <RetailNetworkBadge name={place.receiver || place.address} />
+        {place.receiver}{place.receiver && place.address ? " · " : ""}{place.address || <span className="dispatch-address-secondary"> · адрес не подтверждён</span>}
+      </td>
       <td className="dispatch-gc-stnum">{st.ST_NUMBER}</td>
       <td>{st.TRANSTASK_ID
         ? <button className="dispatch-goto-trip-btn"
@@ -2811,11 +2752,8 @@ function AvailableStRow({
             #{st.TRANSTASK_ID} →
           </button>
         : "—"}</td>
-      <td>{fmtDate(st.STDATE)}</td>
+      <td>{fmtDate(st.STDATE)}{st.ST_NUMBER.startsWith("SNSD-") && <><DateOrigin origin={st.DATE_ORIGIN} /><SnsOrderTime info={st} /></>}</td>
       <td>{st.VERIFY_PERC != null ? <VerifyBar perc={st.VERIFY_PERC} /> : "—"}</td>
-      <td className={onSelectByField ? "dispatch-region-cell" : ""}
-          onClick={e => handleFieldClick(e, "RAION", st.RAION)}
-          title={onSelectByField ? "Выделить все СТ района" : ""}>{st.RAION ?? "—"}</td>
       <td><TransportTypeBadge value={st.TRANSPORT_TYPE} /></td>
       <td title={st.NAPR ?? ""}>{st.NAPR ? <span className="dispatch-napr-badge">{st.NAPR}</span> : ""}</td>
       <td className="num-c" title={st.STOL ? "Требуется стол-лифт / гидроборт" : ""}>{st.STOL ? "♿" : ""}</td>
@@ -2847,7 +2785,7 @@ function ClusterGroup({
           <span className="dispatch-grid-cluster-arrow">{expanded ? "▼" : "▶"}</span>
           <b>{cluster.RAION}</b>
           <span className="dispatch-grid-cluster-meta">
-            {" "}— {cluster.ST_COUNT} СТ · {cluster.PALLET_COUNT} пал · {cluster.WEIGHT_KG.toFixed(0)} кг
+            {" "}— {cluster.ST_COUNT} СТ · {dispatchQuantities(cluster.STS) || "Паллеты: —"} · <QuantityOrigin value={cluster.WEIGHT_KG.toFixed(0)} origin={cluster.STS.find(s => s.WEIGHT_ORIGIN?.startsWith("ESTIMATED"))?.WEIGHT_ORIGIN} /> кг
           </span>
           {selCount > 0 && <span className="dispatch-cluster-sel">{selCount} выбр.</span>}
           {onCreateTask && (
@@ -2901,13 +2839,13 @@ function ClusterSidebar({
   onToggle: (raion: string) => void;
   onCreateTask: (raion: string) => void;
 }) {
-  const total = clusters.reduce((s, c) => ({ st: s.st + c.ST_COUNT, pal: s.pal + c.PALLET_COUNT, kg: s.kg + c.WEIGHT_KG }), { st: 0, pal: 0, kg: 0 });
+  const total = clusters.reduce((s, c) => ({ st: s.st + c.ST_COUNT, kg: s.kg + c.WEIGHT_KG }), { st: 0, kg: 0 });
 
   return (
     <aside className="cluster-sidebar">
       <div className="cluster-sidebar-header">
         <span className="cluster-sidebar-title">Кластеры</span>
-        <span className="cluster-sidebar-total">{clusters.length} р-нов · {total.st} СТ · {total.pal} пал</span>
+        <span className="cluster-sidebar-total">{clusters.length} р-нов · {total.st} СТ · {dispatchQuantities(clusters.flatMap(c => c.STS)) || "Паллеты: —"}</span>
       </div>
       <div className="cluster-sidebar-list">
         {clusters.length === 0 && (
@@ -2924,8 +2862,8 @@ function ClusterSidebar({
               <div className="cluster-card-name">{c.RAION}</div>
               <div className="cluster-card-meta">
                 <span>{c.ST_COUNT} СТ</span>
-                <span>{c.PALLET_COUNT} пал</span>
-                <span>{c.WEIGHT_KG.toFixed(0)} кг</span>
+                <span>{dispatchQuantities(c.STS) || "Паллеты: —"}</span>
+                <span><QuantityOrigin value={c.WEIGHT_KG.toFixed(0)} origin={c.STS.find(s => s.WEIGHT_ORIGIN?.startsWith("ESTIMATED"))?.WEIGHT_ORIGIN} /> кг</span>
               </div>
               <button
                 className="cluster-card-create-btn"
@@ -2979,7 +2917,7 @@ function RouteTaskStRow({
   return (
     <tr className="dispatch-gr">
       <td className="num-c dispatch-ware-cell" title={`Склад ${st.WARE_ID}`}>{st.WARE_ID ?? "—"}</td>
-      <td className="num-r">{st.PALLETS_COUNT}</td>
+      <td className="num-r"><QuantityOrigin value={st.ST_NUMBER.startsWith("SNSD-TOB-") ? (st.BOXES_COUNT ?? "—") : st.ST_NUMBER.startsWith("SNSD-") ? "—" : st.PALLETS_COUNT} origin={st.BOXES_ORIGIN} /></td>
       <td>
         {ordEdit ? (
           <input className="dispatch-ord-input" type="number" min={0} value={ordVal} autoFocus
@@ -3003,7 +2941,7 @@ function RouteTaskStRow({
       </td>
       <td className="dispatch-gc-stnum dispatch-st-copy-cell"
         onClick={copyStNum} title="Копировать номер СТ">
-        {st.ST_NUMBER}
+        {st.ST_NUMBER}{st.ST_NUMBER.startsWith("SNSD-") && <DateOrigin origin={st.DATE_ORIGIN} />}
         {stCopied && <span className="dispatch-st-copied">✓</span>}
       </td>
       <td>{st.VERIFY_PERC != null ? <VerifyPill perc={st.VERIFY_PERC} /> : "—"}</td>
@@ -3059,8 +2997,8 @@ function TaskStTableRow({
   const [stCopied, setStCopied] = useState(false);
 
   const timeWindow = (() => {
-    const f = fmtTime(st.TIME_FROM);
-    const t = fmtTime(st.TIME_TO);
+    const f = fmtTime((st.ST_NUMBER.startsWith("SNSD-") ? st.TIME_WINDOW_SOURCE_FROM : st.TIME_FROM) ?? null);
+    const t = fmtTime((st.ST_NUMBER.startsWith("SNSD-") ? st.TIME_WINDOW_SOURCE_TO : st.TIME_TO) ?? null);
     if (f && t) return `${f}–${t}`;
     if (f) return `от ${f}`;
     return "—";
@@ -3108,16 +3046,16 @@ function TaskStTableRow({
       </td>
       <td className="dispatch-gc-stnum dispatch-st-copy-cell"
         onClick={copyStNum} title="Копировать номер СТ">
-        {st.ST_NUMBER}
+        {st.ST_NUMBER}{st.ST_NUMBER.startsWith("SNSD-") && <DateOrigin origin={st.DATE_ORIGIN} />}
         {stCopied && <span className="dispatch-st-copied">✓</span>}
       </td>
       <td className="col-flex">
         {st.REGION || st.ADDR || "—"}
         {st.RAION && <span className="dispatch-st-raion-sm"> · {st.RAION}</span>}
       </td>
-      <td className="num-r">{st.PALLETS_COUNT}</td>
-      <td className="num-r">{st.WEIGHT_KG.toFixed(0)}</td>
-      <td className="num-r">{st.VOLUME_M3 != null ? st.VOLUME_M3.toFixed(2) : "—"}</td>
+      <td className="num-r">{st.ST_NUMBER.startsWith("SNSD-TOB-") ? (st.BOXES_COUNT ?? "—") : st.ST_NUMBER.startsWith("SNSD-") ? "—" : st.PALLETS_COUNT}</td>
+      <td className="num-r"><QuantityOrigin value={st.WEIGHT_KG.toFixed(0)} origin={st.WEIGHT_ORIGIN} /></td>
+      <td className="num-r"><QuantityOrigin value={st.VOLUME_M3 != null ? st.VOLUME_M3.toFixed(2) : "—"} origin={st.VOLUME_ORIGIN} /></td>
       <td>{st.VERIFY_PERC != null ? <VerifyBar perc={st.VERIFY_PERC} /> : "—"}</td>
       <td>{st.ZONE ?? "—"}</td>
       <td style={{ whiteSpace: "nowrap" }}>{timeWindow}</td>
@@ -3212,17 +3150,17 @@ function PalletGroupedTable({ rows }: { rows: StPalletRow[] }) {
                 <td><LoadTypeBadge value={p.loadType} /></td>
                 <td className="num-c">{p.ord ?? "—"}</td>
                 <td className="dispatch-pallet-art-count">{p.rows.length} артикулов</td>
-                <td className="num-r"><b>{totalWeight.toFixed(0)}</b></td>
-                <td className="num-r"><b>{totalPack}</b></td>
+                <td className="num-r"><b><QuantityOrigin value={totalWeight.toFixed(0)} origin={p.rows.find(r => r.WEIGHT_ORIGIN?.startsWith("ESTIMATED"))?.WEIGHT_ORIGIN} /></b></td>
+                <td className="num-r"><b><QuantityOrigin value={totalPack} origin={p.rows.find(r => r.BOXES_ORIGIN === "MISSING_SOURCE")?.BOXES_ORIGIN} /></b></td>
                 <td className="num-r"></td>
               </tr>
               {p.rows.map((r, i) => (
                 <tr key={i} className="dispatch-pallet-art-row">
                   <td colSpan={4} />
                   <td className="dispatch-pallet-art">{r.ARTICUL}</td>
-                  <td className="num-r">{r.ORDER_WEIGHT.toFixed(0)}</td>
-                  <td className="num-r">{r.PACK_COUNT}</td>
-                  <td className="num-r">{r.ROW_VOLUME_M3.toFixed(3)}</td>
+                  <td className="num-r"><QuantityOrigin value={r.ORDER_WEIGHT.toFixed(0)} origin={r.WEIGHT_ORIGIN} /></td>
+                  <td className="num-r"><QuantityOrigin value={r.PACK_COUNT} origin={r.BOXES_ORIGIN} /></td>
+                  <td className="num-r"><QuantityOrigin value={r.ROW_VOLUME_M3.toFixed(3)} origin={r.VOLUME_ORIGIN} /></td>
                 </tr>
               ))}
             </Fragment>
@@ -3269,13 +3207,15 @@ function ReadinessBar({ perc, unready }: { perc: number; unready: number | null 
 const AVAIL_DOT: Record<string, string> = { green: "🟢", yellow: "🟡", red: "🔴" };
 
 function CreateTaskDialog({
-  filterDate, transportTypes, vehicles, drivers, selectedCount, loading, unresolvedCreate, onResolveCreate, onConfirm, onClose,
+  filterDate, transportTypes, vehicles, drivers, snsAddresses, selectedCount, warehouseId, loading, unresolvedCreate, onResolveCreate, onConfirm, onClose,
 }: {
   filterDate: string;
   transportTypes: TransportType[];
   vehicles: Vehicle[];
   drivers: Driver[];
+  snsAddresses: Record<string, DispatchAddress>;
   selectedCount: number;
+  warehouseId: number | null;
   loading: boolean;
   unresolvedCreate: boolean;
   onResolveCreate: () => void;
@@ -3286,6 +3226,7 @@ function CreateTaskDialog({
   const [shipDate, setShipDate] = useState(filterDate);
   const [shipTime, setShipTime] = useState("09:00");
   const [vehicle, setVehicle] = useState("");
+  const vehicleSelectedManually = useRef(false);
   const [driverId, setDriverId] = useState<number | null>(null);
   const [dock, setDock] = useState("");
   const { avail, availLoading, availError } = useVehicleAvailability(shipDate, shipTime, 0);
@@ -3327,7 +3268,7 @@ function CreateTaskDialog({
         </label>
         <label className="dispatch-dialog-field">
           <span>Машина {availLoading && <span style={{ fontSize: 10, color: "#94a3b8" }}>обновление…</span>}</span>
-          <select value={vehicle} onChange={e => setVehicle(e.target.value)}>
+          <select value={vehicle} onChange={e => { vehicleSelectedManually.current = true; setVehicle(e.target.value); }}>
             <option value="">— не выбрана —</option>
             {vehicles.map(v => {
               const a = availMap.get(v.NUM);
@@ -3354,18 +3295,7 @@ function CreateTaskDialog({
             <div className="dispatch-avail-warn">⚠ {availError}</div>
           )}
         </label>
-        <label className="dispatch-dialog-field">
-          <span>Водитель</span>
-          <select value={driverId ?? ""} onChange={e => setDriverId(e.target.value ? Number(e.target.value) : null)}>
-            <option value="">— не выбран —</option>
-            {drivers.map(d => (
-              <option key={d.ID} value={d.ID}>
-                {d.FULL_NAME ?? `#${d.ID}`}
-                {d.SOBSTVENNYY === 0 && d.DOVERENNOST_OT ? ` (${d.DOVERENNOST_OT})` : ""}
-              </option>
-            ))}
-          </select>
-        </label>
+        <DriverSelect drivers={drivers} value={driverId} onChange={setDriverId} date={shipDate} time={shipTime} availability={avail} warehouseId={warehouseId} snsAddresses={snsAddresses} onPairedVehicle={num => { if (!vehicleSelectedManually.current) setVehicle(num && vehicles.some(v => v.NUM === num) ? num : ""); }} />
         <label className="dispatch-dialog-field">
           <span>Докст.</span>
           <input type="text" value={dock} onChange={e => setDock(e.target.value)} placeholder="Д1" />
@@ -3388,13 +3318,14 @@ function CreateTaskDialog({
 // ---------------------------------------------------------------------------
 
 function ClusterQuickCreateDialog({
-  cluster, stDate, transportTypes, vehicles, drivers, loading, onConfirm, onClose,
+  cluster, stDate, transportTypes, vehicles, drivers, snsAddresses, loading, onConfirm, onClose,
 }: {
   cluster: TransportCluster;
   stDate: string;
   transportTypes: TransportType[];
   vehicles: Vehicle[];
   drivers: Driver[];
+  snsAddresses: Record<string, DispatchAddress>;
   loading: boolean;
   onConfirm: (params: { raion: string; transtype: string; shipment_time: string; vehicle: string; driver_id: number | null; dock: string }) => void;
   onClose: () => void;
@@ -3402,9 +3333,10 @@ function ClusterQuickCreateDialog({
   const [transtype, setTranstype] = useState(transportTypes[0]?.TRANSPORTTYPE || "10");
   const [shipTime, setShipTime] = useState("09:00");
   const [vehicle, setVehicle] = useState("");
+  const vehicleSelectedManually = useRef(false);
   const [driverId, setDriverId] = useState<number | null>(null);
   const [dock, setDock] = useState("");
-  const { avail, availLoading, availError } = useVehicleAvailability(stDate, shipTime, cluster.PALLET_COUNT);
+  const { avail, availLoading, availError } = useVehicleAvailability(stDate, shipTime, clusterCapacityPallets(cluster.STS));
 
   const invalid = !stDate || !/^\d{2}:\d{2}$/.test(shipTime);
 
@@ -3416,7 +3348,7 @@ function ClusterQuickCreateDialog({
       <div className="dispatch-dialog" onClick={e => e.stopPropagation()}>
         <h3>⚡ Рейс из кластера «{cluster.RAION}»</h3>
         <div className="cluster-dialog-summary">
-          {cluster.ST_COUNT} СТ · {cluster.PALLET_COUNT} пал · {cluster.WEIGHT_KG.toFixed(0)} кг · {cluster.VOLUME_M3.toFixed(2)} м³
+          {cluster.ST_COUNT} СТ · {dispatchQuantities(cluster.STS) || "Паллеты: —"} · <QuantityOrigin value={cluster.WEIGHT_KG.toFixed(0)} origin={cluster.STS.find(s => s.WEIGHT_ORIGIN?.startsWith("ESTIMATED"))?.WEIGHT_ORIGIN} /> кг · <QuantityOrigin value={cluster.VOLUME_M3.toFixed(2)} origin={cluster.STS.find(s => s.VOLUME_ORIGIN?.startsWith("ESTIMATED"))?.VOLUME_ORIGIN} /> м³
         </div>
         <div className="cluster-dialog-date">Дата: {stDate}</div>
         <label className="dispatch-dialog-field">
@@ -3436,7 +3368,7 @@ function ClusterQuickCreateDialog({
         </label>
         <label className="dispatch-dialog-field">
           <span>Машина {availLoading && <span style={{ fontSize: 10, color: "#94a3b8" }}>обновление…</span>}</span>
-          <select value={vehicle} onChange={e => setVehicle(e.target.value)}>
+          <select value={vehicle} onChange={e => { vehicleSelectedManually.current = true; setVehicle(e.target.value); }}>
             <option value="">— не выбрана —</option>
             {vehicles.map(v => {
               const a = availMap.get(v.NUM);
@@ -3459,18 +3391,7 @@ function ClusterQuickCreateDialog({
             <div className="dispatch-avail-warn">⚠ {availError}</div>
           )}
         </label>
-        <label className="dispatch-dialog-field">
-          <span>Водитель</span>
-          <select value={driverId ?? ""} onChange={e => setDriverId(e.target.value ? Number(e.target.value) : null)}>
-            <option value="">— не выбран —</option>
-            {drivers.map(d => (
-              <option key={d.ID} value={d.ID}>
-                {d.FULL_NAME ?? `#${d.ID}`}
-                {d.SOBSTVENNYY === 0 && d.DOVERENNOST_OT ? ` (${d.DOVERENNOST_OT})` : ""}
-              </option>
-            ))}
-          </select>
-        </label>
+        {clusterCapacityPallets(cluster.STS) === null && <div className="dispatch-avail-warn" role="status">Вместимость для заявок СНС не подтверждена; доступность машины не рассчитана.</div>}<DriverSelect drivers={drivers} value={driverId} onChange={setDriverId} date={stDate} time={shipTime} availability={avail} snsAddresses={snsAddresses} onPairedVehicle={num => { if (!vehicleSelectedManually.current) setVehicle(num && vehicles.some(v => v.NUM === num) ? num : ""); }} />
         <label className="dispatch-dialog-field">
           <span>Докст.</span>
           <input type="text" value={dock} onChange={e => setDock(e.target.value)} placeholder="Д1" />
@@ -3492,110 +3413,6 @@ function ClusterQuickCreateDialog({
 // OpenBillingDialog (Sprint 15)
 // ---------------------------------------------------------------------------
 
-function OpenBillingDialog({
-  task, loading, onConfirm, onClose,
-}: {
-  task: TransportTask;
-  loading: boolean;
-  onConfirm: (existingOrderId: number | null) => void;
-  onClose: () => void;
-}) {
-  const [existingOrders, setExistingOrders] = useState<BillingOrder[]>([]);
-  const [loadingOrders, setLoadingOrders] = useState(false);
-  const [selectedOrderId, setSelectedOrderId] = useState<number | null>(null);
-  const [companies, setCompanies] = useState<string[]>([]);
-
-  const company = task.TK_NAME ?? "";
-  const shipDate = fmtDate(task.SHIPMENT_DATE);
-
-  useEffect(() => {
-    apiFetch<string[]>("/api/admin/transport/billing/companies")
-      .then(setCompanies)
-      .catch(() => {});
-  }, []);
-
-  useEffect(() => {
-    if (!company) return;
-    setLoadingOrders(true);
-    apiFetch<BillingOrder[]>(
-      `/api/admin/transport/billing/orders?company=${encodeURIComponent(company)}&closed=0&payed=0`
-    )
-      .then(orders => setExistingOrders(orders.filter(o => !o.closed && !o.payed)))
-      .catch(() => {})
-      .finally(() => setLoadingOrders(false));
-  }, [company]);
-
-  return (
-    <div className="dispatch-dialog-overlay">
-      <div className="dispatch-dialog">
-        <div className="dispatch-dialog-title">Выставить счёт</div>
-        <div className="dispatch-dialog-field">
-          <span>Рейс</span>
-          <span>#{task.ID} · {task.TRANSPORT ?? "—"}</span>
-        </div>
-        <div className="dispatch-dialog-field">
-          <span>Транспортная компания</span>
-          <span className="billing-dialog-company">{company || "Неизвестная ТК"}</span>
-          {companies.length > 0 && (
-            <datalist id="billing-companies-list">
-              {companies.map(c => <option key={c} value={c} />)}
-            </datalist>
-          )}
-        </div>
-        <div className="dispatch-dialog-field">
-          <span>Дата</span>
-          <span>{shipDate}</span>
-        </div>
-        <div className="dispatch-dialog-field">
-          <span>Цена рейса</span>
-          <span>{task.PRICE != null ? task.PRICE.toLocaleString("ru-RU") + " ₽" : "—"}</span>
-        </div>
-
-        {loadingOrders && (
-          <p className="billing-dialog-hint">Загружаю существующие счета…</p>
-        )}
-        {!loadingOrders && existingOrders.length > 0 && (
-          <div className="billing-link-section">
-            <div className="billing-link-label">Привязать к счёту:</div>
-            <label className="billing-link-radio">
-              <input type="radio" name="order_choice" value="new"
-                checked={selectedOrderId === null}
-                onChange={() => setSelectedOrderId(null)} />
-              Создать новый счёт
-            </label>
-            {existingOrders.map(o => (
-              <label key={o.order_id} className="billing-link-radio">
-                <input type="radio" name="order_choice" value={o.order_id}
-                  checked={selectedOrderId === o.order_id}
-                  onChange={() => setSelectedOrderId(o.order_id)} />
-                {o.num ?? `#${o.order_id}`}
-                {o.date_from ? ` (${o.date_from}${o.date_to && o.date_to !== o.date_from ? ` – ${o.date_to}` : ""})` : ""}
-              </label>
-            ))}
-          </div>
-        )}
-
-        {!loadingOrders && existingOrders.length === 0 && (
-          <p className="billing-dialog-hint">
-            Будет создан новый биллинг-заказ и рейс привязан к нему.
-            После выставления счёта рейс нельзя расформировать.
-          </p>
-        )}
-
-        <div className="dispatch-dialog-actions">
-          <button className="dispatch-new-btn"
-            onClick={() => onConfirm(selectedOrderId)} disabled={loading}>
-            {loading ? "…" : selectedOrderId ? "Добавить к счёту" : "Создать счёт"}
-          </button>
-          <button className="dispatch-cancel-edit-btn" onClick={onClose} disabled={loading}>
-            Отмена
-          </button>
-        </div>
-      </div>
-    </div>
-  );
-}
-
 // ---------------------------------------------------------------------------
 // BillingOrderCard (Sprint 16)
 // ---------------------------------------------------------------------------
@@ -3607,12 +3424,13 @@ function billingStatusLabel(order: BillingOrder): { text: string; cls: string } 
 }
 
 function BillingOrderCard({
-  order, loading, onClose, onPay, onDetach,
+  order, loading, onClose, onPay, onReconcile, onDetach,
 }: {
   order: BillingOrder;
   loading: boolean;
   onClose: () => void;
   onPay: () => void;
+  onReconcile: () => void;
   onDetach?: () => void;
 }) {
   const { text, cls } = billingStatusLabel(order);
@@ -3623,8 +3441,8 @@ function BillingOrderCard({
         <span className={`billing-order-status ${cls}`}>{text}</span>
         <span className="billing-order-company">{order.company ?? "—"}</span>
         <span className="billing-order-period">{order.date_from} – {order.date_to}</span>
-        {order.total_price != null && order.total_price > 0 && (
-          <span className="billing-order-price">{order.total_price.toLocaleString("ru-RU")} ₽</span>
+        {(order.total_exact != null || (order.total_price != null && order.total_price > 0)) && (
+          <span className="billing-order-price">{order.total_exact ?? order.total_price?.toLocaleString("ru-RU")} ₽</span>
         )}
         {order.num_plat && (
           <span className="billing-order-numplat">№ платёж.: {order.num_plat}</span>
@@ -3641,6 +3459,7 @@ function BillingOrderCard({
             Отметить оплаченным
           </button>
         )}
+        {order.closed && !order.payed && <button onClick={onReconcile} disabled={loading}>Сверить старый счёт</button>}
         {order.payed && (
           <span className="billing-done-label">Счёт закрыт и оплачен</span>
         )}
@@ -3834,21 +3653,21 @@ function BillingRegistryTab({
 
 function exportSelectedStsCsv(sts: AvailableSt[], date: string) {
   const BOM = "﻿";
-  const header = "СТ №;Адрес;Регион;Район;Паллет;Вес кг;Объём м³;% сборки;Тип ТС;Рейс";
+  const header = "СТ №;Адрес;Регион;Район;Короба / паллеты;Вес кг;Объём м³;% сборки;Тип ТС;Рейс";
   const rows = sts.map(s => [
     s.ST_NUMBER,
     s.ADDR ?? "",
     s.REGION ?? "",
     s.RAION ?? "",
-    s.PALLETS_COUNT,
+    dispatchQuantities([s]),
     s.WEIGHT_KG,
     (s.VOLUME_M3 ?? 0).toFixed(2),
-    s.VERIFY_PERC != null ? (s.VERIFY_PERC * 100).toFixed(0) + "%" : "",
+    s.VERIFY_PERC != null ? s.VERIFY_PERC.toFixed(0) + "%" : "",
     s.TRANSPORT_TYPE ?? "",
     s.TRANSTASK_ID ? `#${s.TRANSTASK_ID}` : "",
   ].join(";"));
-  const total = sts.reduce((acc, s) => ({ p: acc.p + s.PALLETS_COUNT, m: acc.m + s.WEIGHT_KG }), { p: 0, m: 0 });
-  rows.push(["ИТОГО", "", "", "", total.p, total.m.toFixed(0), "", "", "", ""].join(";"));
+  const totalWeight = sts.reduce((sum, s) => sum + s.WEIGHT_KG, 0);
+  rows.push(["ИТОГО", "", "", "", dispatchQuantities(sts), totalWeight.toFixed(0), "", "", "", ""].join(";"));
   const csv = BOM + [header, ...rows].join("\n");
   const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
   const url = URL.createObjectURL(blob);
@@ -3862,21 +3681,21 @@ function exportSelectedStsCsv(sts: AvailableSt[], date: string) {
 // Sprint 77 — Export trip detail STs to CSV
 function exportTaskStsCsv(sts: TaskSt[], taskId: number) {
   const BOM = "﻿";
-  const header = "#;СТ №;Адрес;Регион;Паллет;Вес кг;Объём м³;% сборки;Зона;Тип погр.";
+  const header = "#;СТ №;Адрес;Район;Короба / паллеты;Вес кг;Объём м³;% сборки;Зона;Тип погр.";
   const rows = sts.map(s => [
     s.ORD ?? "",
     s.ST_NUMBER,
     `${s.REGION ?? ""}${s.ADDR ? " " + s.ADDR : ""}`.trim(),
     s.RAION ?? "",
-    s.PALLETS_COUNT,
+    dispatchQuantities([s]),
     s.WEIGHT_KG.toFixed(0),
     s.VOLUME_M3 != null ? s.VOLUME_M3.toFixed(2) : "",
     s.VERIFY_PERC != null ? s.VERIFY_PERC + "%" : "",
     s.ZONE ?? "",
     s.LOAD_TYPE ?? "",
   ].join(";"));
-  const total = sts.reduce((a, s) => ({ p: a.p + s.PALLETS_COUNT, m: a.m + s.WEIGHT_KG }), { p: 0, m: 0 });
-  rows.push(["ИТОГО", "", "", "", total.p, total.m.toFixed(0), "", "", "", ""].join(";"));
+  const totalWeight = sts.reduce((sum, s) => sum + s.WEIGHT_KG, 0);
+  rows.push(["ИТОГО", "", "", "", dispatchQuantities(sts), totalWeight.toFixed(0), "", "", "", ""].join(";"));
   const csv = BOM + [header, ...rows].join("\n");
   const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
   const url = URL.createObjectURL(blob);
@@ -3898,7 +3717,7 @@ function exportRoutesCsv(tasks: TransportTask[], date: string) {
     t.TRANSPORT ?? "",
     t.VODITEL_NAME ?? "",
     t.TK_NAME ?? "",
-    t.PALLET_COUNT,
+    taskPalletCount(t) ?? "",
     t.TEMP_WEIGHT != null ? t.TEMP_WEIGHT.toFixed(0) : "",
     t.VOLUME_M3 != null ? t.VOLUME_M3.toFixed(2) : "",
     t.REGIONS ?? t.TEMP_REGION ?? "",
@@ -3921,128 +3740,6 @@ function exportRoutesCsv(tasks: TransportTask[], date: string) {
 // ---------------------------------------------------------------------------
 // BillingOrderDetailPanel (Sprint 23)
 // ---------------------------------------------------------------------------
-
-function exportOrderTasksCsv(order: BillingOrder, tasks: BillingOrderTask[]) {
-  const BOM = "﻿";
-  const header = "Рейс;Авто;Дата;Статус;Сумма ₽";
-  const rows = tasks.map(t =>
-    [t.tt_id, t.transport ?? "", t.shipment_date ?? "", t.status ?? "", t.price].join(";")
-  );
-  const total = tasks.reduce((s, t) => s + t.price, 0);
-  rows.push(["", "", "", "ИТОГО", total].join(";"));
-  const csv = BOM + [header, ...rows].join("\n");
-  const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
-  const url = URL.createObjectURL(blob);
-  const a = document.createElement("a");
-  a.href = url;
-  a.download = `order-${order.num ?? order.order_id}-tasks.csv`;
-  a.click();
-  URL.revokeObjectURL(url);
-}
-
-function BillingOrderDetailPanel({
-  order, tasks, loading, onClose, onDetachTask,
-}: {
-  order: BillingOrder;
-  tasks: BillingOrderTask[];
-  loading: boolean;
-  onClose: () => void;
-  onDetachTask?: (tt_id: number) => Promise<void>;
-}) {
-  const [detachingId, setDetachingId] = useState<number | null>(null);
-  const [xlsxLoading, setXlsxLoading] = useState(false);
-  const { text, cls } = billingStatusLabel(order);
-  const total = tasks.reduce((s, t) => s + t.price, 0);
-  const canDetach = !order.closed && !order.payed && !!onDetachTask;
-
-  async function handleDetach(tt_id: number) {
-    if (!onDetachTask) return;
-    if (!confirm(`Снять рейс #${tt_id} со счёта ${order.num ?? `#${order.order_id}`}?`)) return;
-    setDetachingId(tt_id);
-    try { await onDetachTask(tt_id); } finally { setDetachingId(null); }
-  }
-
-  async function handleDownloadXlsx() {
-    setXlsxLoading(true);
-    try {
-      const num = (order.num ?? `order_${order.order_id}`).replace(/[/\\]/g, "-");
-      await downloadBlob(
-        `/api/admin/transport/billing/orders/${order.order_id}/export.xlsx`,
-        `billing_${num}.xlsx`,
-      );
-    } catch (e) { alert(String(e)); } finally { setXlsxLoading(false); }
-  }
-
-  return (
-    <div className="billing-detail-container">
-      <div className="billing-detail-header">
-        <span className="billing-detail-num">{order.num ?? `#${order.order_id}`}</span>
-        <span className={`billing-order-status ${cls}`}>{text}</span>
-        <button className="billing-detail-close-btn" onClick={onClose} title="Закрыть">✕</button>
-      </div>
-      <div className="billing-detail-meta">
-        <span>{order.company ?? "—"}</span>
-        <span>{order.date_from} – {order.date_to}</span>
-        {order.num_plat && <span>№ плат.: {order.num_plat}</span>}
-      </div>
-      <BillingWarehouseCosts invoiceId={order.order_id} />
-      {loading ? (
-        <div className="billing-detail-loading">Загрузка…</div>
-      ) : tasks.length === 0 ? (
-        <div className="billing-detail-empty">Рейсов нет</div>
-      ) : (
-        <>
-          <table className="billing-detail-table">
-            <thead>
-              <tr>
-                <th>ID</th>
-                <th>Авто</th>
-                <th>Дата</th>
-                <th className="billing-price-cell">Сумма ₽</th>
-                {canDetach && <th />}
-              </tr>
-            </thead>
-            <tbody>
-              {tasks.map(t => (
-                <tr key={t.tt_id}>
-                  <td className="billing-detail-id">#{t.tt_id}</td>
-                  <td>{t.transport ?? "—"}</td>
-                  <td>{t.shipment_date ?? "—"}</td>
-                  <td className="billing-price-cell">
-                    {t.price > 0 ? t.price.toLocaleString("ru-RU") + " ₽" : "—"}
-                  </td>
-                  {canDetach && (
-                    <td>
-                      <button className="billing-detach-task-btn"
-                        onClick={() => handleDetach(t.tt_id)}
-                        disabled={detachingId === t.tt_id}
-                        title="Снять рейс со счёта">
-                        {detachingId === t.tt_id ? "…" : "✕"}
-                      </button>
-                    </td>
-                  )}
-                </tr>
-              ))}
-            </tbody>
-          </table>
-          <div className="billing-detail-total">
-            Итого: <b>{total.toLocaleString("ru-RU")} ₽</b>
-          </div>
-          <div className="billing-detail-export-row">
-            <button className="billing-xlsx-btn billing-detail-export-btn"
-              onClick={handleDownloadXlsx} disabled={xlsxLoading}>
-              {xlsxLoading ? "…" : "⬇ Excel"}
-            </button>
-            <button className="billing-csv-btn billing-detail-export-btn"
-              onClick={() => exportOrderTasksCsv(order, tasks)}>
-              ⬇ CSV
-            </button>
-          </div>
-        </>
-      )}
-    </div>
-  );
-}
 
 // ---------------------------------------------------------------------------
 // Sprint 5 components

@@ -10,7 +10,8 @@ import {
 import { EditControl } from "react-leaflet-draw";
 import type { LatLngExpression } from "leaflet";
 import { PlannerAnalyticsTab } from "./PlannerAnalyticsTab";
-import { applyPlan, readApplyPending, resolveApplyPending, startSolveAsync, cancelSolve, getJobResult, streamJob } from "../features/transport";
+import { applyPlan, readApplyPending, resolveApplyPending, startSolveAsync, cancelSolve, waitJobResult, streamJob } from "../features/transport";
+import { capacityMessage, VolumeSource, groupPlannerMapOrders, plannerPolygonContains, PlannerApplyStatus, PlannerDepot, PlannerWarehouseSearch, PlannerVariants, ProposalApply, QuantityOrigin, DateOrigin, SnsOrderTime, readProposalPending, SnsMapNotice, SnsEvidenceNotes, SnsVrpDemo, usePlannerMapData, usePlannerOrders, usePlannerFirstPoint, FirstPointNotice } from "../features/transport";
 
 // ---------------------------------------------------------------------------
 // Types
@@ -24,7 +25,7 @@ type PlannerOrder = {
   LAT: number | null;
   LON: number | null;
   PALLETS_COUNT: number;
-  WEIGHT_KG: number;
+  WEIGHT_KG: number | null; WEIGHT_ORIGIN?: string | null; VOLUME_ORIGIN?: string | null; BOXES_ORIGIN?: string | null;
   VOLUME_M3: number | null;
   WARE_ID: number;
   TRANSPORT_TYPE: string | null;
@@ -32,7 +33,7 @@ type PlannerOrder = {
   MAX_VEHICLE_TONS: number;
   TW_STRICT: number;
   VERIFY_PERC: number | null;
-  STDATE: string | null;
+  STDATE: string | null; DATE_ORIGIN?: string | null; ORDER_EXPECTED_TIME?: string | null; ORDER_EXPECTED_TIME_DATE?: string | null; ORDER_EXPECTED_TIME_SOURCE?: string | null; TIME_WINDOW_ORIGIN?: string | null; TIME_WINDOW_SOURCE_FROM?: string | null; TIME_WINDOW_SOURCE_TO?: string | null;
 };
 
 type RoutingStatus = {
@@ -48,7 +49,9 @@ type TransportType = {
   NAME: string | null;
 };
 
-import { PlannerSchedule, PlannerStopTime, transferPlannerStop, type VrpRouteItem } from "./PlannerSchedule";
+import { PlannerSchedule, PlannerStopTime, reorderPlannerStop, transferPlannerStop, type VrpRouteItem } from "./PlannerSchedule";
+import { PlannerMethodSelect } from "./PlannerMethodSelect";
+import { UnassignedMultidayPreview, PlannerStats } from "../features/transport";
 
 type ExplainStep = {
   code: string;
@@ -79,6 +82,7 @@ type VrpExplain = {
     active_provider?: string;
     used_provider?: string;
     fallback_used?: boolean;
+    road_required?: boolean;
     matrix_pairs?: number;
     matrix_age_min?: number | null;
   };
@@ -237,7 +241,7 @@ function buildFallbackExplain(
     },
     constraints: {
       capacity_pallets: true,
-      capacity_weight: true,
+      capacity_weight: false,
       time_windows: true,
       vehicle_type: true,
       hydro_board: true,
@@ -367,7 +371,7 @@ function TransportPlannerExplainDrawer({
         <div className="planner-explain-alert error">
           <b>Расчет остановлен</b>
           <span>{solveError}</span>
-          <small>Проверьте параметры расчёта и повторите. Если ошибка повторяется — обратитесь к администратору.</small>
+          <small>Проверьте причину и параметры расчёта.</small>
         </div>
       )}
 
@@ -443,10 +447,10 @@ function TransportPlannerExplainDrawer({
                 <span>{route.vehicle_type || "тип не задан"} · {route.stops.length} адресов</span>
               </div>
               <div className="planner-car-load">
-                <span>{route.total_pallets}/{route.max_pallets} пал</span>
-                <i><em style={{ width: `${Math.min(100, route.utilization_pct)}%` }} /></i>
+                <span>{route.stops.some(s => !s.st_number.startsWith("SNSD-")) ? `${route.total_pallets}/${route.max_pallets} пал · ` : ""}{route.total_kg} кг · {route.total_volume_m3 == null ? "объём не подтверждён" : `${route.total_volume_m3.toFixed(2)} / ${route.max_volume_m3 ?? "—"} м³`}<VolumeSource source={route.volume_source} value={route.max_volume_m3} /></span>
+                <i><em style={{ width: !route.capacity_status || route.capacity_status === "unknown" ? "0%" : `${Math.min(100, route.utilization_pct)}%` }} /></i>
                 <strong className={route.utilization_pct > 100 ? "error" : route.utilization_pct < 60 ? "warn" : ""}>
-                  {route.utilization_pct.toFixed(0)}%
+                  {!route.capacity_status || route.capacity_status === "unknown" ? "Не подтверждено" : `${route.capacity_status === "training" ? "Учебная оценка: " : ""}${route.utilization_pct.toFixed(0)}%`}
                 </strong>
               </div>
             </div>
@@ -483,24 +487,22 @@ function TransportPlannerExplainDrawer({
 // ---------------------------------------------------------------------------
 
 export function TransportPlannerPage({ onBack }: { onBack: () => void }) {
-  const [orders, setOrders] = useState<PlannerOrder[]>([]);
   const [status, setStatus] = useState<RoutingStatus | null>(null);
   const [transportTypes, setTransportTypes] = useState<TransportType[]>([]);
-  const [loading, setLoading] = useState(false);
-  const [error, setError] = useState<string | null>(null);
-
   // Filters
-  const [filterDate, setFilterDate] = useState(todayIso());
+  const [filterDate, setFilterDate] = useState(() => { const value = new URLSearchParams(window.location.search).get("date") || ""; return /^\d{4}-\d{2}-\d{2}$/.test(value) && !Number.isNaN(Date.parse(`${value}T00:00:00`)) ? value : todayIso(); });
   const [trTypeFilter, setTrTypeFilter] = useState("");
   const [solverMode, setSolverMode] = useState<"auto" | "cluster" | "savings" | "attention_model">("auto");
-
+  const [roadSource, setRoadSource] = useState<"auto" | "osrm" | "valhalla">("auto");
   // Map layers
   const [showClusters, setShowClusters] = useState(false);
-
   // Selected marker & polygon selection
   const [selectedSt, setSelectedSt] = useState<PlannerOrder | null>(null);
   const [polygonSelection, setPolygonSelection] = useState<Set<string>>(new Set());
-
+  const [plannerWarehouse, setPlannerWarehouse] = useState<number | null>(null); const [warehouseChosen, setWarehouseChosen] = useState(false);
+  const [depotReady, setDepotReady] = useState(false);
+  const onOrdersLoaded = useCallback(() => setPolygonSelection(new Set()), []);
+  const { orders, loading, error, setError, loadOrders } = usePlannerOrders<PlannerOrder>(filterDate, trTypeFilter, plannerWarehouse, onOrdersLoaded, warehouseChosen);
   // VRP plan state
   const [plan, setPlan] = useState<VrpPlan | null>(null);
   const [planShipmentDate, setPlanShipmentDate] = useState<string | null>(null);
@@ -511,20 +513,16 @@ export function TransportPlannerPage({ onBack }: { onBack: () => void }) {
   const [explainOpen, setExplainOpen] = useState(false);
   const [matrixMessage, setMatrixMessage] = useState<string | null>(null);
   const [toastMessage, setToastMessage] = useState<string | null>(null);
-
   // Apply plan state
   const [applying, setApplying] = useState(false);
   const [applyDone, setApplyDone] = useState<{ tasks_created: number } | null>(null);
   const [applyPending, setApplyPending] = useState<{ plan_id: number; shipment_date: string } | null>(null);
   useEffect(() => { setApplyPending(readApplyPending()); }, []);
-
   // Templates
   const [templates, setTemplates] = useState<PlanTemplate[]>([]);
   const [loadingTemplates, setLoadingTemplates] = useState(false);
-
   // Tab: 'map' | 'analytics'
   const [activeTab, setActiveTab] = useState<"map" | "analytics">("map");
-
   // Sprint 111 — GPS live positions
   const [vehiclePositions, setVehiclePositions] = useState<{vehicle_id:number;num_plat:string;lat:number;lon:number;speed_kmh:number;last_seen:string}[]>([]);
   useEffect(() => {
@@ -535,41 +533,20 @@ export function TransportPlannerPage({ onBack }: { onBack: () => void }) {
     const timer = setInterval(loadPositions, 30000);
     return () => clearInterval(timer);
   }, []); // eslint-disable-line
-
   // Drag-and-drop editing of plan routes (Sprint 24)
   const [localRoutes, setLocalRoutes] = useState<VrpRouteItem[] | null>(null);
   const [expandedRouteIdx, setExpandedRouteIdx] = useState<number | null>(null);
   const dragSrc = useRef<{ routeIdx: number; stopIdx: number } | null>(null);
-
-  const visibleOrders = orders.filter(o => o.LAT && o.LON);
-  const noCoords = orders.filter(o => !o.LAT || !o.LON);
-  const totalPallets = visibleOrders.reduce((s, o) => s + o.PALLETS_COUNT, 0);
-  const totalWeight = visibleOrders.reduce((s, o) => s + o.WEIGHT_KG, 0);
+  const { hasSns, hiddenSns, visibleOrders, noCoords, placeFor, sourceFor, evidenceFor, inferredCount, matrixBlocked, proofReady } = usePlannerMapData(orders, plannerWarehouse, warehouseChosen, filterDate);
+  const plannerWarehouses = [...new Set(visibleOrders.map(o => o.WARE_ID).filter(id => id > 0))].sort((a, b) => a - b);
+  const firstPoint = usePlannerFirstPoint(visibleOrders, plannerWarehouse, warehouseChosen && proofReady && !loading, setPolygonSelection); const scopedOrders = visibleOrders.filter(o => o.WARE_ID === plannerWarehouse && (polygonSelection.size ? polygonSelection.has(o.ST_NUMBER) : !firstPoint.handoff));
   const clusters = buildClusters(visibleOrders);
-
-  const loadOrders = useCallback(async () => {
-    setLoading(true); setError(null);
-    try {
-      const params = new URLSearchParams({ date: filterDate });
-      if (trTypeFilter) params.set("transport_type", trTypeFilter);
-      const data = await apiFetch<PlannerOrder[]>(`/api/admin/transport/planner/orders?${params}`);
-      setOrders(data);
-      setPolygonSelection(new Set());
-    } catch (e) {
-      setError(String(e));
-      setOrders([]);
-    } finally { setLoading(false); }
-  }, [filterDate, trTypeFilter]);
-
-  useEffect(() => { loadOrders(); }, [loadOrders]);
-
   useEffect(() => {
     apiFetch<RoutingStatus>("/api/admin/transport/routing/status")
       .then(setStatus).catch(() => setStatus(null));
     apiFetch<TransportType[]>("/api/admin/transport/types")
       .then(setTransportTypes).catch(() => setTransportTypes([]));
   }, []);
-
   useEffect(() => {
     if (!toastMessage) return;
     const timer = setTimeout(() => setToastMessage(null), 5000);
@@ -594,17 +571,11 @@ export function TransportPlannerPage({ onBack }: { onBack: () => void }) {
 
   const handlePolygonCreated = useCallback((e: any) => {
     const layer = e.layer;
-    const leaflet = (window as any).L;
-    if (!leaflet || !layer) return;
+    const rings = layer?.getLatLngs?.();
+    if (!Array.isArray(rings) || !rings.every(Array.isArray)) return;
     const selected = new Set<string>();
     for (const o of visibleOrders) {
-      const pt = leaflet.latLng(o.LAT!, o.LON!);
-      if (layer.getBounds && layer.getBounds().contains(pt)) {
-        // More precise: check if point is inside polygon
-        if (layer.getLatLngs) {
-          selected.add(o.ST_NUMBER);
-        }
-      }
+      if (o.LAT != null && o.LON != null && plannerPolygonContains({lat: o.LAT, lng: o.LON}, rings)) selected.add(o.ST_NUMBER);
     }
     setPolygonSelection(selected);
   }, [visibleOrders]);
@@ -652,10 +623,10 @@ export function TransportPlannerPage({ onBack }: { onBack: () => void }) {
     if (solveTimerRef.current) clearInterval(solveTimerRef.current);
     solveTimerRef.current = setInterval(() => setSolveElapsed(s => s + 1), 1000);
     const request = {
-      plan_date: filterDate,
+      plan_date: filterDate, ...(plannerWarehouse ? { ware_ids: [plannerWarehouse] } : {}), ...(hasSns ? { st_numbers: scopedOrders.map(o => o.ST_NUMBER).sort() } : polygonSelection.size ? { st_numbers: Array.from(polygonSelection).sort() } : {}),
       transport_type: trTypeFilter || null,
       time_limit_s: 60,
-      source: "auto",
+      source: roadSource,
       solver: solverMode,
     };
     const controller = new AbortController();
@@ -676,7 +647,7 @@ export function TransportPlannerPage({ onBack }: { onBack: () => void }) {
         return;
       }
       if (outcome.kind === "error") throw new Error(errorDetail);
-      const jobRes = await getJobResult<VrpPlan>(job.job_id);
+      const jobRes = await waitJobResult<VrpPlan>(job.job_id, controller.signal);
       if (jobRes.error) throw new Error(jobRes.error);
       if (!jobRes.result || !Array.isArray(jobRes.result.routes)) {
         throw new Error("Сервер не вернул маршруты расчёта по задаче. Повторите расчёт.");
@@ -689,7 +660,7 @@ export function TransportPlannerPage({ onBack }: { onBack: () => void }) {
     } catch (e) {
       if (gen !== solveGenRef.current) return;
       if (e instanceof DOMException && e.name === "AbortError") return; // отмена пользователем
-      setSolveError(String(e));
+      setSolveError(capacityMessage(e));
       setExplainOpen(true);
     } finally {
       if (gen === solveGenRef.current) {
@@ -699,7 +670,7 @@ export function TransportPlannerPage({ onBack }: { onBack: () => void }) {
         if (solveTimerRef.current) clearInterval(solveTimerRef.current);
       }
     }
-  }, [filterDate, trTypeFilter, solverMode]);
+  }, [filterDate, trTypeFilter, solverMode, roadSource, polygonSelection, hasSns, plannerWarehouse, scopedOrders]);
 
   // Снять таймер решения и прервать поток при размонтировании страницы.
   useEffect(() => () => {
@@ -709,19 +680,20 @@ export function TransportPlannerPage({ onBack }: { onBack: () => void }) {
 
   const handleApplyPlan = useCallback(async () => {
     if (!plan?.plan_id || plan.routes.length === 0 || applying) return;
+    if (localRoutes && JSON.stringify(localRoutes.map(r => r.stops.map(s => s.st_number))) !== JSON.stringify(plan.routes.map(r => r.stops.map(s => s.st_number)))) { setSolveError("Изменённый состав не сохранён на сервере. Верните исходный вариант или скорректируйте рейс после создания."); return; }
     const shipmentDate = planShipmentDate ?? filterDate;
-    if (!window.confirm(`Создать ${plan.routes.length} рейсов на ${shipmentDate}? Это действие нельзя отменить.`)) return;
+    if (!window.confirm(`${(plan.explain?.warnings?.some(w => w.code === "SNS_GLOBAL_MEDIAN_BOXES") || visibleOrders.some(o => o.BOXES_ORIGIN === "ESTIMATED_GLOBAL_MEDIAN" && plan.routes.some(r => r.stops.some(s => s.st_number === o.ST_NUMBER)))) ? "Короба, вес и объём части заявок — оценка по общей выборке, не подтверждено. Проверьте грузоподъёмность и габариты.\n\n" : plan.explain?.warnings?.some(w => w.code === "SNS_ESTIMATED_WEIGHT") ? "Вес части заявок расчётный. Проверьте грузоподъёмность и габариты.\n\n" : ""}Создать ${plan.routes.length} рейсов на ${shipmentDate}? Это действие нельзя отменить.`)) return;
     setApplying(true);
     try {
       const result = await applyPlan<{ tasks_created: number }>(plan.plan_id, shipmentDate);
       setApplyDone(result);
     } catch (e) {
-      setSolveError(String(e));
+      setSolveError(capacityMessage(e));
     } finally {
       setApplying(false);
       setApplyPending(readApplyPending());
     }
-  }, [plan, planShipmentDate, filterDate, applying]);
+  }, [plan, planShipmentDate, filterDate, applying, localRoutes, visibleOrders]);
 
   const handleRebuildMatrix = useCallback(async () => {
     try {
@@ -759,7 +731,7 @@ export function TransportPlannerPage({ onBack }: { onBack: () => void }) {
       const result = await applyPlan<{ tasks_created: number }>(tmpl.plan_id, filterDate);
       setApplyDone(result);
     } catch (e) {
-      setSolveError(String(e));
+      setSolveError(capacityMessage(e));
     } finally {
       setApplying(false);
       setApplyPending(readApplyPending());
@@ -787,6 +759,8 @@ export function TransportPlannerPage({ onBack }: { onBack: () => void }) {
   }
 
   const displayRoutes = localRoutes ?? plan?.routes ?? [];
+  const snsPlan = !!plan && plan.routes.some(r => r.stops.some(s => s.st_number.startsWith("SNSD-"))); const snsPlanBlocked = snsPlan && !(plan.explain?.routing?.road_required && ["osrm", "valhalla"].includes(plan.explain.routing.used_provider || "") && !plan.explain.routing.fallback_used);
+  const pendingEndpoint = readProposalPending()?.endpoint ?? "planner/apply-edited";
   const routesModified = localRoutes !== null && plan !== null &&
     JSON.stringify(localRoutes.map(r => r.stops.map(s => s.st_number))) !==
     JSON.stringify(plan.routes.map(r => r.stops.map(s => s.st_number)));
@@ -845,6 +819,8 @@ export function TransportPlannerPage({ onBack }: { onBack: () => void }) {
           <span className="planner-nogeo-warn">⚠ {status.ungeocoded_count} адресов без координат</span>
         )}
       </header>
+      {hasSns && <SnsMapNotice hidden={hiddenSns} inferred={inferredCount} proofReady={proofReady} />}
+      {!hasSns && matrixBlocked && <div role="status" className="planner-nogeo-warn">Глобальное обновление матрицы отключено: проверьте географию СНС и исходные точки.</div>}
 
       {activeTab === "analytics" && (
         <div className="planner-analytics-wrap">
@@ -856,12 +832,12 @@ export function TransportPlannerPage({ onBack }: { onBack: () => void }) {
         {/* ---- Left filter panel ---- */}
         <aside className="planner-left-panel">
           <div className="dispatch-fp-label">Дата СТ</div>
-          <input className="dispatch-fp-input" type="date" value={filterDate}
-            onChange={e => setFilterDate(e.target.value)} />
+          <input className="dispatch-fp-input" type="date" value={filterDate} disabled={solving || applying}
+            onChange={e => { setFilterDate(e.target.value); setPlan(null); setPlanShipmentDate(null); setLocalRoutes(null); setApplyDone(null); }} />
 
           <div className="dispatch-fp-label">Тип ТС</div>
-          <select className="dispatch-fp-select" value={trTypeFilter}
-            onChange={e => setTrTypeFilter(e.target.value)}>
+          <select className="dispatch-fp-select" value={trTypeFilter} disabled={solving || applying}
+            onChange={e => { setTrTypeFilter(e.target.value); setPlan(null); setPlanShipmentDate(null); setLocalRoutes(null); setApplyDone(null); }}>
             <option value="">Все</option>
             {transportTypes.map(t => (
               <option key={t.TRANSPORTTYPE} value={t.TRANSPORTTYPE}>
@@ -870,15 +846,11 @@ export function TransportPlannerPage({ onBack }: { onBack: () => void }) {
             ))}
           </select>
 
-          <div className="dispatch-fp-label">Решатель</div>
-          <select className="dispatch-fp-select" value={solverMode}
-            onChange={e => setSolverMode(e.target.value as any)}>
-            <option value="auto">auto (OR-Tools / CW)</option>
-            <option value="cluster">cluster (DBSCAN)</option>
-            <option value="savings">savings (Clarke-Wright)</option>
-            <option value="attention_model">🤖 AI (Attention Model)</option>
-          </select>
-
+          <PlannerMethodSelect solver={solverMode} source={roadSource} onSolver={setSolverMode} onSource={setRoadSource} />
+          <PlannerWarehouseSearch selected={plannerWarehouse} chosen={warehouseChosen} suggested={firstPoint.handoff?.warehouse} disabled={solving || applying} onSelect={id => { setWarehouseChosen(true); setPlannerWarehouse(id); setPlan(null); setPlanShipmentDate(null); setLocalRoutes(null); setApplyDone(null); setPolygonSelection(new Set()); }} />
+          <UnassignedMultidayPreview warehouse={plannerWarehouse} day={filterDate} orders={scopedOrders} />
+          {(hasSns || !!error || !!plannerWarehouse) && <PlannerDepot warehouses={plannerWarehouses} warehouse={plannerWarehouse} disabled={solving || applying} onWarehouse={id => { setPlannerWarehouse(id); setPlan(null); setPlanShipmentDate(null); setLocalRoutes(null); setApplyDone(null); setPolygonSelection(new Set()); }} onReady={setDepotReady} />}{firstPoint.handoff && <FirstPointNotice number={firstPoint.handoff.number} count={firstPoint.handoff.numbers.length} valid={firstPoint.handoff.valid} found={firstPoint.found} clear={firstPoint.clear} />}
+          {hasSns && <div role="status" className="planner-hint">В расчёт войдут {scopedOrders.length} видимых заявок выбранного склада{polygonSelection.size ? " внутри выделения" : ""}. Скрытые точки не включаются; оценочные точки отображены на карте.</div>}
           <div className="planner-layer-toggle">
             <label>
               <input type="checkbox" checked={showClusters} onChange={e => setShowClusters(e.target.checked)} />
@@ -890,32 +862,21 @@ export function TransportPlannerPage({ onBack }: { onBack: () => void }) {
 
           <div className="dispatch-fp-sep" />
 
-          <div className="planner-stat-block">
-            <div className="planner-stat-row"><span>Всего СТ</span><b>{orders.length}</b></div>
-            <div className="planner-stat-row"><span>На карте</span><b>{visibleOrders.length}</b></div>
-            <div className="planner-stat-row"><span>Паллет</span><b>{totalPallets}</b></div>
-            <div className="planner-stat-row"><span>Вес, кг</span><b>{totalWeight.toFixed(0)}</b></div>
-            {noCoords.length > 0 && (
-              <div className="planner-stat-row planner-stat-warn">
-                <span>Без координат</span><b>{noCoords.length}</b>
-              </div>
-            )}
-            {polygonSelection.size > 0 && (
-              <div className="planner-stat-row">
-                <span>Выделено</span><b>{polygonSelection.size}</b>
-              </div>
-            )}
-          </div>
+          <PlannerStats ordersCount={orders.length} orders={visibleOrders} hasSns={hasSns} missingCoordinates={noCoords.length} selected={polygonSelection.size} />
+
+          {polygonSelection.size > 0 && <div role="status" className="planner-hint">Автоплан рассчитает только выделенные заявки. За один раз — не более 500.</div>}
 
           <div className="dispatch-fp-sep" />
 
           <button
             className="planner-solve-btn"
             onClick={handleSolve}
-            disabled={solving || visibleOrders.length === 0}
+            disabled={loading || solving || visibleOrders.length === 0 || (!!firstPoint.handoff && (!firstPoint.found || firstPoint.handoff.numbers.some(number => !polygonSelection.has(number)))) || (hasSns && (!plannerWarehouse || !depotReady || scopedOrders.length === 0 || scopedOrders.length > 500 || solverMode !== "auto"))}
+            title={hasSns ? "Выберите склад, проверьте точку отправления и заявки; используйте решатель auto" : undefined}
           >
             {solving ? "⏳ Решаем..." : "⚡ Авто-план"}
           </button>
+          {hasSns && <SnsVrpDemo key={`${filterDate}|${trTypeFilter}`} shipmentDate={filterDate} applyBlocked={!!applyPending} onApplied={count => { setToastMessage(`Создано учебных рейсов: ${count}`); loadOrders(); }} orders={visibleOrders.filter(o => o.ST_NUMBER.startsWith("SNSD-") && evidenceFor(o)?.confidence !== "inferred" && o.LAT != null && o.LON != null).map(o => ({ id:o.ST_NUMBER, city:placeFor(o)?.city || "", address:placeFor(o)?.address || "Адрес не указан", source:sourceFor(o), lat:o.LAT!, lon:o.LON!, weight:o.WEIGHT_KG ?? NaN, weightOrigin:o.WEIGHT_ORIGIN, dateOrigin:o.DATE_ORIGIN, type:o.TRANSPORT_TYPE || "" }))} />}
           <button
             className="planner-explain-open-btn"
             onClick={() => setExplainOpen(true)}
@@ -924,27 +885,21 @@ export function TransportPlannerPage({ onBack }: { onBack: () => void }) {
             Детали расчета
           </button>
 
-          {plan && !applyDone && (
+          {plan && !applyDone && !snsPlan && ( /* SNS: only the warehouse-scoped proposal path below, with explicit departures */
             <button
               className="planner-apply-btn"
               onClick={handleApplyPlan}
-              disabled={applying || !plan.plan_id || plan.routes.length === 0}
-              title={plan.routes.length === 0 ? "Нет маршрутов для применения" : ""}
+              disabled={loading || applying || !plan.plan_id || plan.routes.length === 0 || snsPlanBlocked || routesModified || planShipmentDate !== filterDate || !!(applyPending && (applyPending.plan_id !== plan.plan_id || applyPending.shipment_date !== planShipmentDate))}
+              title={routesModified ? "Изменённый состав не сохранён: верните исходный вариант" : applyPending && applyPending.plan_id !== plan.plan_id ? "Сначала сверьте исход предыдущего применения" : plan.routes.length === 0 ? "Нет маршрутов для применения" : "Создать рейсы из сохранённого варианта"}
             >
               {applying ? "⏳ Создаём..." : `✓ Применить план (${displayRoutes.length} рейсов)`}
             </button>
           )}
 
-          {applyDone && (
-            <div className="planner-apply-done">✅ Создано рейсов: {applyDone.tasks_created}</div>
-          )}
+          <PlannerApplyStatus done={applyDone} pending={applyPending} onResolve={() => { resolveApplyPending(); setApplyPending(null); }} />
+          <ProposalApply endpoint={pendingEndpoint} estimatedCount={visibleOrders.filter(o => (o.WEIGHT_ORIGIN?.startsWith("ESTIMATED") || o.VOLUME_ORIGIN?.startsWith("ESTIMATED")) && displayRoutes.some(r => r.stops.some(s => s.st_number === o.ST_NUMBER))).length} coarseCount={visibleOrders.filter(o => o.BOXES_ORIGIN === "ESTIMATED_GLOBAL_MEDIAN" && displayRoutes.some(r => r.stops.some(s => s.st_number === o.ST_NUMBER))).length} draft={pendingEndpoint === "planner/apply-edited" && plan?.plan_id && (routesModified || snsPlan) ? {source_plan_id: plan.plan_id, shipment_date: planShipmentDate ?? filterDate, dock: null, routes: displayRoutes.map(r => ({vehicle_id:r.vehicle_id, vehicle_num:r.vehicle_num, stops:r.stops.map(s => s.st_number)}))} : null} disabled={loading || applying || !!applyDone || !!applyPending || (pendingEndpoint === "planner/apply-edited" && (snsPlanBlocked || displayRoutes.some(r => !r.stops.length)))} onApplied={setApplyDone} />
 
-          {applyPending && !applyDone && (
-            <div className="planner-apply-done planner-apply-warn">
-              ⚠ Применение плана #{applyPending.plan_id} (на {applyPending.shipment_date}) не подтверждено. Проверьте список рейсов.
-              <button className="dispatch-cancel-edit-btn" onClick={() => { resolveApplyPending(); setApplyPending(null); }}>Сверено</button>
-            </div>
-          )}
+          <PlannerVariants key={`${filterDate}|${trTypeFilter}`} plan={planShipmentDate === filterDate ? plan : null} disabled={loading || solving || applying || !!applyDone} onSelect={candidate => { if (routesModified && !window.confirm("Отменить несохранённые изменения маршрута и выбрать другой вариант?")) return; setPlan(candidate); setPlanShipmentDate(filterDate); setLocalRoutes(JSON.parse(JSON.stringify(candidate.routes))); setExpandedRouteIdx(null); }} />
 
           <div className="dispatch-fp-sep" />
 
@@ -996,8 +951,8 @@ export function TransportPlannerPage({ onBack }: { onBack: () => void }) {
           {status && (
             <div className="planner-provider-badge">
               Геокодинг: <b>{status.provider.toUpperCase()}</b>
-              <br />{status.geocoded_count} из {status.total_addresses} геокодировано
-              <button className="planner-matrix-btn" onClick={handleRebuildMatrix}>⟳ Матрица</button>
+              <br />{status.geocoded_count} из {status.total_addresses} имеют координаты в базе; источник не проверен этим счётчиком
+              <button className="planner-matrix-btn" onClick={handleRebuildMatrix} disabled={loading || matrixBlocked} title={matrixBlocked ? "Глобальная матрица затрагивает SNS; требуется проверка географии" : "Обновить матрицу"}>⟳ Матрица</button>
             </div>
           )}
         </aside>
@@ -1086,35 +1041,42 @@ export function TransportPlannerPage({ onBack }: { onBack: () => void }) {
             </FeatureGroup>
 
             {/* Order markers */}
-            {visibleOrders.map(o => {
-              const isSelected = polygonSelection.has(o.ST_NUMBER);
+            {groupPlannerMapOrders(visibleOrders).map(group => {
+              const o = group.find(item => item.ST_NUMBER === selectedSt?.ST_NUMBER) || group[0];
+              const isSelected = group.some(item => polygonSelection.has(item.ST_NUMBER));
+              const place = placeFor(o);
+              const info = evidenceFor(o);
+              const groupInferred = group.some(item => evidenceFor(item)?.confidence === "inferred");
               return (
                 <CircleMarker
-                  key={o.ST_NUMBER}
+                  key={group[0].ST_NUMBER}
                   center={[o.LAT!, o.LON!]}
-                  radius={markerRadius(o.PALLETS_COUNT)}
+                  radius={o.ST_NUMBER.startsWith("SNSD-") ? 7 : markerRadius(o.PALLETS_COUNT)}
                   pathOptions={{
-                    color: isSelected ? "#f97316" : wareColor(o.WARE_ID),
-                    fillColor: isSelected ? "#f97316" : wareColor(o.WARE_ID),
+                    color: groupInferred ? "#a21caf" : isSelected ? "#f97316" : wareColor(o.WARE_ID),
+                    fillColor: groupInferred ? "#e879f9" : isSelected ? "#f97316" : wareColor(o.WARE_ID),
                     fillOpacity: (isSelected || o === selectedSt) ? 1.0 : 0.72,
                     weight: o.TW_STRICT ? 3 : (isSelected ? 2.5 : 1.5),
-                    dashArray: o.TW_STRICT ? "4 2" : undefined,
+                    dashArray: groupInferred ? "5 3" : o.TW_STRICT ? "4 2" : undefined,
                   }}
                   eventHandlers={{ click: () => setSelectedSt(o) }}
                 >
                   <Popup>
                     <div className="planner-popup">
                       <div className="planner-popup-title">СТ {o.ST_NUMBER}</div>
-                      <div>{o.REGION ?? o.ADDR ?? "—"}</div>
-                      {o.RAION && <div className="planner-popup-muted">{o.RAION}</div>}
+                      {group.length > 1 && <details><summary>Совпадают координаты · заявок: {group.length}</summary><div style={{ maxHeight: 160, overflowY: "auto" }}>{group.map(item => <button key={item.ST_NUMBER} type="button" onClick={() => setSelectedSt(item)}>{item.ST_NUMBER}{evidenceFor(item)?.confidence === "inferred" ? " · по сопоставлению источников" : ""}</button>)}</div></details>}
+                      <div>{place ? (place.receiver || "Получатель не указан") : (o.REGION ?? o.ADDR ?? "—")}</div>
+                      {place ? <div className="planner-popup-muted">{[place.city, place.district, place.address].filter(Boolean).join(" · ") || "Справочный адрес не указан"}</div> : o.RAION && <div className="planner-popup-muted">{o.RAION}</div>}
+                      {place && <div className="planner-popup-muted"><a href={sourceFor(o)} target="_blank" rel="noreferrer">Источник координат</a>; въезд не проверен</div>}
+                      {info && <SnsEvidenceNotes info={info} />}
                       <div className="planner-popup-sep" />
-                      <div><b>{o.PALLETS_COUNT}</b> пал · <b>{o.WEIGHT_KG.toFixed(0)}</b> кг</div>
+                      <div>{!o.ST_NUMBER.startsWith("SNSD-") && <><b>{o.PALLETS_COUNT}</b> пал · </>}<b><QuantityOrigin value={o.WEIGHT_KG == null ? "нет данных" : o.WEIGHT_KG.toFixed(0)} origin={o.WEIGHT_ORIGIN} /></b> кг</div>
                       {o.VOLUME_M3 != null && <div>{o.VOLUME_M3.toFixed(2)} м³</div>}
-                      <div>Дата: {fmtDate(o.STDATE)}</div>
+                      <div>Дата: {fmtDate(o.STDATE)}{o.ST_NUMBER.startsWith("SNSD-") && <DateOrigin origin={o.DATE_ORIGIN} />}</div>{o.ST_NUMBER.startsWith("SNSD-") && <SnsOrderTime info={o} />}
                       {o.TRANSPORT_TYPE && o.TRANSPORT_TYPE !== "0" && (
                         <div>Тип ТС: {o.TRANSPORT_TYPE}</div>
                       )}
-                      {o.TW_STRICT === 1 && <div className="planner-popup-strict">⏰ Жёсткое окно</div>}
+                      {o.TW_STRICT === 1 && (!o.ST_NUMBER.startsWith("SNSD-") || o.TIME_WINDOW_ORIGIN === "ORACLE") && <div className="planner-popup-strict">⏰ Жёсткое окно</div>}
                       {o.NEEDS_HYDRO_BOARD === 1 && <div>♿ Нужен гидроборт</div>}
                     </div>
                   </Popup>
@@ -1154,7 +1116,7 @@ export function TransportPlannerPage({ onBack }: { onBack: () => void }) {
                   )}
                 </div>
                 {routesModified && (
-                  <div className="planner-modified-hint">Порядок изменён вручную. «Применить план» создаст исходный план.</div>
+                  <div className="planner-modified-hint">Пробег и расписание изменённых рейсов не рассчитаны. Применение доступно только после серверной проверки состава и машин.</div>
                 )}
                 <div className="planner-rp-list">
                   {displayRoutes.map((route, idx) => (
@@ -1171,21 +1133,21 @@ export function TransportPlannerPage({ onBack }: { onBack: () => void }) {
                         <span className="planner-rp-expand-icon">{expandedRouteIdx === idx ? "▲" : "▼"}</span>
                       </div>
                       <div className="planner-rp-stats">
-                        <span>{route.total_pallets} пал / {route.max_pallets}</span>
-                        <span>{route.total_km.toFixed(0)} км</span>
-                        <span>{fmtDuration(route.total_duration_min)}</span>
+                        <span>{route.stops.some(s => !s.st_number.startsWith("SNSD-")) ? `${route.total_pallets} пал / ${route.max_pallets} · ` : ""}{route.total_kg} кг · {route.total_volume_m3 == null ? "объём не подтверждён" : `${route.total_volume_m3.toFixed(2)} / ${route.max_volume_m3 ?? "—"} м³`}<VolumeSource source={route.volume_source} value={route.max_volume_m3} /></span>
+                        <span>{route.schedule_status === "STALE_AFTER_ROUTE_EDIT" ? "Пробег не рассчитан" : `${route.total_km.toFixed(0)} км`}</span>
+                        <span>{route.schedule_status === "STALE_AFTER_ROUTE_EDIT" ? "Время не рассчитано" : fmtDuration(route.total_duration_min)}</span>
                       </div>
                       <div className="planner-rp-bar">
                         <div
                           className="planner-rp-bar-fill"
                           style={{
-                            width: `${Math.min(100, route.utilization_pct)}%`,
+                            width: !route.capacity_status || route.capacity_status === "unknown" ? "0%" : `${Math.min(100, route.utilization_pct)}%`,
                             background: route.utilization_pct >= 85 ? "#22c55e"
                               : route.utilization_pct >= 60 ? "#f59e0b" : "#ef4444",
                           }}
                         />
                       </div>
-                      <div className="planner-rp-util">{route.utilization_pct.toFixed(0)}%</div>
+                      <div className="planner-rp-util">{!route.capacity_status || route.capacity_status === "unknown" ? "Не подтверждено" : `${route.capacity_status === "training" ? "Учебная оценка: " : ""}${route.utilization_pct.toFixed(0)}%`}</div>
                       <PlannerSchedule route={route} />
                       <div className="planner-rp-stops">{route.stops.length} адресов</div>
                       {expandedRouteIdx === idx && (
@@ -1198,6 +1160,8 @@ export function TransportPlannerPage({ onBack }: { onBack: () => void }) {
                               <span className="planner-rp-stop-dot" style={{ background: wareColor(stop.ware_id) }} />
                               <span className="planner-rp-stop-st">{stop.st_number}</span>
                               <span className="planner-rp-stop-addr">{stop.addr ?? "—"}</span>
+                              <button type="button" disabled={si === 0} title="Переместить остановку выше" aria-label={`Переместить ${stop.st_number} выше`} onClick={() => setLocalRoutes(current => current && reorderPlannerStop(current, idx, si, -1))}>↑</button>
+                              <button type="button" disabled={si === route.stops.length - 1} title="Переместить остановку ниже" aria-label={`Переместить ${stop.st_number} ниже`} onClick={() => setLocalRoutes(current => current && reorderPlannerStop(current, idx, si, 1))}>↓</button>
                               <PlannerStopTime stop={stop} />
                               <span className="planner-rp-stop-pal">{stop.pallets}пал</span>
                             </div>
@@ -1230,7 +1194,7 @@ export function TransportPlannerPage({ onBack }: { onBack: () => void }) {
                 <div className="planner-tmpl-meta planner-tmpl-match">
                   {tmpl.matched_sts} из {tmpl.total_current_sts} СТ совпадают
                 </div>
-                <button className="planner-tmpl-apply-btn" onClick={() => handleApplyTemplate(tmpl)}>
+                <button className="planner-tmpl-apply-btn" disabled={loading || hasSns} onClick={() => handleApplyTemplate(tmpl)} title={hasSns ? "Для СНС сначала необходимо подтвердить географию и матрицу" : undefined}>
                   Применить шаблон
                 </button>
               </div>
