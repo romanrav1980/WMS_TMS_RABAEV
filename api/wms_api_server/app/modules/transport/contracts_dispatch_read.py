@@ -14,6 +14,7 @@ class TripListFilter:
     date_from: date | None = None
     date_to: date | None = None
     no_payments_only: bool = False
+    driver_id: int | None = None
 
 
 class DispatchReadError(RuntimeError):

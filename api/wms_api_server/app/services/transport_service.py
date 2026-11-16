@@ -1285,8 +1285,9 @@ class TransportService:
 
     def apply_vrp_plan(self, plan_id: int, shipment_date: date, dock: str | None, user_id: str) -> dict[str, Any]:
         from ..modules.transport.public import apply_existing_plan,TransportPlanError
+        from .routing import OsrmProvider, ValhallaProvider
         try:
-            result=apply_existing_plan(self.gateway,plan_id,shipment_date,dock,user_id)
+            result=apply_existing_plan(self.gateway,plan_id,shipment_date,dock,user_id,lambda source: OsrmProvider() if source=="osrm" else ValhallaProvider())
         except TransportPlanError as exc:
             raise HTTPException(exc.status,detail={"code":exc.code,"message":str(exc)}) from exc
         _clear_available_sts_cache()
