@@ -93,6 +93,8 @@ if (Test-Path -LiteralPath $legacyEvidencePath) {
 }
 
 $problems = New-Object System.Collections.Generic.List[string]
+# Windows PowerShell 5.1 turns git stderr warnings (e.g. an unreadable cache directory) into terminating errors under Stop.
+$ErrorActionPreference = "Continue"
 if ($All) {
   $repoFiles = & git -C $root -c core.quotepath=false -c core.autocrlf=false -c core.safecrlf=false ls-files --cached --others --exclude-standard 2>$null
 } else {
@@ -100,6 +102,8 @@ if ($All) {
   $untracked = & git -C $root -c core.quotepath=false -c core.autocrlf=false -c core.safecrlf=false ls-files --others --exclude-standard 2>$null
   $repoFiles = @($changed + $untracked | Sort-Object -Unique)
 }
+if ($LASTEXITCODE -ne 0) { throw "git file listing failed with exit code $LASTEXITCODE." }
+$ErrorActionPreference = "Stop"
 
 foreach ($relative in $repoFiles) {
   $relativeSlash = $relative.Replace("\", "/")
